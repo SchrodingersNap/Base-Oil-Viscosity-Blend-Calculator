@@ -3,746 +3,1392 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Base Oil Viscosity Blend Calculator</title>
-  <!-- Tailwind CSS via CDN (zero build step required for GitHub Pages) -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Inter Font -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
-          },
-          colors: {
-            navy: {
-              50: '#f0f4f8',
-              100: '#d9e2ec',
-              600: '#243b53',
-              700: '#102a43',
-              800: '#0b1e30',
-              900: '#071422',
-            }
-          }
-        }
-      }
-    }
-  </script>
+  <title>Base Oil Viscosity Blend Calculator — Widman VBI Method</title>
   <style>
-    body {
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
-      background-color: #f8fafc;
-      color: #0f172a;
+    /* =========================================================================
+       DESIGN TOKENS & RESET (100% Offline, Zero External CDNs)
+       ========================================================================= */
+    :root {
+      --bg-page: #f8fafc;
+      --bg-card: #ffffff;
+      --bg-subtle: #f1f5f9;
+      --bg-header: #0f172a;
+      --bg-header-sub: #1e293b;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --primary-soft: #eff6ff;
+      --primary-border: #bfdbfe;
+      --emerald: #059669;
+      --emerald-soft: #ecfdf5;
+      --emerald-border: #a7f3d0;
+      --amber: #d97706;
+      --amber-soft: #fffbeb;
+      --amber-border: #fde68a;
+      --rose: #e11d48;
+      --rose-soft: #fff1f2;
+      --rose-border: #fecdd3;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     }
-    .tabular-nums {
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .tabular {
       font-variant-numeric: tabular-nums;
     }
-    /* Custom subtle scrollbars for tables on small screens */
-    .table-scroll::-webkit-scrollbar {
-      height: 6px;
+
+    .hidden {
+      display: none !important;
     }
-    .table-scroll::-webkit-scrollbar-track {
-      background: #f1f5f9;
-      border-radius: 9999px;
+
+    /* =========================================================================
+       HEADER, TEMPERATURE CONTROLS & PRESET STRIP
+       ========================================================================= */
+    .container {
+      width: 100%;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 16px;
     }
-    .table-scroll::-webkit-scrollbar-thumb {
-      background: #cbd5e1;
-      border-radius: 9999px;
+
+    header.app-header {
+      background: var(--bg-header);
+      color: #ffffff;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      box-shadow: var(--shadow-md);
     }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 14px 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-md);
+      background: rgba(59, 130, 246, 0.22);
+      border: 1px solid rgba(96, 165, 250, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: #93c5fd;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 1.08rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      margin: 3px 0 0;
+      font-size: 0.75rem;
+      color: #94a3b8;
+    }
+
+    .temp-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .temp-seg {
+      display: inline-flex;
+      background: var(--bg-header-sub);
+      border: 1px solid #334155;
+      border-radius: var(--radius-sm);
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .temp-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: #cbd5e1;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .temp-btn:hover {
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .temp-btn.active {
+      background: #2563eb;
+      color: #ffffff;
+    }
+
+    .custom-temp-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--bg-header-sub);
+      border: 1px solid #475569;
+      border-radius: var(--radius-sm);
+      padding: 3px 8px;
+      font-size: 0.78rem;
+      color: #e2e8f0;
+    }
+
+    .custom-temp-wrap input {
+      width: 64px;
+      background: #0f172a;
+      color: #ffffff;
+      border: 1px solid #475569;
+      border-radius: 4px;
+      padding: 3px 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .badge-constant {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      background: rgba(16, 185, 129, 0.18);
+      color: #6ee7b7;
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      white-space: nowrap;
+    }
+
+    /* Quick Preset Bar */
+    .preset-strip {
+      background: #162032;
+      border-top: 1px solid #293548;
+      padding: 8px 0;
+    }
+
+    .preset-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .preset-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #94a3b8;
+      margin-right: 4px;
+    }
+
+    .preset-btn {
+      appearance: none;
+      border: 1px solid #334155;
+      background: rgba(255, 255, 255, 0.05);
+      color: #e2e8f0;
+      font-family: inherit;
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .preset-btn:hover {
+      background: rgba(59, 130, 246, 0.25);
+      border-color: #60a5fa;
+      color: #ffffff;
+    }
+
+    /* Navigation Tabs */
+    .nav-bar {
+      background: var(--bg-header-sub);
+      border-top: 1px solid #334155;
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 4px;
+      overflow-x: auto;
+    }
+
+    .tab-btn {
+      appearance: none;
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid transparent;
+      color: #94a3b8;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 11px 16px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      color: #ffffff;
+    }
+
+    .tab-btn.active {
+      color: #ffffff;
+      border-bottom-color: #60a5fa;
+    }
+
+    /* =========================================================================
+       WORKSPACE, CARDS, BUTTONS, INPUTS & TABLES
+       ========================================================================= */
+    main.workspace {
+      flex: 1;
+      padding: 22px 0 40px;
+    }
+
+    .tab-panel {
+      display: none;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .tab-panel.active {
+      display: flex;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+
+    .card-header {
+      padding: 15px 20px;
+      border-bottom: 1px solid var(--border);
+      background: #f8fafc;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .card-sub {
+      margin: 2px 0 0;
+      font-size: 0.77rem;
+      color: var(--text-muted);
+    }
+
+    .card-body {
+      padding: 20px;
+    }
+
+    .card-footer {
+      padding: 12px 20px;
+      border-top: 1px solid var(--border);
+      background: #f8fafc;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      color: var(--text-primary);
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--bg-subtle);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+    }
+
+    .btn-emerald {
+      background: var(--emerald);
+      border-color: var(--emerald);
+      color: #ffffff;
+    }
+
+    .btn-emerald:hover:not(:disabled) {
+      background: #047857;
+    }
+
+    .btn-dark {
+      background: var(--bg-header);
+      border-color: var(--bg-header);
+      color: #ffffff;
+    }
+
+    .btn-dark:hover:not(:disabled) {
+      background: #1e293b;
+    }
+
+    .btn-danger-outline {
+      color: var(--rose);
+      border-color: var(--rose-border);
+      background: #ffffff;
+    }
+
+    .btn-danger-outline:hover:not(:disabled) {
+      background: var(--rose-soft);
+    }
+
+    .btn-xs {
+      padding: 4px 8px;
+      font-size: 0.72rem;
+    }
+
+    .btn-icon {
+      padding: 6px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+    }
+
+    .btn-icon:hover:not(:disabled) {
+      color: var(--rose);
+      background: var(--rose-soft);
+    }
+
+    .btn-icon:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Form Controls */
+    input[type="text"],
+    input[type="number"],
+    select.ctrl {
+      font-family: inherit;
+      font-size: 0.82rem;
+      color: var(--text-primary);
+      background: #ffffff;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 6px 9px;
+      width: 100%;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    input[type="text"]:focus,
+    input[type="number"]:focus,
+    select.ctrl:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.14);
+    }
+
+    input.invalid-input {
+      border-color: var(--rose);
+      background: var(--rose-soft);
+    }
+
+    /* Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.82rem;
+    }
+
+    table.data-table th {
+      padding: 10px 10px;
+      background: #f8fafc;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    table.data-table td {
+      padding: 9px 10px;
+      border-bottom: 1px solid #f1f5f9;
+      vertical-align: middle;
+    }
+
+    table.data-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    table.data-table tr:hover td {
+      background: #f8fafc;
+    }
+
+    .row-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      color: #ffffff;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+
+    /* Badges & Banners */
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.73rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .pill-ok {
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      border: 1px solid var(--emerald-border);
+    }
+
+    .pill-warn {
+      background: var(--amber-soft);
+      color: var(--amber);
+      border: 1px solid var(--amber-border);
+    }
+
+    .pill-err {
+      background: var(--rose-soft);
+      color: var(--rose);
+      border: 1px solid var(--rose-border);
+    }
+
+    .pill-neutral {
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+    }
+
+    .pill-blue {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid var(--primary-border);
+    }
+
+    .banner {
+      padding: 11px 16px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border-radius: var(--radius-md);
+      border: 1px solid transparent;
+    }
+
+    .banner-inline {
+      border-radius: 0;
+      border-left: none;
+      border-right: none;
+      border-top: none;
+    }
+
+    .banner-warn {
+      background: var(--amber-soft);
+      border-color: var(--amber-border);
+      color: #92400e;
+    }
+
+    .banner-err {
+      background: var(--rose-soft);
+      border-color: var(--rose-border);
+      color: #9f1239;
+    }
+
+    .banner-ok {
+      background: var(--emerald-soft);
+      border-color: var(--emerald-border);
+      color: #065f46;
+    }
+
+    /* KPI Grid */
+    .kpi-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .kpi-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    @media (max-width: 900px) {
+      .kpi-grid-4, .kpi-grid-3 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 520px) {
+      .kpi-grid-4, .kpi-grid-3 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .kpi-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .kpi-card.highlight {
+      border-color: var(--primary-border);
+      background: linear-gradient(to bottom right, #ffffff, var(--primary-soft));
+    }
+
+    .kpi-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .kpi-val {
+      margin-top: 8px;
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1.1;
+      display: flex;
+      align-items: baseline;
+      gap: 5px;
+    }
+
+    .kpi-card.highlight .kpi-val {
+      color: var(--primary);
+    }
+
+    .kpi-unit {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .kpi-note {
+      margin-top: 6px;
+      font-size: 0.73rem;
+      color: var(--text-muted);
+    }
+
+    /* Two-column dashboard grid */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 18px;
+    }
+
+    .grid-solver {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 18px;
+    }
+
+    .grid-lib {
+      display: grid;
+      grid-template-columns: 2.1fr 1fr;
+      gap: 18px;
+    }
+
+    @media (max-width: 960px) {
+      .grid-2, .grid-solver, .grid-lib {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Stacked Composition Bar */
+    .stacked-bar {
+      height: 28px;
+      width: 100%;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      display: flex;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+    }
+
+    .stacked-seg {
+      height: 100%;
+      transition: width 0.25s ease;
+    }
+
+    .legend-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+      margin-top: 12px;
+      font-size: 0.77rem;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .legend-swatch {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      flex-shrink: 0;
+    }
+
+    /* Solver Bar Row */
+    .solve-bar-row {
+      margin-bottom: 12px;
+    }
+
+    .solve-bar-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .solve-bar-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      margin-bottom: 4px;
+    }
+
+    .solve-bar-track {
+      height: 11px;
+      background: var(--bg-subtle);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .solve-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    /* SVG Chart */
+    .chart-container {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    .chart-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Footer & Docs */
+    footer.app-footer {
+      background: #ffffff;
+      border-top: 1px solid var(--border);
+      padding: 18px 0 28px;
+      margin-top: auto;
+    }
+
+    details.doc-details {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: #f8fafc;
+      padding: 12px 16px;
+    }
+
+    details.doc-details summary {
+      cursor: pointer;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    details.doc-details summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .doc-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 20px;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+    }
+
+    @media (max-width: 768px) {
+      .doc-grid { grid-template-columns: 1fr; }
+    }
+
+    .eq-block {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      color: var(--text-primary);
+      overflow-x: auto;
+      line-height: 1.65;
+    }
+
+    /* Toast Notifications */
+    #toast-container {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      z-index: 60;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: 340px;
+      pointer-events: none;
+    }
+
+    .toast {
+      pointer-events: auto;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #ffffff;
+      box-shadow: var(--shadow-md);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .toast-info { background: #0f172a; }
+    .toast-ok { background: #059669; }
+    .toast-warn { background: #d97706; }
+    .toast-err { background: #e11d48; }
   </style>
 </head>
-<body class="min-h-screen flex flex-col antialiased">
+<body>
 
-  <!-- Toast Notification Container (Replaces browser alert()) -->
-  <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+  <!-- Toast Stack -->
+  <div id="toast-container"></div>
 
-  <!-- Top Navigation & Global Controls Header -->
-  <header class="bg-navy-800 text-white shadow-md sticky top-0 z-30">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5">
-      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
-        <!-- Brand & Source Badge -->
-        <div class="flex items-center justify-between gap-3">
-          <div class="flex items-center gap-3">
-            <div class="w-9 h-9 rounded-lg bg-sky-500/20 border border-sky-400/30 flex items-center justify-center shrink-0">
-              <svg class="w-5 h-5 text-sky-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/>
-              </svg>
-            </div>
-            <div>
-              <h1 class="text-base sm:text-lg font-bold tracking-tight leading-tight">Base Oil Viscosity Blend Calculator</h1>
-              <p class="text-xs text-slate-300 hidden sm:block">Multi-Component Kinematic Viscosity &amp; Formulation Solver (Up to 5 Oils)</p>
-            </div>
+  <!-- =========================================================================
+       HEADER, TEMPERATURE BAR, QUICK PRESETS & NAVIGATION TABS
+       ========================================================================= -->
+  <header class="app-header">
+    <div class="container">
+      <div class="header-top">
+        <div class="brand">
+          <div class="brand-icon" aria-hidden="true">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M10 2v7.31"/><path d="M14 9.3V1.99"/><path d="M8.5 2h7"/><path d="M14 9.3a6.5 6.5 0 1 1-4 0"/><path d="M5.52 16h12.96"/>
+            </svg>
           </div>
-          <!-- Library Source Badge (Mobile visible) -->
-          <span id="library-badge-mobile" class="lg:hidden inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-slate-700 text-slate-200 border border-slate-600">
-            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-            <span class="library-badge-text">Built-in</span>
-          </span>
+          <div>
+            <h1 class="brand-title">Base Oil Viscosity Blend Calculator</h1>
+            <p class="brand-sub">Single-Temperature Widman VBI Method &bull; Up to 5 Base Oils &bull; GitHub Pages Ready</p>
+          </div>
         </div>
 
-        <!-- Global Engineering Settings -->
-        <div class="flex flex-wrap items-center gap-2 sm:gap-3">
-          <div class="flex items-center gap-1.5 bg-navy-900/70 border border-slate-700 rounded-lg px-2.5 py-1.5">
-            <label for="global-method" class="text-xs font-medium text-slate-300 whitespace-nowrap">Method:</label>
-            <select id="global-method" class="bg-transparent text-xs sm:text-sm font-semibold text-white focus:outline-none cursor-pointer">
-              <option value="refutas" class="text-slate-900">Refutas (VBN)</option>
-              <option value="walther" class="text-slate-900">Walther / ASTM D7152</option>
-            </select>
+        <!-- Global Temperature Selector & Active A(T) Readout -->
+        <div class="temp-bar">
+          <div class="temp-seg" role="group" aria-label="Blend Temperature">
+            <button type="button" class="temp-btn active" data-temp-mode="100">100 °C</button>
+            <button type="button" class="temp-btn" data-temp-mode="40">40 °C</button>
+            <button type="button" class="temp-btn" data-temp-mode="-5">-5 °C</button>
+            <button type="button" class="temp-btn" data-temp-mode="custom">Custom °C</button>
           </div>
 
-          <div class="flex items-center gap-1.5 bg-navy-900/70 border border-slate-700 rounded-lg px-2.5 py-1.5">
-            <label for="global-temp" class="text-xs font-medium text-slate-300 whitespace-nowrap">Temp Basis:</label>
-            <select id="global-temp" class="bg-transparent text-xs sm:text-sm font-semibold text-white focus:outline-none cursor-pointer">
-              <option value="both" class="text-slate-900">Both 40 °C &amp; 100 °C</option>
-              <option value="100" class="text-slate-900">100 °C Only</option>
-              <option value="40" class="text-slate-900">40 °C Only</option>
-            </select>
+          <div id="custom-temp-box" class="custom-temp-wrap hidden">
+            <label for="custom-temp-val">Temp:</label>
+            <input id="custom-temp-val" type="number" step="1" min="-50" max="250" value="60" class="tabular">
+            <span>°C</span>
           </div>
 
-          <!-- Library Source Badge (Desktop) -->
-          <span id="library-badge-desktop" class="hidden lg:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-navy-900/70 text-slate-200 border border-slate-700">
-            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-            <span class="library-badge-text">Built-in Library</span>
-          </span>
+          <span id="active-constant-badge" class="badge-constant tabular">Temp: 100 °C &bull; Widman A(T) = 3.200</span>
         </div>
       </div>
     </div>
 
-    <!-- Navigation Tabs -->
-    <div class="bg-navy-900/50 border-t border-slate-700/70">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <nav class="flex space-x-1 sm:space-x-2 overflow-x-auto" aria-label="Tabs">
-          <button data-tab="forward" class="tab-btn px-3 sm:px-5 py-3 text-xs sm:text-sm font-semibold border-b-2 border-sky-400 text-white whitespace-nowrap transition-colors">
-            1. Mix KV Calculator (Forward)
-          </button>
-          <button data-tab="reverse" class="tab-btn px-3 sm:px-5 py-3 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-300 hover:text-white whitespace-nowrap transition-colors">
-            2. Target KV Solver (Reverse)
-          </button>
-          <button data-tab="library" class="tab-btn px-3 sm:px-5 py-3 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-300 hover:text-white whitespace-nowrap transition-colors">
-            3. Base Oil Library &amp; CSV Data
-          </button>
+    <!-- Quick Verification Presets -->
+    <div class="preset-strip">
+      <div class="container">
+        <div class="preset-inner">
+          <span class="preset-label">Quick Presets:</span>
+          <button type="button" class="preset-btn" data-preset="widman40">Widman 40°C Check (5 &amp; 100 cSt @ 50/50 &rarr; 20.5 cSt)</button>
+          <button type="button" class="preset-btn" data-preset="two100">2-Oil 100°C Check (5.3 &amp; 7.6 cSt @ 16/84)</button>
+          <button type="button" class="preset-btn" data-preset="three100">3-Oil 100°C Blend (SN 150 / SN 500 / BS 150)</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Navigation Tabs -->
+    <div class="nav-bar">
+      <div class="container">
+        <nav class="nav-tabs" aria-label="Calculator Modes">
+          <button type="button" class="tab-btn active" data-tab="mix">1. Mix KV Calculator (Pre-decided % &rarr; Mix KV)</button>
+          <button type="button" class="tab-btn" data-tab="solver">2. Target KV Solver (Target KV &rarr; Base Oil %)</button>
+          <button type="button" class="tab-btn" data-tab="library">3. GitHub Base Oil Sheet (base_oils.csv)</button>
         </nav>
       </div>
     </div>
   </header>
 
-  <!-- Main Workspace -->
-  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+  <!-- =========================================================================
+       MAIN WORKSPACE
+       ========================================================================= -->
+  <main class="workspace">
+    <div class="container">
 
-    <!-- ===================================================================== -->
-    <!-- TAB 1: FORWARD CALCULATOR (PRE-DECIDED % -> MIX KV)                   -->
-    <!-- ===================================================================== -->
-    <section id="tab-forward" class="tab-panel space-y-6">
-      <!-- Input Card -->
-      <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
-        <div class="px-5 py-4 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 bg-slate-50/60">
-          <div>
-            <h2 class="text-base font-bold text-slate-900">Blend Components (2 to 5 Base Oils)</h2>
-            <p class="text-xs text-slate-500 mt-0.5">Select presets from your library or enter custom KV and weight percentages.</p>
-          </div>
-          <div class="flex flex-wrap items-center gap-2">
-            <span id="fwd-total-badge" class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold tabular-nums bg-emerald-100 text-emerald-800 border border-emerald-200">
-              Total: 100.00%
-            </span>
-            <button id="fwd-normalize-btn" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 transition-colors">
-              Normalize to 100%
-            </button>
-            <button id="fwd-equal-btn" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 transition-colors">
-              Equal Split
-            </button>
-            <button id="fwd-export-btn" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-navy-700 text-white hover:bg-navy-800 transition-colors">
-              Export Blend CSV
-            </button>
-          </div>
-        </div>
-
-        <!-- Warning Banner when sum != 100% -->
-        <div id="fwd-sum-warning" class="hidden px-5 py-2.5 bg-amber-50 border-b border-amber-200 text-amber-800 text-xs font-medium flex items-center justify-between gap-2">
-          <span>Total weight percentage is not 100%. Results below are automatically normalized to 100% for preview.</span>
-          <button id="fwd-sum-warning-fix" class="underline font-bold hover:text-amber-900 shrink-0">Normalize Now</button>
-        </div>
-
-        <!-- Forward Table -->
-        <div class="overflow-x-auto table-scroll">
-          <table class="w-full text-left border-collapse">
-            <thead>
-              <tr class="border-b border-slate-200 bg-slate-50 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
-                <th class="py-3 pl-5 pr-2 w-8">#</th>
-                <th class="py-3 px-2 min-w-[150px]">Library Preset</th>
-                <th class="py-3 px-2 min-w-[130px]">Base Oil Name</th>
-                <th class="py-3 px-2 w-28 col-kv40">KV @ 40 °C (cSt)</th>
-                <th class="py-3 px-2 w-28 col-kv100">KV @ 100 °C (cSt)</th>
-                <th class="py-3 px-2 w-40">Weight %</th>
-                <th class="py-3 px-2 w-28">Cost (₹/kg)</th>
-                <th class="py-3 pl-2 pr-5 w-12 text-right">Del</th>
-              </tr>
-            </thead>
-            <tbody id="fwd-tbody" class="divide-y divide-slate-100 text-sm">
-              <!-- Rows rendered by JS -->
-            </tbody>
-          </table>
-        </div>
-
-        <div class="px-5 py-3 bg-slate-50/60 border-t border-slate-200 flex items-center justify-between">
-          <button id="fwd-add-btn" class="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-lg bg-sky-600 text-white hover:bg-sky-700 transition-colors disabled:opacity-40 disabled:cursor-not-allowed">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
-            Add Base Oil (Max 5)
-          </button>
-          <span class="text-xs text-slate-500 hidden sm:inline">Tip: Click <strong>Rest</strong> on any row to auto-fill remaining percentage to 100%.</span>
-        </div>
-      </div>
-
-      <!-- Forward Results KPI Grid -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div class="bg-white rounded-xl p-5 shadow-sm border border-slate-200 col-kv100">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Mix KV @ 100 °C</span>
-            <span id="fwd-kpi-method-100" class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-sky-100 text-sky-800">Refutas</span>
-          </div>
-          <div class="mt-2 flex items-baseline gap-1.5">
-            <span id="fwd-res-kv100" class="text-3xl font-bold text-navy-800 tabular-nums">--</span>
-            <span class="text-sm font-medium text-slate-500">cSt</span>
-          </div>
-          <p id="fwd-res-kv100-alt" class="mt-1.5 text-xs text-slate-500 tabular-nums">Walther: -- cSt</p>
-        </div>
-
-        <div class="bg-white rounded-xl p-5 shadow-sm border border-slate-200 col-kv40">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Mix KV @ 40 °C</span>
-            <span id="fwd-kpi-method-40" class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-sky-100 text-sky-800">Refutas</span>
-          </div>
-          <div class="mt-2 flex items-baseline gap-1.5">
-            <span id="fwd-res-kv40" class="text-3xl font-bold text-navy-800 tabular-nums">--</span>
-            <span class="text-sm font-medium text-slate-500">cSt</span>
-          </div>
-          <p id="fwd-res-kv40-alt" class="mt-1.5 text-xs text-slate-500 tabular-nums">Walther: -- cSt</p>
-        </div>
-
-        <div class="bg-white rounded-xl p-5 shadow-sm border border-slate-200">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Estimated VI</span>
-            <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-slate-100 text-slate-600">ASTM D2270</span>
-          </div>
-          <div class="mt-2 flex items-baseline gap-1.5">
-            <span id="fwd-res-vi" class="text-3xl font-bold text-navy-800 tabular-nums">--</span>
-          </div>
-          <p id="fwd-res-vi-note" class="mt-1.5 text-xs text-slate-500">Requires KV40 &amp; KV100 (&ge;2 cSt)</p>
-        </div>
-
-        <div class="bg-white rounded-xl p-5 shadow-sm border border-slate-200">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Blended Cost</span>
-            <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-emerald-100 text-emerald-800">Weighted</span>
-          </div>
-          <div class="mt-2 flex items-baseline gap-1.5">
-            <span class="text-xl font-bold text-slate-400">₹</span>
-            <span id="fwd-res-cost" class="text-3xl font-bold text-navy-800 tabular-nums">--</span>
-            <span class="text-sm font-medium text-slate-500">/kg</span>
-          </div>
-          <p class="mt-1.5 text-xs text-slate-500">Based on entered component costs</p>
-        </div>
-      </div>
-
-      <!-- Proportion Bar + Method Comparison + Breakdown -->
-      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <!-- Left: Stacked Bar & Method Comparison -->
-        <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-5 space-y-5">
-          <div>
-            <h3 class="text-sm font-bold text-slate-900">Blend Composition</h3>
-            <div id="fwd-stacked-bar" class="mt-3 h-7 w-full rounded-lg overflow-hidden flex bg-slate-100 border border-slate-200">
-              <!-- Segments rendered by JS -->
+      <!-- =================================================================== -->
+      <!-- TAB 1: MIX KV CALCULATOR (FORWARD)                                  -->
+      <!-- =================================================================== -->
+      <section id="panel-mix" class="tab-panel active">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Blend Components (2 to 5 Base Oils)</h2>
+              <p class="card-sub">Enter each oil's Kinematic Viscosity (cSt) at <strong class="active-temp-label">100 °C</strong> and its blend percentage.</p>
             </div>
-            <div id="fwd-stacked-legend" class="mt-3 flex flex-wrap gap-x-4 gap-y-1.5 text-xs">
-              <!-- Legend rendered by JS -->
+            <div class="btn-group">
+              <span id="mix-total-pill" class="pill pill-ok tabular">Total: 100.00%</span>
+              <button id="mix-normalize-btn" class="btn" type="button">Normalize to 100%</button>
+              <button id="mix-equal-btn" class="btn" type="button">Equal Split</button>
+              <button id="mix-export-btn" class="btn btn-dark" type="button">Export Blend CSV</button>
             </div>
           </div>
 
-          <div class="pt-4 border-t border-slate-200">
-            <h3 class="text-sm font-bold text-slate-900">Method Comparison</h3>
-            <p class="text-xs text-slate-500 mt-0.5">Viscosity does not blend linearly; lighter oils thin the mix disproportionately.</p>
-            <div class="mt-3 space-y-2.5 text-xs" id="fwd-comparison-box">
-              <!-- Comparison rows rendered by JS -->
-            </div>
+          <!-- Validation Banners -->
+          <div id="mix-warn-sum" class="banner banner-inline banner-warn hidden">
+            <span>Total percentage is not 100%. Results below are automatically normalized to 100% for preview.</span>
+            <button id="mix-warn-sum-btn" class="btn btn-xs" type="button">Normalize Now</button>
           </div>
-        </div>
+          <div id="mix-warn-kv" class="banner banner-inline banner-err hidden">
+            <span>All active base oils must have Kinematic Viscosity &gt; 0 cSt (and &gt; 10<sup>-A</sup> cSt).</span>
+          </div>
 
-        <!-- Right: Detailed Engineering Breakdown Table -->
-        <div class="lg:col-span-2 bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden flex flex-col">
-          <div class="px-5 py-4 border-b border-slate-200 bg-slate-50/60">
-            <h3 class="text-sm font-bold text-slate-900">Detailed Blending Index Breakdown</h3>
-          </div>
-          <div class="overflow-x-auto table-scroll flex-1">
-            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+          <!-- Component Table -->
+          <div class="table-wrap">
+            <table class="data-table">
               <thead>
-                <tr class="border-b border-slate-200 bg-slate-50 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
-                  <th class="py-2.5 pl-5 pr-2">Base Oil</th>
-                  <th class="py-2.5 px-2 text-right">Share %</th>
-                  <th class="py-2.5 px-2 text-right col-kv100">KV 100°C</th>
-                  <th class="py-2.5 px-2 text-right col-kv100">Index (100°)</th>
-                  <th class="py-2.5 px-2 text-right col-kv40">KV 40°C</th>
-                  <th class="py-2.5 px-2 text-right col-kv40">Index (40°)</th>
-                  <th class="py-2.5 pl-2 pr-5 text-right">Cost Contrib.</th>
+                <tr>
+                  <th style="width:36px;padding-left:18px">#</th>
+                  <th style="min-width:160px">Library Preset</th>
+                  <th style="min-width:140px">Base Oil Name</th>
+                  <th style="width:135px" id="mix-kv-col-hdr">KV @ 100 °C (cSt)</th>
+                  <th style="width:165px">Share %</th>
+                  <th style="width:105px">Cost (₹/kg)</th>
+                  <th style="width:105px">Widman BI<sub>i</sub></th>
+                  <th style="width:46px;padding-right:16px;text-align:right">Del</th>
                 </tr>
               </thead>
-              <tbody id="fwd-breakdown-tbody" class="divide-y divide-slate-100 tabular-nums">
-                <!-- Breakdown rows rendered by JS -->
-              </tbody>
+              <tbody id="mix-tbody"></tbody>
             </table>
           </div>
+
+          <div class="card-footer">
+            <button id="mix-add-btn" class="btn btn-primary" type="button">+ Add Base Oil (Max 5)</button>
+            <span style="font-size:0.75rem;color:var(--text-muted)">Tip: Click <strong>Rest</strong> on any row to auto-fill remaining percentage to 100%.</span>
+          </div>
         </div>
-      </div>
-    </section>
 
-    <!-- ===================================================================== -->
-    <!-- TAB 2: REVERSE SOLVER (PRE-DECIDED TARGET KV -> BASE OIL %)           -->
-    <!-- ===================================================================== -->
-    <section id="tab-reverse" class="tab-panel hidden space-y-6">
-      <!-- Target Configuration Card -->
-      <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-5">
-        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
-          <div class="space-y-3 flex-1">
-            <div>
-              <h2 class="text-base font-bold text-slate-900">Target Viscosity &amp; Solver Settings</h2>
-              <p class="text-xs text-slate-500 mt-0.5">Specify your target KV and constraints; the solver calculates exact base oil percentages.</p>
-            </div>
+        <!-- KPI Summary Cards -->
+        <div class="kpi-grid-4">
+          <div class="kpi-card highlight">
+            <div class="kpi-label"><span>Resulting Mix KV</span><span class="pill pill-blue" id="kpi-temp-pill">100 °C</span></div>
+            <div class="kpi-val tabular"><span id="kpi-mix-kv">--</span><span class="kpi-unit">cSt</span></div>
+            <div class="kpi-note tabular" id="kpi-mix-kv-1dec">1-dec: -- cSt &bull; Widman VBI</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label"><span>Blended Index (BI<sub>mix</sub>)</span></div>
+            <div class="kpi-val tabular"><span id="kpi-bi-mix">--</span></div>
+            <div class="kpi-note" id="kpi-a-note">Using A(T) = 3.200</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label"><span>Total Mix Share</span></div>
+            <div class="kpi-val tabular"><span id="kpi-total-pct">100.0</span><span class="kpi-unit">%</span></div>
+            <div class="kpi-note" id="kpi-total-note">Normalized to 100%</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label"><span>Blended Cost</span></div>
+            <div class="kpi-val tabular"><span class="kpi-unit">₹</span><span id="kpi-cost">--</span><span class="kpi-unit">/kg</span></div>
+            <div class="kpi-note">Weighted component cost</div>
+          </div>
+        </div>
 
-            <div class="flex flex-wrap items-center gap-4">
-              <!-- Target Mode Radio -->
-              <div class="inline-flex rounded-lg bg-slate-100 p-1 border border-slate-200">
-                <button type="button" data-rev-mode="100" class="rev-mode-btn px-3 py-1.5 text-xs font-semibold rounded-md bg-white text-navy-800 shadow-sm transition-all">
-                  Target KV @ 100 °C
-                </button>
-                <button type="button" data-rev-mode="40" class="rev-mode-btn px-3 py-1.5 text-xs font-semibold rounded-md text-slate-600 hover:text-slate-900 transition-all">
-                  Target KV @ 40 °C
-                </button>
-                <button type="button" data-rev-mode="both" class="rev-mode-btn px-3 py-1.5 text-xs font-semibold rounded-md text-slate-600 hover:text-slate-900 transition-all">
-                  Dual Target (40 &amp; 100 °C)
-                </button>
+        <!-- Chart + Stacked Composition Breakdown -->
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Viscosity Comparison at <span class="active-temp-label">100 °C</span></h3>
+                <p class="card-sub">Component KVs vs. Widman Mix KV (hover bars for exact values)</p>
               </div>
+            </div>
+            <div class="card-body">
+              <div class="chart-container">
+                <svg id="mix-bar-chart" class="chart-svg" viewBox="0 0 600 265" role="img" aria-label="Viscosity comparison bar chart"></svg>
+              </div>
+            </div>
+          </div>
 
-              <!-- Optimization Mode (for 3-5 free oils) -->
-              <div class="flex items-center gap-2">
-                <label for="rev-opt-mode" class="text-xs font-semibold text-slate-600">When 3–5 oils free:</label>
-                <select id="rev-opt-mode" class="text-xs font-semibold bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-slate-800 focus:outline-none focus:ring-2 focus:ring-sky-500">
-                  <option value="balanced">Balanced Mix (Smooth Shares)</option>
-                  <option value="cost">Lowest Cost (₹/kg)</option>
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">Blend Composition &amp; Calculation Breakdown</h3>
+            </div>
+            <div class="card-body">
+              <div style="font-size:0.78rem;font-weight:700;color:var(--text-secondary);margin-bottom:8px;">Normalized Blend Proportions</div>
+              <div id="mix-stacked-bar" class="stacked-bar"></div>
+              <div id="mix-legend" class="legend-list"></div>
+
+              <div class="table-wrap" style="margin-top:16px;border:1px solid var(--border);border-radius:var(--radius-sm);">
+                <table class="data-table" style="font-size:0.76rem;">
+                  <thead>
+                    <tr>
+                      <th>Base Oil</th>
+                      <th style="text-align:right">Share (x<sub>i</sub>)</th>
+                      <th style="text-align:right">KV (cSt)</th>
+                      <th style="text-align:right">BI<sub>i</sub></th>
+                      <th style="text-align:right">x<sub>i</sub> &middot; BI<sub>i</sub></th>
+                    </tr>
+                  </thead>
+                  <tbody id="mix-bi-breakdown"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- TAB 2: TARGET KV SOLVER (REVERSE)                                   -->
+      <!-- =================================================================== -->
+      <section id="panel-solver" class="tab-panel">
+        <!-- Target & Optimization Strategy Card -->
+        <div class="card">
+          <div class="card-body" style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;">
+            <div style="display:flex;flex-direction:column;gap:8px;">
+              <div>
+                <h2 class="card-title">Target Viscosity Solver at <span class="active-temp-label">100 °C</span></h2>
+                <p class="card-sub">Exact linear/quadratic Widman VBI solver for 2 to 5 base oils with lock &amp; bound constraints.</p>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;">
+                <label for="solver-strategy" style="font-size:0.78rem;font-weight:700;color:var(--text-secondary);">Optimization Mode:</label>
+                <select id="solver-strategy" class="ctrl" style="width:auto;font-weight:600;">
+                  <option value="balanced">Balanced Mix (Minimum L2 Norm)</option>
+                  <option value="cost">Lowest Cost (Minimum ₹/kg LP)</option>
                 </select>
               </div>
             </div>
-          </div>
 
-          <!-- Target KV Numeric Inputs -->
-          <div class="flex flex-wrap items-end gap-3">
-            <div id="rev-target-100-wrap">
-              <label for="rev-target-100" class="block text-xs font-semibold text-slate-700 mb-1">Target KV @ 100 °C (cSt)</label>
-              <input id="rev-target-100" type="number" step="0.01" min="0.5" value="8.5" class="w-40 px-3 py-2 text-sm font-bold tabular-nums rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-sky-500">
+            <div style="display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px;">
+              <div>
+                <label for="solver-target-kv" style="display:block;font-size:0.74rem;font-weight:700;color:var(--text-secondary);margin-bottom:4px;">Target KV @ <span class="active-temp-label">100 °C</span> (cSt)</label>
+                <input id="solver-target-kv" type="number" step="0.01" min="0.01" value="8.50" style="width:155px;font-weight:700;" class="tabular">
+              </div>
+              <button id="solver-run-btn" class="btn btn-primary" type="button" style="padding:8px 18px;">Solve Base Oil %</button>
             </div>
-            <div id="rev-target-40-wrap" class="hidden">
-              <label for="rev-target-40" class="block text-xs font-semibold text-slate-700 mb-1">Target KV @ 40 °C (cSt)</label>
-              <input id="rev-target-40" type="number" step="0.1" min="1" value="68.0" class="w-40 px-3 py-2 text-sm font-bold tabular-nums rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-sky-500">
-            </div>
-            <button id="rev-solve-btn" class="px-5 py-2 text-sm font-semibold rounded-lg bg-sky-600 text-white hover:bg-sky-700 shadow-sm transition-colors">
-              Solve Blend %
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <!-- Reverse Oils & Constraints Table -->
-      <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
-        <div class="px-5 py-3.5 border-b border-slate-200 bg-slate-50/60 flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <h3 class="text-sm font-bold text-slate-900">Candidate Base Oils &amp; Constraints</h3>
-            <p class="text-xs text-slate-500">Lock any oil to a Fixed % or set Min/Max % bounds for Free oils.</p>
-          </div>
-          <div class="flex items-center gap-2">
-            <button id="rev-copy-fwd-btn" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 transition-colors">
-              Copy Oils from Forward Tab
-            </button>
-            <button id="rev-add-btn" class="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-semibold rounded-lg bg-navy-700 text-white hover:bg-navy-800 transition-colors disabled:opacity-40">
-              + Add Oil
-            </button>
           </div>
         </div>
 
-        <div class="overflow-x-auto table-scroll">
-          <table class="w-full text-left border-collapse">
-            <thead>
-              <tr class="border-b border-slate-200 bg-slate-50 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
-                <th class="py-3 pl-5 pr-2 w-8">#</th>
-                <th class="py-3 px-2 min-w-[140px]">Preset</th>
-                <th class="py-3 px-2 min-w-[120px]">Oil Name</th>
-                <th class="py-3 px-2 w-24">KV 40°C</th>
-                <th class="py-3 px-2 w-24">KV 100°C</th>
-                <th class="py-3 px-2 w-24">Cost ₹/kg</th>
-                <th class="py-3 px-2 w-28">Mode</th>
-                <th class="py-3 px-2 w-44">Fixed % / Min–Max %</th>
-                <th class="py-3 pl-2 pr-5 w-10 text-right">Del</th>
-              </tr>
-            </thead>
-            <tbody id="rev-tbody" class="divide-y divide-slate-100 text-sm">
-              <!-- Rendered by JS -->
-            </tbody>
-          </table>
-        </div>
-      </div>
-
-      <!-- Solver Status Banner (Error / Feasibility / Info) -->
-      <div id="rev-status-banner" class="hidden rounded-xl p-4 border text-sm font-medium"></div>
-
-      <!-- Solver Results Panel -->
-      <div id="rev-results-panel" class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <!-- Solved Percentages & Bar Chart -->
-        <div class="lg:col-span-2 bg-white rounded-xl shadow-sm border border-slate-200 p-5 space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <h3 class="text-sm font-bold text-slate-900">Solved Base Oil Percentages</h3>
-            <div class="flex items-center gap-2">
-              <button id="rev-apply-fwd-btn" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-emerald-600 text-white hover:bg-emerald-700 transition-colors">
-                Apply Solved % to Forward Calculator
-              </button>
-              <button id="rev-export-btn" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 transition-colors">
-                Export Recipe CSV
-              </button>
-            </div>
-          </div>
-
-          <div id="rev-bars-container" class="space-y-3">
-            <!-- Horizontal bars rendered by JS -->
-          </div>
-        </div>
-
-        <!-- Achieved KPIs -->
-        <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-5 space-y-4">
-          <h3 class="text-sm font-bold text-slate-900">Achieved Blend Properties</h3>
-          <div class="grid grid-cols-2 gap-3">
-            <div class="p-3 rounded-lg bg-slate-50 border border-slate-200">
-              <div class="text-[11px] font-semibold uppercase text-slate-500">KV @ 100 °C</div>
-              <div class="mt-1 text-xl font-bold text-navy-800 tabular-nums"><span id="rev-ach-kv100">--</span> <span class="text-xs font-normal text-slate-500">cSt</span></div>
-            </div>
-            <div class="p-3 rounded-lg bg-slate-50 border border-slate-200">
-              <div class="text-[11px] font-semibold uppercase text-slate-500">KV @ 40 °C</div>
-              <div class="mt-1 text-xl font-bold text-navy-800 tabular-nums"><span id="rev-ach-kv40">--</span> <span class="text-xs font-normal text-slate-500">cSt</span></div>
-            </div>
-            <div class="p-3 rounded-lg bg-slate-50 border border-slate-200">
-              <div class="text-[11px] font-semibold uppercase text-slate-500">Estimated VI</div>
-              <div class="mt-1 text-xl font-bold text-navy-800 tabular-nums" id="rev-ach-vi">--</div>
-            </div>
-            <div class="p-3 rounded-lg bg-slate-50 border border-slate-200">
-              <div class="text-[11px] font-semibold uppercase text-slate-500">Blended Cost</div>
-              <div class="mt-1 text-xl font-bold text-navy-800 tabular-nums">₹<span id="rev-ach-cost">--</span></div>
-            </div>
-          </div>
-          <div class="p-3 rounded-lg bg-sky-50 border border-sky-200 text-xs text-sky-900">
-            <div class="font-semibold">Target Error</div>
-            <div id="rev-ach-error" class="mt-0.5 tabular-nums">--</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================================================================== -->
-    <!-- TAB 3: BASE OIL LIBRARY & GITHUB CSV INTEGRATION                      -->
-    <!-- ===================================================================== -->
-    <section id="tab-library" class="tab-panel hidden space-y-6">
-      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <!-- Library Table -->
-        <div class="lg:col-span-2 bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
-          <div class="px-5 py-4 border-b border-slate-200 bg-slate-50/60 flex flex-wrap items-center justify-between gap-3">
+        <!-- Candidate Oils Table -->
+        <div class="card">
+          <div class="card-header">
             <div>
-              <h2 class="text-base font-bold text-slate-900">Base Oil Library</h2>
-              <p class="text-xs text-slate-500 mt-0.5">Edit values inline. Changes save automatically to your browser and update all dropdowns.</p>
+              <h3 class="card-title">Candidate Base Oils &amp; Constraints (2 to 5 Oils)</h3>
+              <p class="card-sub">Lock any oil to a Fixed % or constrain unlocked oils with Min % and Max % bounds.</p>
             </div>
-            <div class="flex flex-wrap items-center gap-2">
-              <label class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 cursor-pointer transition-colors">
-                Upload CSV
-                <input id="csv-upload-input" type="file" accept=".csv,text/csv" class="hidden">
-              </label>
-              <button id="csv-download-btn" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-navy-700 text-white hover:bg-navy-800 transition-colors">
-                Download base_oils.csv
-              </button>
-              <button id="lib-reset-btn" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-white border border-rose-200 text-rose-700 hover:bg-rose-50 transition-colors">
-                Reset Defaults
-              </button>
+            <div class="btn-group">
+              <button id="solver-sync-btn" class="btn" type="button">Copy Oils from Mix Calculator</button>
+              <button id="solver-add-btn" class="btn btn-dark" type="button">+ Add Base Oil (Max 5)</button>
             </div>
           </div>
 
-          <div class="overflow-x-auto table-scroll">
-            <table class="w-full text-left border-collapse">
+          <div class="table-wrap">
+            <table class="data-table">
               <thead>
-                <tr class="border-b border-slate-200 bg-slate-50 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
-                  <th class="py-3 pl-5 pr-2 min-w-[140px]">Name</th>
-                  <th class="py-3 px-2 w-28">Group</th>
-                  <th class="py-3 px-2 w-28">KV 40 °C</th>
-                  <th class="py-3 px-2 w-28">KV 100 °C</th>
-                  <th class="py-3 px-2 w-28">Cost (₹/kg)</th>
-                  <th class="py-3 pl-2 pr-5 w-12 text-right">Del</th>
+                <tr>
+                  <th style="width:36px;padding-left:18px">#</th>
+                  <th style="min-width:150px">Library Preset</th>
+                  <th style="min-width:130px">Base Oil Name</th>
+                  <th style="width:115px" id="sol-kv-col-hdr">KV @ 100 °C</th>
+                  <th style="width:95px">Cost ₹/kg</th>
+                  <th style="width:128px">Lock % + Fixed</th>
+                  <th style="width:145px">Min % – Max %</th>
+                  <th style="width:95px;text-align:right">Solved %</th>
+                  <th style="width:42px;padding-right:14px;text-align:right">Del</th>
                 </tr>
               </thead>
-              <tbody id="lib-tbody" class="divide-y divide-slate-100 text-sm">
-                <!-- Library rows rendered by JS -->
-              </tbody>
+              <tbody id="solver-tbody"></tbody>
             </table>
           </div>
-
-          <div class="px-5 py-3 bg-slate-50/60 border-t border-slate-200">
-            <button id="lib-add-btn" class="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-lg bg-sky-600 text-white hover:bg-sky-700 transition-colors">
-              + Add New Base Oil
-            </button>
-          </div>
         </div>
 
-        <!-- GitHub Pages Hosting Instructions Card -->
-        <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-5 space-y-4 h-fit">
-          <div class="flex items-center gap-2.5">
-            <div class="w-8 h-8 rounded-lg bg-navy-100 text-navy-700 flex items-center justify-center shrink-0">
-              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+        <!-- Feasibility / Status Banner -->
+        <div id="solver-status" class="banner hidden"></div>
+
+        <!-- Solver Summary Cards -->
+        <div id="solver-summary-wrap" style="display:flex;flex-direction:column;gap:18px;">
+          <div class="kpi-grid-3">
+            <div class="kpi-card highlight">
+              <div class="kpi-label"><span>Achieved Mix KV</span><span class="pill pill-blue" id="sol-temp-pill">100 °C</span></div>
+              <div class="kpi-val tabular"><span id="sol-ach-kv">--</span><span class="kpi-unit">cSt</span></div>
+              <div class="kpi-note">Widman VBI prediction</div>
             </div>
-            <h3 class="text-sm font-bold text-slate-900">Host on GitHub Pages</h3>
+            <div class="kpi-card">
+              <div class="kpi-label"><span>Target Error</span></div>
+              <div class="kpi-val tabular"><span id="sol-err-kv">--</span><span class="kpi-unit">cSt</span></div>
+              <div class="kpi-note" id="sol-range-note">Achievable range: --</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label"><span>Blended Cost</span></div>
+              <div class="kpi-val tabular"><span class="kpi-unit">₹</span><span id="sol-ach-cost">--</span><span class="kpi-unit">/kg</span></div>
+              <div class="kpi-note" id="sol-strategy-note">Mode: Balanced Mix</div>
+            </div>
           </div>
 
-          <ol class="text-xs text-slate-600 space-y-2.5 list-decimal list-inside leading-relaxed">
-            <li>Create a new public repository on GitHub (e.g., <code class="px-1 py-0.5 bg-slate-100 rounded text-slate-800">viscosity-calculator</code>).</li>
-            <li>Upload this file as <code class="px-1 py-0.5 bg-slate-100 rounded text-slate-800">index.html</code>.</li>
-            <li>Click <strong>Download base_oils.csv</strong>, customize it in Excel or Google Sheets if needed, and upload <code class="px-1 py-0.5 bg-slate-100 rounded text-slate-800">base_oils.csv</code> to the same folder in GitHub.</li>
-            <li>Go to <strong>Settings &rarr; Pages</strong>, select branch <code class="px-1 py-0.5 bg-slate-100 rounded text-slate-800">main</code> (root), and click <strong>Save</strong>.</li>
-          </ol>
-
-          <div class="p-3 rounded-lg bg-slate-50 border border-slate-200 text-xs text-slate-600 space-y-1">
-            <div class="font-semibold text-slate-800">Expected CSV Columns:</div>
-            <code class="block text-[11px] text-navy-700 break-all">Name,Group,KV40,KV100,Cost</code>
-            <p class="text-[11px] text-slate-500 pt-1">When hosted, this page automatically fetches <code class="text-slate-700">./base_oils.csv</code> on load.</p>
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">Solved Base Oil Proportions</h3>
+              <div class="btn-group">
+                <button id="solver-load-mix-btn" class="btn btn-emerald" type="button">Load into Mix Calculator</button>
+                <button id="solver-export-btn" class="btn" type="button">Export Recipe CSV</button>
+              </div>
+            </div>
+            <div class="card-body">
+              <div id="solver-stacked-bar" class="stacked-bar" style="margin-bottom:16px;"></div>
+              <div id="solver-bars"></div>
+            </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
+    </div>
   </main>
 
-  <footer class="border-t border-slate-200 bg-white py-4 mt-8">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
-      <span>Engineering estimates for miscible Newtonian base oils (Refutas VBN, Walther ASTM D7152, VI ASTM D2270).</span>
-      <span>Verify final production batches per ASTM D445.</span>
+  <!-- =========================================================================
+       FOOTER WITH FORMULA REFERENCE
+       ========================================================================= -->
+  <footer class="app-footer">
+    <div class="container">
+      <details class="doc-details">
+        <summary>
+          <span>Formula &amp; GitHub Deployment Guide (Widman Single-Temperature VBI Method)</span>
+          <span style="font-size:0.74rem;color:var(--primary);font-weight:600;">Click to expand / collapse</span>
+        </summary>
+        <div class="doc-grid">
+          <div>
+            <div style="font-weight:700;color:var(--text-primary);margin-bottom:6px;">Widman Viscosity Blending Index (VBI) Formulas</div>
+            <div class="eq-block">Temperature Constant A(T):
+  100 °C  =>  A = 3.200
+   40 °C  =>  A = 9.800
+   -5 °C  =>  A = 14.000
+  Custom  =>  A = max(2.5, 13.5 - 0.103 * T)
+
+Forward Blend (2 to 5 Base Oils):
+  BI_i   = log10(v_i) / (A(T) + log10(v_i))
+  BI_mix = sum(x_i * BI_i)   where x_i = pct_i / sum(pct)
+  KV_mix = 10 ^ ( (A(T) * BI_mix) / (1 - BI_mix) )
+
+Reverse Target Solver:
+  BI_target = log10(targetKV) / (A(T) + log10(targetKV))
+  Solve sum(x_i * BI_i) = BI_target, sum(x_i) = 1, min_i <= x_i <= max_i</div>
+          </div>
+          <div>
+            <div style="font-weight:700;color:var(--text-primary);margin-bottom:6px;">3-Step GitHub Pages Deployment</div>
+            <ol style="margin:0 0 10px;padding-left:18px;display:flex;flex-direction:column;gap:5px;">
+              <li>Create a GitHub repository and upload this single <code>index.html</code> file.</li>
+              <li>(Optional) Edit your plant's base oils in Tab 3, click <strong>Download base_oils.csv</strong>, and upload <code>base_oils.csv</code> to the same repo folder.</li>
+              <li>Open <strong>Settings &rarr; Pages</strong>, select your branch (<code>main</code> / <code>root</code>), and save to publish live.</li>
+            </ol>
+            <div style="font-size:0.74rem;color:var(--text-muted);">
+              Verified: 40 °C (5 &amp; 100 cSt @ 50/50) &rarr; <strong>20.49 cSt (20.5)</strong> &bull; 100 °C (5.3 &amp; 7.6 cSt @ 16/84) &rarr; <strong>7.17 cSt</strong>.
+            </div>
+          </div>
+        </div>
+      </details>
     </div>
   </footer>
 
-  <!-- ======================================================================= -->
-  <!-- APPLICATION JAVASCRIPT                                                  -->
-  <!-- ======================================================================= -->
+  <!-- =========================================================================
+       APPLICATION JAVASCRIPT (100% SELF-CONTAINED)
+       ========================================================================= -->
   <script>
     (() => {
       'use strict';
 
-      /* ---------------------------------------------------------------------
-       * 1. CONSTANTS & DEFAULT BASE OIL LIBRARY
-       * -------------------------------------------------------------------*/
-      const PALETTE = ['#0284c7', '#0f766e', '#d97706', '#7c3aed', '#e11d48'];
+      /* -----------------------------------------------------------------------
+       * 1. CONSTANTS & BUILT-IN BASE OIL SHEET (10 BASE OILS)
+       * ---------------------------------------------------------------------*/
+      const COLORS = ['#1d4ed8', '#059669', '#d97706', '#e11d48', '#7c3aed'];
 
       const DEFAULT_LIBRARY = [
-        { name: 'SN 150', group: 'Group I', kv40: 30.0, kv100: 5.20, cost: 88 },
-        { name: 'SN 500', group: 'Group I', kv40: 95.0, kv100: 10.80, cost: 92 },
-        { name: 'BS 150 (Bright Stock)', group: 'Group I', kv40: 460.0, kv100: 31.50, cost: 118 },
-        { name: '70N', group: 'Group II', kv40: 13.5, kv100: 3.20, cost: 94 },
-        { name: '150N', group: 'Group II', kv40: 31.5, kv100: 5.40, cost: 96 },
-        { name: '500N', group: 'Group II', kv40: 98.0, kv100: 11.20, cost: 102 },
-        { name: 'Group III 4 cSt', group: 'Group III', kv40: 19.5, kv100: 4.20, cost: 125 },
-        { name: 'Group III 6 cSt', group: 'Group III', kv40: 35.0, kv100: 6.30, cost: 130 },
-        { name: 'Group III 8 cSt', group: 'Group III', kv40: 47.0, kv100: 7.90, cost: 136 },
-        { name: 'PAO 6', group: 'Group IV', kv40: 31.0, kv100: 5.90, cost: 245 }
+        { name: 'SN 70', group: 'Group I', kv40: 13.5, kv100: 3.20, kv_minus5: 165, cost_inr_kg: 82 },
+        { name: 'SN 150', group: 'Group I', kv40: 30.5, kv100: 5.20, kv_minus5: 520, cost_inr_kg: 86 },
+        { name: 'SN 500', group: 'Group I', kv40: 98.0, kv100: 10.80, kv_minus5: 3200, cost_inr_kg: 92 },
+        { name: 'Bright Stock BS 150', group: 'Group I', kv40: 470.0, kv100: 31.50, kv_minus5: 28000, cost_inr_kg: 118 },
+        { name: 'Group II N150', group: 'Group II', kv40: 31.0, kv100: 5.30, kv_minus5: 460, cost_inr_kg: 95 },
+        { name: 'Group II N220', group: 'Group II', kv40: 45.0, kv100: 6.80, kv_minus5: 820, cost_inr_kg: 98 },
+        { name: 'Group II N500', group: 'Group II', kv40: 102.0, kv100: 11.40, kv_minus5: 2900, cost_inr_kg: 104 },
+        { name: 'Group III 4 cSt', group: 'Group III', kv40: 19.5, kv100: 4.20, kv_minus5: 210, cost_inr_kg: 128 },
+        { name: 'Group III 6 cSt', group: 'Group III', kv40: 34.0, kv100: 6.20, kv_minus5: 490, cost_inr_kg: 134 },
+        { name: 'Group III 8 cSt', group: 'Group III', kv40: 47.0, kv100: 7.60, kv_minus5: 780, cost_inr_kg: 140 }
       ];
 
-      // Standard ASTM D2270 L & H lookup table for KV100 (Y) from 2 to 70 cSt
-      const ASTM_D2270_TABLE = [
-        [2.0, 7.994, 6.394], [2.5, 11.09, 8.78], [3.0, 14.87, 11.69], [3.5, 19.28, 15.01],
-        [4.0, 24.30, 18.69], [4.5, 29.93, 22.74], [5.0, 36.17, 27.14], [5.5, 43.00, 31.86],
-        [6.0, 50.43, 36.89], [6.5, 58.46, 42.20], [7.0, 67.09, 47.79], [7.5, 76.30, 53.65],
-        [8.0, 86.11, 59.77], [8.5, 96.51, 66.15], [9.0, 107.5, 72.77], [9.5, 119.1, 79.64],
-        [10.0, 131.3, 86.75], [11.0, 157.5, 101.7], [12.0, 186.0, 117.5], [13.0, 216.9, 134.2],
-        [14.0, 250.2, 151.7], [15.0, 285.8, 170.0], [16.0, 323.9, 189.0], [17.0, 364.3, 208.9],
-        [18.0, 407.1, 229.5], [19.0, 452.4, 250.8], [20.0, 500.0, 272.9], [22.0, 602.4, 319.1],
-        [24.0, 714.4, 368.1], [26.0, 836.0, 419.8], [28.0, 967.2, 474.1], [30.0, 1108.0, 531.0],
-        [35.0, 1500.0, 684.5], [40.0, 1951.0, 853.9], [45.0, 2461.0, 1039.0], [50.0, 3030.0, 1239.0],
-        [55.0, 3658.0, 1455.0], [60.0, 4345.0, 1686.0], [65.0, 5091.0, 1933.0], [70.0, 5896.0, 2195.0]
-      ];
-
-      /* ---------------------------------------------------------------------
-       * 2. ENGINEERING MATH FUNCTIONS
-       * -------------------------------------------------------------------*/
-      function vbn(v) {
-        if (!Number.isFinite(v) || v <= 0.2) return NaN;
-        return 14.534 * Math.log(Math.log(v + 0.8)) + 10.975;
+      /* -----------------------------------------------------------------------
+       * 2. EXACT SINGLE-TEMPERATURE WIDMAN VBI MATH
+       * ---------------------------------------------------------------------*/
+      function getActiveTempC() {
+        if (state.tempMode === '100') return 100;
+        if (state.tempMode === '40') return 40;
+        if (state.tempMode === '-5') return -5;
+        return Number.isFinite(state.customTempC) ? state.customTempC : 60;
       }
 
-      function invVbn(vbnMix) {
-        if (!Number.isFinite(vbnMix)) return NaN;
-        return Math.exp(Math.exp((vbnMix - 10.975) / 14.534)) - 0.8;
+      function getWidmanA(tempC) {
+        if (tempC === 100) return 3.2;
+        if (tempC === 40) return 9.8;
+        if (tempC === -5) return 14.0;
+        return Math.max(2.5, +(13.5 - 0.103 * tempC).toFixed(3));
       }
 
-      function walther(v) {
-        if (!Number.isFinite(v) || v <= 0.3) return NaN;
-        return Math.log10(Math.log10(v + 0.7));
+      function calcBI(kv, A) {
+        if (!Number.isFinite(kv) || kv <= 0) return NaN;
+        const logV = Math.log10(kv);
+        const denom = A + logV;
+        if (denom <= 1e-9) return NaN;
+        return logV / denom;
       }
 
-      function invWalther(wMix) {
-        if (!Number.isFinite(wMix)) return NaN;
-        return Math.pow(10, Math.pow(10, wMix)) - 0.7;
+      function invBI(bi, A) {
+        if (!Number.isFinite(bi) || bi >= 1.0 - 1e-12) return NaN;
+        return Math.pow(10, (A * bi) / (1 - bi));
       }
 
-      function toIndex(v, method) {
-        return method === 'walther' ? walther(v) : vbn(v);
-      }
-
-      function fromIndex(idx, method) {
-        return method === 'walther' ? invWalther(idx) : invVbn(idx);
-      }
-
-      /**
-       * ASTM D2270 Viscosity Index Calculation
-       * U = KV @ 40 °C, Y = KV @ 100 °C
-       */
-      function calculateVI(U, Y) {
-        if (!Number.isFinite(U) || !Number.isFinite(Y) || Y < 2.0 || U <= Y) return null;
-        let L, H;
-        if (Y > 70.0) {
-          L = 0.8353 * Y * Y + 14.67 * Y - 216.0;
-          H = 0.1684 * Y * Y + 11.85 * Y - 97.0;
-        } else {
-          // Linear interpolation in ASTM_D2270_TABLE
-          let i = 0;
-          while (i < ASTM_D2270_TABLE.length - 2 && ASTM_D2270_TABLE[i + 1][0] < Y) {
-            i++;
-          }
-          const [y0, l0, h0] = ASTM_D2270_TABLE[i];
-          const [y1, l1, h1] = ASTM_D2270_TABLE[i + 1];
-          const t = (Y - y0) / (y1 - y0);
-          L = l0 + t * (l1 - l0);
-          H = h0 + t * (h1 - h0);
+      function forwardWidmanMix(oils, fractions, A) {
+        let biMix = 0;
+        for (let i = 0; i < oils.length; i++) {
+          const x = fractions[i];
+          if (x <= 0) continue;
+          const bi = calcBI(Number(oils[i].kv), A);
+          if (!Number.isFinite(bi)) return null;
+          biMix += x * bi;
         }
-
-        if (U >= H) {
-          return ((L - U) / (L - H)) * 100.0;
-        } else {
-          const N = (Math.log10(H) - Math.log10(U)) / Math.log10(Y);
-          return ((Math.pow(10, N) - 1.0) / 0.00715) + 100.0;
-        }
+        const kvMix = invBI(biMix, A);
+        if (!Number.isFinite(kvMix) || kvMix <= 0) return null;
+        return { biMix, kvMix };
       }
 
-      /* ---------------------------------------------------------------------
-       * 3. LINEAR ALGEBRA & OPTIMIZATION SOLVERS (TAB 2)
-       * -------------------------------------------------------------------*/
+      /* -----------------------------------------------------------------------
+       * 3. EXACT REVERSE TARGET KV SOLVERS (2 TO 5 OILS)
+       * ---------------------------------------------------------------------*/
+      // Exact min and max achievable sum(bi_i * x_i) s.t. sum(x_i) = R, min_i <= x_i <= max_i
+      function achievableBIRange(bis, mins, maxs, R) {
+        const sumMin = mins.reduce((s, v) => s + v, 0);
+        const sumMax = maxs.reduce((s, v) => s + v, 0);
+        if (R < sumMin - 1e-9 || R > sumMax + 1e-9) return null;
 
-      // Solve 3x3 linear system A * x = b using Gaussian elimination with partial pivoting
-      function solve3x3(A, b) {
-        const M = [
-          [A[0][0], A[0][1], A[0][2], b[0]],
-          [A[1][0], A[1][1], A[1][2], b[1]],
-          [A[2][0], A[2][1], A[2][2], b[2]]
-        ];
-        for (let col = 0; col < 3; col++) {
-          let pivot = col;
-          for (let row = col + 1; row < 3; row++) {
-            if (Math.abs(M[row][col]) > Math.abs(M[pivot][col])) pivot = row;
+        const order = bis.map((val, i) => ({ val, i })).sort((a, b) => a.val - b.val);
+        const solveExtreme = (seq) => {
+          let rem = R - sumMin;
+          const x = [...mins];
+          for (const item of seq) {
+            const add = Math.min(rem, maxs[item.i] - mins[item.i]);
+            x[item.i] += add;
+            rem -= add;
           }
-          if (Math.abs(M[pivot][col]) < 1e-12) return null;
-          if (pivot !== col) {
-            const tmp = M[col]; M[col] = M[pivot]; M[pivot] = tmp;
-          }
-          for (let row = col + 1; row < 3; row++) {
-            const factor = M[row][col] / M[col][col];
-            for (let k = col; k < 4; k++) M[row][k] -= factor * M[col][k];
-          }
-        }
-        const x = [0, 0, 0];
-        for (let row = 2; row >= 0; row--) {
-          let sum = M[row][3];
-          for (let col = row + 1; col < 3; col++) sum -= M[row][col] * x[col];
-          x[row] = sum / M[row][row];
+          return {
+            bi: x.reduce((s, xi, i) => s + xi * bis[i], 0),
+            x
+          };
+        };
+        return {
+          minRes: solveExtreme(order),
+          maxRes: solveExtreme([...order].reverse())
+        };
+      }
+
+      // "Balanced Mix": Minimize sum((x_i - R/k)^2) s.t. sum(x_i)=R, sum(bi_i*x_i)=biRem, min_i <= x_i <= max_i
+      // Solved via Dykstra's alternating projection onto affine subspace & box constraints
+      function solveBalancedQP(bis, mins, maxs, R, biRem) {
+        const k = bis.length;
+        const center = new Array(k).fill(R / k);
+        const a11 = k;
+        const a12 = bis.reduce((s, v) => s + v, 0);
+        const a22 = bis.reduce((s, v) => s + v * v, 0);
+        const det = a11 * a22 - a12 * a12;
+
+        const projAffine = (v) => {
+          const r1 = R - v.reduce((s, u) => s + u, 0);
+          const r2 = biRem - v.reduce((s, u, i) => s + u * bis[i], 0);
+          if (Math.abs(det) < 1e-14) return v.map(u => u + r1 / k);
+          const l1 = (a22 * r1 - a12 * r2) / det;
+          const l2 = (-a12 * r1 + a11 * r2) / det;
+          return v.map((u, i) => u + l1 + l2 * bis[i]);
+        };
+
+        let x = [...center];
+        let p = new Array(k).fill(0);
+        let q = new Array(k).fill(0);
+        for (let iter = 0; iter < 800; iter++) {
+          const y = x.map((u, i) => u + p[i]);
+          const z = projAffine(y);
+          p = y.map((u, i) => u - z[i]);
+          const w = z.map((u, i) => u + q[i]);
+          const xNext = w.map((u, i) => Math.min(maxs[i], Math.max(mins[i], u)));
+          q = w.map((u, i) => u - xNext[i]);
+
+          let maxDiff = 0;
+          for (let i = 0; i < k; i++) maxDiff = Math.max(maxDiff, Math.abs(xNext[i] - x[i]));
+          x = xNext;
+          if (maxDiff < 1e-12) break;
         }
         return x;
       }
 
-      /**
-       * Exact min & max achievable weighted index sum(x_i * idx_i)
-       * subject to sum(x_i) = R and min_i <= x_i <= max_i
-       */
-      function computeAchievableRange(indices, mins, maxs, R) {
-        const n = indices.length;
-        const sumMin = mins.reduce((a, b) => a + b, 0);
-        const sumMax = maxs.reduce((a, b) => a + b, 0);
-        if (R < sumMin - 1e-9 || R > sumMax + 1e-9) return null;
-
-        // Greedy fill for minimum index: start at mins, allocate remaining R to lowest-index oils
-        const orderAsc = indices.map((v, i) => ({ v, i })).sort((a, b) => a.v - b.v);
-        let rem = R - sumMin;
-        let minVal = 0;
-        const xMin = [...mins];
-        for (const item of orderAsc) {
-          const add = Math.min(rem, maxs[item.i] - mins[item.i]);
-          xMin[item.i] += add;
-          rem -= add;
-        }
-        for (let i = 0; i < n; i++) minVal += xMin[i] * indices[i];
-
-        // Greedy fill for maximum index: start at mins, allocate remaining R to highest-index oils
-        const orderDesc = [...orderAsc].reverse();
-        rem = R - sumMin;
-        let maxVal = 0;
-        const xMax = [...mins];
-        for (const item of orderDesc) {
-          const add = Math.min(rem, maxs[item.i] - mins[item.i]);
-          xMax[item.i] += add;
-          rem -= add;
-        }
-        for (let i = 0; i < n; i++) maxVal += xMax[i] * indices[i];
-
-        return { minVal, maxVal };
-      }
-
-      /**
-       * Single-Target Exact LP Solver (Lowest Cost) via Vertex Enumeration
-       * n <= 5 free variables, 2 equality constraints: sum(x)=R, sum(x*idx)=T
-       */
-      function solveSingleTargetLowestCost(indices, costs, mins, maxs, R, T) {
-        const n = indices.length;
+      // "Lowest Cost": Exact Linear Program evaluating all basic feasible extreme points
+      function solveLowestCostLP(bis, costs, mins, maxs, R, biRem) {
+        const k = bis.length;
+        const EPS = 1e-8;
         let bestX = null;
         let bestCost = Infinity;
-        const EPS = 1e-7;
 
-        // Choose 2 basic variables (i, j); remaining n-2 sit at their min or max bounds
-        for (let i = 0; i < n; i++) {
-          for (let j = i + 1; j < n; j++) {
-            const det = indices[i] - indices[j];
-            if (Math.abs(det) < 1e-12) continue;
-
+        for (let i = 0; i < k; i++) {
+          for (let j = i + 1; j < k; j++) {
+            const det = bis[i] - bis[j];
+            if (Math.abs(det) < 1e-13) continue;
             const nonBasic = [];
-            for (let k = 0; k < n; k++) if (k !== i && k !== j) nonBasic.push(k);
+            for (let m = 0; m < k; m++) if (m !== i && m !== j) nonBasic.push(m);
             const combos = 1 << nonBasic.length;
 
             for (let mask = 0; mask < combos; mask++) {
-              const x = new Array(n).fill(0);
-              let sumNb = 0, idxNb = 0;
+              const x = new Array(k).fill(0);
+              let sumNb = 0;
+              let biNb = 0;
               for (let b = 0; b < nonBasic.length; b++) {
-                const k = nonBasic[b];
-                const val = (mask & (1 << b)) ? maxs[k] : mins[k];
-                x[k] = val;
+                const idx = nonBasic[b];
+                const val = (mask & (1 << b)) ? maxs[idx] : mins[idx];
+                x[idx] = val;
                 sumNb += val;
-                idxNb += val * indices[k];
+                biNb += val * bis[idx];
               }
               const remR = R - sumNb;
-              const remT = T - idxNb;
-              const xi = (remT - remR * indices[j]) / det;
+              const remBI = biRem - biNb;
+              const xi = (remBI - remR * bis[j]) / det;
               const xj = remR - xi;
 
               if (xi >= mins[i] - EPS && xi <= maxs[i] + EPS &&
                   xj >= mins[j] - EPS && xj <= maxs[j] + EPS) {
                 x[i] = Math.min(maxs[i], Math.max(mins[i], xi));
                 x[j] = Math.min(maxs[j], Math.max(mins[j], xj));
-                let c = 0;
-                for (let k = 0; k < n; k++) c += x[k] * costs[k];
-                if (c < bestCost) {
-                  bestCost = c;
+                const cost = x.reduce((s, u, idx) => s + u * costs[idx], 0);
+                if (cost < bestCost) {
+                  bestCost = cost;
                   bestX = x;
                 }
               }
@@ -752,247 +1398,62 @@
         return bestX;
       }
 
-      /**
-       * Single-Target Balanced Mix Solver (Strictly Convex QP)
-       * Minimizes sum((x_i - avg)^2) s.t. sum(x)=R, sum(x*idx)=T, min <= x <= max
-       * Uses alternating Dykstra / Lagrange projection onto affine subspace & box
-       */
-      function solveSingleTargetBalanced(indices, mins, maxs, R, T) {
-        const n = indices.length;
-        // Start from equal split
-        let x = new Array(n).fill(R / n);
-
-        // Precompute affine projection onto { sum(x)=R, sum(x*idx)=T }
-        const a11 = n;
-        const a12 = indices.reduce((a, b) => a + b, 0);
-        const a22 = indices.reduce((a, b) => a + b * b, 0);
-        const det = a11 * a22 - a12 * a12;
-
-        const projectAffine = (v) => {
-          const r1 = R - v.reduce((a, b) => a + b, 0);
-          const r2 = T - v.reduce((a, b, i) => a + b * indices[i], 0);
-          if (Math.abs(det) < 1e-12) {
-            return v.map(val => val + r1 / n);
-          }
-          const lam1 = (a22 * r1 - a12 * r2) / det;
-          const lam2 = (-a12 * r1 + a11 * r2) / det;
-          return v.map((val, i) => val + lam1 + lam2 * indices[i]);
-        };
-
-        // Dykstra's projection algorithm (guarantees exact minimum-norm / closest-to-equal-split solution)
-        let p = new Array(n).fill(0);
-        let q = new Array(n).fill(0);
-
-        for (let iter = 0; iter < 400; iter++) {
-          const y = x.map((val, i) => val + p[i]);
-          const z = projectAffine(y);
-          p = y.map((val, i) => val - z[i]);
-
-          const w = z.map((val, i) => val + q[i]);
-          const xNext = w.map((val, i) => Math.min(maxs[i], Math.max(mins[i], val)));
-          q = w.map((val, i) => val - xNext[i]);
-
-          let maxDiff = 0;
-          for (let i = 0; i < n; i++) maxDiff = Math.max(maxDiff, Math.abs(xNext[i] - x[i]));
-          x = xNext;
-          if (maxDiff < 1e-10) break;
-        }
-        return x;
-      }
-
-      /**
-       * Dual-Target Solver (KV40 & KV100 simultaneously)
-       * Enforces sum(x)=R, sum(x*idx40)=T40, sum(x*idx100)=T100, min <= x <= max
-       */
-      function solveDualTarget(idx40, idx100, costs, mins, maxs, R, T40, T100, optMode) {
-        const n = idx40.length;
-        const EPS = 1e-6;
-
-        // 1. Try exact vertex enumeration (choose 3 basic variables, rest at min/max)
-        const feasibleVertices = [];
-        for (let i = 0; i < n; i++) {
-          for (let j = i + 1; j < n; j++) {
-            for (let k = j + 1; k < n; k++) {
-              const nonBasic = [];
-              for (let m = 0; m < n; m++) if (m !== i && m !== j && m !== k) nonBasic.push(m);
-              const combos = 1 << nonBasic.length;
-
-              for (let mask = 0; mask < combos; mask++) {
-                const x = new Array(n).fill(0);
-                let sNb = 0, s40 = 0, s100 = 0;
-                for (let b = 0; b < nonBasic.length; b++) {
-                  const m = nonBasic[b];
-                  const val = (mask & (1 << b)) ? maxs[m] : mins[m];
-                  x[m] = val;
-                  sNb += val;
-                  s40 += val * idx40[m];
-                  s100 += val * idx100[m];
-                }
-                const A = [
-                  [1, 1, 1],
-                  [idx40[i], idx40[j], idx40[k]],
-                  [idx100[i], idx100[j], idx100[k]]
-                ];
-                const sol = solve3x3(A, [R - sNb, T40 - s40, T100 - s100]);
-                if (!sol) continue;
-                const [xi, xj, xk] = sol;
-                if (xi >= mins[i] - EPS && xi <= maxs[i] + EPS &&
-                    xj >= mins[j] - EPS && xj <= maxs[j] + EPS &&
-                    xk >= mins[k] - EPS && xk <= maxs[k] + EPS) {
-                  x[i] = Math.min(maxs[i], Math.max(mins[i], xi));
-                  x[j] = Math.min(maxs[j], Math.max(mins[j], xj));
-                  x[k] = Math.min(maxs[k], Math.max(mins[k], xk));
-                  feasibleVertices.push(x);
-                }
-              }
-            }
-          }
-        }
-
-        if (feasibleVertices.length > 0) {
-          if (optMode === 'cost' || n === 3) {
-            let best = feasibleVertices[0];
-            let bestCost = Infinity;
-            for (const v of feasibleVertices) {
-              const c = v.reduce((acc, val, idx) => acc + val * costs[idx], 0);
-              if (c < bestCost) { bestCost = c; best = v; }
-            }
-            return { x: best, exact: true };
-          } else {
-            // Balanced mix: average of feasible vertices is guaranteed feasible and smooth,
-            // then refine toward equal split via Dykstra projection onto the 3-equation subspace
-            let x = new Array(n).fill(R / n);
-            const A = [
-              new Array(n).fill(1),
-              idx40,
-              idx100
-            ];
-            // Build Gram matrix G = A * A^T (3x3)
-            const G = [[0,0,0],[0,0,0],[0,0,0]];
-            for (let r = 0; r < 3; r++) {
-              for (let c = 0; c < 3; c++) {
-                let s = 0;
-                for (let m = 0; m < n; m++) s += A[r][m] * A[c][m];
-                G[r][c] = s;
-              }
-            }
-            const projectSubspace = (v) => {
-              const res = [
-                R - v.reduce((a, b) => a + b, 0),
-                T40 - v.reduce((a, b, m) => a + b * idx40[m], 0),
-                T100 - v.reduce((a, b, m) => a + b * idx100[m], 0)
-              ];
-              const lam = solve3x3(G, res);
-              if (!lam) return v;
-              return v.map((val, m) => val + lam[0] + lam[1] * idx40[m] + lam[2] * idx100[m]);
-            };
-            let p = new Array(n).fill(0), q = new Array(n).fill(0);
-            for (let iter = 0; iter < 500; iter++) {
-              const y = x.map((val, m) => val + p[m]);
-              const z = projectSubspace(y);
-              p = y.map((val, m) => val - z[m]);
-              const w = z.map((val, m) => val + q[m]);
-              const xNext = w.map((val, m) => Math.min(maxs[m], Math.max(mins[m], val)));
-              q = w.map((val, m) => val - xNext[m]);
-              let diff = 0;
-              for (let m = 0; m < n; m++) diff = Math.max(diff, Math.abs(xNext[m] - x[m]));
-              x = xNext;
-              if (diff < 1e-10) break;
-            }
-            return { x, exact: true };
-          }
-        }
-
-        // 2. If exact dual target is infeasible, find closest achievable blend via projected gradient descent
-        let x = new Array(n).fill(R / n);
-        // Project onto simplex { sum(x)=R, min <= x <= max }
-        const projectSimplexBox = (v) => {
-          let lo = -1e4, hi = 1e4;
-          for (let iter = 0; iter < 60; iter++) {
-            const mid = 0.5 * (lo + hi);
-            let s = 0;
-            for (let m = 0; m < n; m++) s += Math.min(maxs[m], Math.max(mins[m], v[m] - mid));
-            if (s > R) lo = mid; else hi = mid;
-          }
-          const tau = 0.5 * (lo + hi);
-          return v.map((val, m) => Math.min(maxs[m], Math.max(mins[m], val - tau)));
-        };
-
-        x = projectSimplexBox(x);
-        const scale40 = Math.max(1e-3, Math.abs(T40));
-        const scale100 = Math.max(1e-3, Math.abs(T100));
-        for (let iter = 0; iter < 600; iter++) {
-          const e40 = (x.reduce((a, b, m) => a + b * idx40[m], 0) - T40) / scale40;
-          const e100 = (x.reduce((a, b, m) => a + b * idx100[m], 0) - T100) / scale100;
-          const grad = x.map((_, m) => (e40 * idx40[m] / scale40) + (e100 * idx100[m] / scale100));
-          const lr = 0.15 / (1 + iter * 0.005);
-          x = projectSimplexBox(x.map((val, m) => val - lr * grad[m]));
-        }
-        return { x, exact: false };
-      }
-
-      /* ---------------------------------------------------------------------
+      /* -----------------------------------------------------------------------
        * 4. APPLICATION STATE
-       * -------------------------------------------------------------------*/
+       * ---------------------------------------------------------------------*/
       const state = {
-        method: 'refutas',      // 'refutas' | 'walther'
-        tempBasis: 'both',      // 'both' | '100' | '40'
-        activeTab: 'forward',   // 'forward' | 'reverse' | 'library'
+        activeTab: 'mix',
+        tempMode: '100',   // '100' | '40' | '-5' | 'custom'
+        customTempC: 60,
         library: [],
-        librarySource: 'Built-in Library',
-        fwdOils: [
-          { name: 'SN 150', kv40: 30.0, kv100: 5.20, pct: 50, cost: 88 },
-          { name: 'SN 500', kv40: 95.0, kv100: 10.80, pct: 35, cost: 92 },
-          { name: 'BS 150 (Bright Stock)', kv40: 460.0, kv100: 31.50, pct: 15, cost: 118 }
+        librarySource: 'Using built-in library — upload base_oils.csv to your GitHub repo to customize',
+        mixOils: [
+          { name: 'SN 150', kv: 5.20, pct: 50, cost: 86 },
+          { name: 'SN 500', kv: 10.80, pct: 35, cost: 92 },
+          { name: 'Bright Stock BS 150', kv: 31.50, pct: 15, cost: 118 }
         ],
-        revMode: '100',         // '100' | '40' | 'both'
-        revOptMode: 'balanced', // 'balanced' | 'cost'
-        revTarget100: 8.5,
-        revTarget40: 68.0,
-        revOils: [
-          { name: 'SN 150', kv40: 30.0, kv100: 5.20, cost: 88, mode: 'free', fixedPct: 0, minPct: 0, maxPct: 100 },
-          { name: 'SN 500', kv40: 95.0, kv100: 10.80, cost: 92, mode: 'free', fixedPct: 0, minPct: 0, maxPct: 100 },
-          { name: 'BS 150 (Bright Stock)', kv40: 460.0, kv100: 31.50, cost: 118, mode: 'free', fixedPct: 0, minPct: 0, maxPct: 100 }
+        targetKV: 8.50,
+        solverStrategy: 'balanced', // 'balanced' | 'cost'
+        solverOils: [
+          { name: 'SN 150', kv: 5.20, cost: 86, locked: false, fixedPct: 0, minPct: 0, maxPct: 100 },
+          { name: 'SN 500', kv: 10.80, cost: 92, locked: false, fixedPct: 0, minPct: 0, maxPct: 100 },
+          { name: 'Bright Stock BS 150', kv: 31.50, cost: 118, locked: false, fixedPct: 0, minPct: 0, maxPct: 100 }
         ],
-        lastRevSolution: null
+        lastSolvedPcts: null
       };
 
-      /* ---------------------------------------------------------------------
-       * 5. UTILITIES (TOAST, CSV PARSE/EXPORT, FORMATTING)
-       * -------------------------------------------------------------------*/
-      function showToast(message, type = 'info') {
+      /* -----------------------------------------------------------------------
+       * 5. UTILITIES (TOAST, CSV, FORMAT, LIBRARY KV LOOKUP)
+       * ---------------------------------------------------------------------*/
+      function toast(msg, type = 'info') {
         const container = document.getElementById('toast-container');
-        const colors = {
-          info: 'bg-navy-800 text-white border-navy-700',
-          success: 'bg-emerald-700 text-white border-emerald-600',
-          warning: 'bg-amber-600 text-white border-amber-500',
-          error: 'bg-rose-700 text-white border-rose-600'
-        };
         const el = document.createElement('div');
-        el.className = `pointer-events-auto px-4 py-3 rounded-lg shadow-lg border text-xs font-medium transition-all duration-300 ${colors[type] || colors.info}`;
-        el.textContent = message;
+        el.className = `toast toast-${type}`;
+        el.textContent = msg;
         container.appendChild(el);
         setTimeout(() => {
-          el.classList.add('opacity-0', 'translate-y-2');
-          setTimeout(() => el.remove(), 300);
-        }, 3200);
+          el.style.opacity = '0';
+          el.style.transform = 'translateY(6px)';
+          setTimeout(() => el.remove(), 260);
+        }, 3000);
       }
 
       function fmt(val, dec = 2) {
         return Number.isFinite(val) ? val.toFixed(dec) : '--';
       }
 
-      function escapeCsvCell(val) {
-        const str = String(val ?? '');
-        if (str.includes(',') || str.includes('"') || str.includes('\n')) {
-          return `"${str.replace(/"/g, '""')}"`;
-        }
-        return str;
+      function escHtml(str) {
+        return String(str ?? '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      }
+
+      function escCsv(val) {
+        const s = String(val ?? '');
+        return (s.includes(',') || s.includes('"') || s.includes('\n')) ? `"${s.replace(/"/g, '""')}"` : s;
       }
 
       function downloadCsv(filename, rows) {
-        const csvContent = rows.map(r => r.map(escapeCsvCell).join(',')).join('\n');
-        const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+        const csv = rows.map(r => r.map(escCsv).join(',')).join('\n');
+        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
@@ -1003,592 +1464,579 @@
         URL.revokeObjectURL(url);
       }
 
-      function parseCsvText(text) {
+      function parseCsv(text) {
         const lines = text.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
         if (lines.length < 2) return null;
 
         const splitLine = (line) => {
           const out = [];
-          let cur = '', inQuotes = false;
+          let cur = '', inQ = false;
           for (let i = 0; i < line.length; i++) {
-            const ch = line[i];
-            if (ch === '"') {
-              if (inQuotes && line[i + 1] === '"') { cur += '"'; i++; }
-              else inQuotes = !inQuotes;
-            } else if (ch === ',' && !inQuotes) {
+            const c = line[i];
+            if (c === '"') {
+              if (inQ && line[i + 1] === '"') { cur += '"'; i++; }
+              else inQ = !inQ;
+            } else if (c === ',' && !inQ) {
               out.push(cur.trim());
               cur = '';
             } else {
-              cur += ch;
+              cur += c;
             }
           }
           out.push(cur.trim());
           return out;
         };
 
-        const headers = splitLine(lines[0]).map(h => h.toLowerCase().replace(/[^a-z0-9]/g, ''));
-        const idxName = headers.findIndex(h => h.includes('name') || h.includes('oil'));
-        const idxGroup = headers.findIndex(h => h.includes('group') || h.includes('api'));
-        const idx40 = headers.findIndex(h => h.includes('40'));
-        const idx100 = headers.findIndex(h => h.includes('100'));
-        const idxCost = headers.findIndex(h => h.includes('cost') || h.includes('price') || h.includes('rate'));
+        const hdrs = splitLine(lines[0]).map(h => h.toLowerCase().replace(/[^a-z0-9]/g, ''));
+        const iName = hdrs.findIndex(h => h === 'name' || h.includes('name') || h.includes('oil'));
+        const iGroup = hdrs.findIndex(h => h.includes('group') || h.includes('api'));
+        const i40 = hdrs.findIndex(h => h.includes('40'));
+        const i100 = hdrs.findIndex(h => h.includes('100'));
+        const iM5 = hdrs.findIndex(h => h.includes('minus5') || h.includes('5'));
+        const iCost = hdrs.findIndex(h => h.includes('cost') || h.includes('price') || h.includes('inr'));
 
-        if (idxName === -1 || (idx40 === -1 && idx100 === -1)) return null;
+        if (iName === -1 || (i40 === -1 && i100 === -1)) return null;
 
-        const oils = [];
-        for (let i = 1; i < lines.length; i++) {
-          const cols = splitLine(lines[i]);
-          const name = cols[idxName];
+        const parsed = [];
+        for (let r = 1; r < lines.length; r++) {
+          const cols = splitLine(lines[r]);
+          const name = cols[iName];
           if (!name) continue;
-          const kv40 = idx40 !== -1 ? parseFloat(cols[idx40]) : NaN;
-          const kv100 = idx100 !== -1 ? parseFloat(cols[idx100]) : NaN;
-          const cost = idxCost !== -1 ? parseFloat(cols[idxCost]) : 0;
-          const group = idxGroup !== -1 ? (cols[idxGroup] || 'Custom') : 'Custom';
-          oils.push({
+          const kv40 = i40 !== -1 ? parseFloat(cols[i40]) : NaN;
+          const kv100 = i100 !== -1 ? parseFloat(cols[i100]) : NaN;
+          const kvM5 = iM5 !== -1 ? parseFloat(cols[iM5]) : NaN;
+          const cost = iCost !== -1 ? parseFloat(cols[iCost]) : 0;
+          parsed.push({
             name,
-            group,
-            kv40: Number.isFinite(kv40) ? kv40 : 0,
-            kv100: Number.isFinite(kv100) ? kv100 : 0,
-            cost: Number.isFinite(cost) ? cost : 0
+            group: iGroup !== -1 ? (cols[iGroup] || 'Custom') : 'Custom',
+            kv40: Number.isFinite(kv40) ? kv40 : 30.0,
+            kv100: Number.isFinite(kv100) ? kv100 : 5.2,
+            kv_minus5: Number.isFinite(kvM5) ? kvM5 : 400,
+            cost_inr_kg: Number.isFinite(cost) ? cost : 0
           });
         }
-        return oils.length > 0 ? oils : null;
+        return parsed.length ? parsed : null;
       }
 
-      function updateLibraryBadge() {
-        document.querySelectorAll('.library-badge-text').forEach(el => {
-          el.textContent = state.librarySource;
-        });
+      // Extract KV from a library oil entry matching the active temperature
+      function getLibraryKvForActiveTemp(libOil) {
+        const t = getActiveTempC();
+        if (t === 100) return Number(libOil.kv100);
+        if (t === 40) return Number(libOil.kv40);
+        if (t === -5) return Number(libOil.kv_minus5) || Number(libOil.kv40);
+        // Log-log Walther interpolation between 40 C and 100 C for custom temperature
+        const v40 = Number(libOil.kv40);
+        const v100 = Number(libOil.kv100);
+        if (v40 > v100 && v100 > 0.2) {
+          const w40 = Math.log10(Math.log10(v40 + 0.7));
+          const w100 = Math.log10(Math.log10(v100 + 0.7));
+          const t40 = Math.log10(40 + 273.15);
+          const t100 = Math.log10(100 + 273.15);
+          const wt = w40 + ((w100 - w40) / (t100 - t40)) * (Math.log10(t + 273.15) - t40);
+          const est = Math.pow(10, Math.pow(10, wt)) - 0.7;
+          if (Number.isFinite(est) && est > 0) return Number(est.toFixed(2));
+        }
+        return v100;
       }
 
-      function saveLibraryLocal() {
-        try {
-          localStorage.setItem('base_oil_library_v1', JSON.stringify(state.library));
-        } catch (e) { /* ignore storage quota errors */ }
-      }
-
-      /* ---------------------------------------------------------------------
-       * 6. TEMPERATURE COLUMN VISIBILITY HELPER
-       * -------------------------------------------------------------------*/
-      function applyTempBasisVisibility() {
-        const show40 = state.tempBasis === 'both' || state.tempBasis === '40';
-        const show100 = state.tempBasis === 'both' || state.tempBasis === '100';
-        document.querySelectorAll('.col-kv40').forEach(el => el.classList.toggle('hidden', !show40));
-        document.querySelectorAll('.col-kv100').forEach(el => el.classList.toggle('hidden', !show100));
-      }
-
-      function buildPresetOptions(selectedName) {
-        let html = `<option value="">-- Custom --</option>`;
-        state.library.forEach((oil, idx) => {
-          const sel = oil.name === selectedName ? 'selected' : '';
-          html += `<option value="${idx}" ${sel}>${oil.name} (${oil.group})</option>`;
+      function presetOptionsHtml(selectedName) {
+        let html = '<option value="">-- Custom Oil --</option>';
+        state.library.forEach((o, i) => {
+          const sel = o.name === selectedName ? 'selected' : '';
+          html += `<option value="${i}" ${sel}>${escHtml(o.name)} (${escHtml(o.group)})</option>`;
         });
         return html;
       }
 
-      /* ---------------------------------------------------------------------
-       * 7. TAB 1: FORWARD CALCULATOR RENDERING & COMPUTATION
-       * -------------------------------------------------------------------*/
-      function renderForwardTable() {
-        const tbody = document.getElementById('fwd-tbody');
+      function saveLibraryLocal() {
+        try { localStorage.setItem('widman_base_oils_v1', JSON.stringify(state.library)); } catch (e) {}
+      }
+
+      /* -----------------------------------------------------------------------
+       * 6. GLOBAL TEMPERATURE & PRESET HANDLING
+       * ---------------------------------------------------------------------*/
+      function syncTemperatureUI(autoFillLibraryOils = true) {
+        const t = getActiveTempC();
+        const A = getWidmanA(t);
+        const tLabel = `${t} °C`;
+
+        document.querySelectorAll('.temp-btn').forEach(b => {
+          b.classList.toggle('active', b.dataset.tempMode === state.tempMode);
+        });
+        document.getElementById('custom-temp-box').classList.toggle('hidden', state.tempMode !== 'custom');
+        document.getElementById('active-constant-badge').textContent = `Temp: ${tLabel} • Widman A(T) = ${A.toFixed(3)}`;
+
+        document.querySelectorAll('.active-temp-label').forEach(el => { el.textContent = tLabel; });
+        document.getElementById('mix-kv-col-hdr').textContent = `KV @ ${tLabel} (cSt)`;
+        document.getElementById('sol-kv-col-hdr').textContent = `KV @ ${tLabel}`;
+        document.getElementById('kpi-temp-pill').textContent = tLabel;
+        document.getElementById('sol-temp-pill').textContent = tLabel;
+        document.getElementById('kpi-a-note').textContent = `Using A(T) = ${A.toFixed(3)}`;
+
+        if (autoFillLibraryOils) {
+          let updatedCount = 0;
+          state.mixOils.forEach(o => {
+            const match = state.library.find(lib => lib.name === o.name);
+            if (match) { o.kv = getLibraryKvForActiveTemp(match); updatedCount++; }
+          });
+          state.solverOils.forEach(o => {
+            const match = state.library.find(lib => lib.name === o.name);
+            if (match) { o.kv = getLibraryKvForActiveTemp(match); updatedCount++; }
+          });
+          if (updatedCount > 0) {
+            toast(`Updated library-linked oil KVs to ${tLabel}.`, 'info');
+          }
+        }
+
+        renderMixTable();
+        renderSolverTable();
+      }
+
+      function applyPreset(presetKey) {
+        if (presetKey === 'widman40') {
+          state.tempMode = '40';
+          state.mixOils = [
+            { name: 'Light Oil (5 cSt)', kv: 5.0, pct: 50, cost: 85 },
+            { name: 'Heavy Oil (100 cSt)', kv: 100.0, pct: 50, cost: 110 }
+          ];
+          state.targetKV = 20.5;
+          state.solverOils = [
+            { name: 'Light Oil (5 cSt)', kv: 5.0, cost: 85, locked: false, fixedPct: 0, minPct: 0, maxPct: 100 },
+            { name: 'Heavy Oil (100 cSt)', kv: 100.0, cost: 110, locked: false, fixedPct: 0, minPct: 0, maxPct: 100 }
+          ];
+          document.getElementById('solver-target-kv').value = 20.5;
+          syncTemperatureUI(false);
+          toast('Loaded Widman 40°C check: 5 cSt (50%) + 100 cSt (50%) → 20.5 cSt', 'ok');
+        } else if (presetKey === 'two100') {
+          state.tempMode = '100';
+          state.mixOils = [
+            { name: 'Base Oil 1', kv: 5.3, pct: 16, cost: 90 },
+            { name: 'Base Oil 2', kv: 7.6, pct: 84, cost: 95 }
+          ];
+          state.targetKV = 7.17;
+          state.solverOils = [
+            { name: 'Base Oil 1', kv: 5.3, cost: 90, locked: false, fixedPct: 0, minPct: 0, maxPct: 100 },
+            { name: 'Base Oil 2', kv: 7.6, cost: 95, locked: false, fixedPct: 0, minPct: 0, maxPct: 100 }
+          ];
+          document.getElementById('solver-target-kv').value = 7.17;
+          syncTemperatureUI(false);
+          toast('Loaded 2-Oil 100°C check: 5.3 cSt (16%) + 7.6 cSt (84%)', 'ok');
+        } else if (presetKey === 'three100') {
+          state.tempMode = '100';
+          state.mixOils = [
+            { name: 'SN 150', kv: 5.20, pct: 50, cost: 86 },
+            { name: 'SN 500', kv: 10.80, pct: 35, cost: 92 },
+            { name: 'Bright Stock BS 150', kv: 31.50, pct: 15, cost: 118 }
+          ];
+          state.targetKV = 8.50;
+          state.solverOils = [
+            { name: 'SN 150', kv: 5.20, cost: 86, locked: false, fixedPct: 0, minPct: 0, maxPct: 100 },
+            { name: 'SN 500', kv: 10.80, cost: 92, locked: false, fixedPct: 0, minPct: 0, maxPct: 100 },
+            { name: 'Bright Stock BS 150', kv: 31.50, cost: 118, locked: false, fixedPct: 0, minPct: 0, maxPct: 100 }
+          ];
+          document.getElementById('solver-target-kv').value = 8.50;
+          syncTemperatureUI(false);
+          toast('Loaded 3-Oil 100°C blend (SN 150 / SN 500 / BS 150)', 'ok');
+        }
+      }
+
+      /* -----------------------------------------------------------------------
+       * 7. TAB 1: MIX KV CALCULATOR (FORWARD)
+       * ---------------------------------------------------------------------*/
+      function renderMixTable() {
+        const tbody = document.getElementById('mix-tbody');
         tbody.innerHTML = '';
+        const A = getWidmanA(getActiveTempC());
 
-        state.fwdOils.forEach((oil, idx) => {
+        state.mixOils.forEach((oil, idx) => {
+          const color = COLORS[idx % COLORS.length];
+          const bi = calcBI(Number(oil.kv), A);
+          const invalidKv = !Number.isFinite(bi);
+
           const tr = document.createElement('tr');
-          tr.className = 'hover:bg-slate-50/70 transition-colors';
-          const color = PALETTE[idx % PALETTE.length];
-
           tr.innerHTML = `
-            <td class="py-2.5 pl-5 pr-2">
-              <span class="inline-flex items-center justify-center w-6 h-6 rounded-full text-xs font-bold text-white" style="background:${color}">${idx + 1}</span>
-            </td>
-            <td class="py-2.5 px-2">
-              <select data-idx="${idx}" class="fwd-preset w-full text-xs rounded-lg border border-slate-300 px-2 py-1.5 bg-white focus:outline-none focus:ring-2 focus:ring-sky-500">
-                ${buildPresetOptions(oil.name)}
-              </select>
-            </td>
-            <td class="py-2.5 px-2">
-              <input data-idx="${idx}" data-field="name" type="text" value="${oil.name}" class="fwd-input w-full text-xs sm:text-sm font-medium rounded-lg border border-slate-300 px-2.5 py-1.5 focus:outline-none focus:ring-2 focus:ring-sky-500">
-            </td>
-            <td class="py-2.5 px-2 col-kv40">
-              <input data-idx="${idx}" data-field="kv40" type="number" step="0.1" min="0.5" value="${oil.kv40}" class="fwd-input w-full text-xs sm:text-sm tabular-nums rounded-lg border border-slate-300 px-2.5 py-1.5 focus:outline-none focus:ring-2 focus:ring-sky-500">
-            </td>
-            <td class="py-2.5 px-2 col-kv100">
-              <input data-idx="${idx}" data-field="kv100" type="number" step="0.01" min="0.3" value="${oil.kv100}" class="fwd-input w-full text-xs sm:text-sm tabular-nums rounded-lg border border-slate-300 px-2.5 py-1.5 focus:outline-none focus:ring-2 focus:ring-sky-500">
-            </td>
-            <td class="py-2.5 px-2">
-              <div class="flex items-center gap-1">
-                <input data-idx="${idx}" data-field="pct" type="number" step="0.1" min="0" max="100" value="${oil.pct}" class="fwd-input w-20 text-xs sm:text-sm font-bold tabular-nums rounded-lg border border-slate-300 px-2 py-1.5 focus:outline-none focus:ring-2 focus:ring-sky-500">
-                <button data-idx="${idx}" type="button" class="fwd-fill-rest px-2 py-1.5 text-[11px] font-semibold rounded-lg bg-slate-100 hover:bg-sky-100 hover:text-sky-800 text-slate-600 transition-colors" title="Fill remaining percentage to 100%">Rest</button>
+            <td style="padding-left:18px"><span class="row-num" style="background:${color}">${idx + 1}</span></td>
+            <td><select class="ctrl mix-preset" data-idx="${idx}">${presetOptionsHtml(oil.name)}</select></td>
+            <td><input type="text" class="mix-in" data-idx="${idx}" data-field="name" value="${escHtml(oil.name)}"></td>
+            <td><input type="number" step="0.01" min="0.01" class="mix-in tabular ${invalidKv ? 'invalid-input' : ''}" data-idx="${idx}" data-field="kv" value="${oil.kv}"></td>
+            <td>
+              <div style="display:flex;align-items:center;gap:5px;">
+                <input type="number" step="0.1" min="0" max="100" class="mix-in tabular" style="font-weight:700;width:85px;" data-idx="${idx}" data-field="pct" value="${oil.pct}">
+                <button type="button" class="btn btn-xs mix-rest" data-idx="${idx}" title="Fill remaining percentage to 100%">Rest</button>
               </div>
             </td>
-            <td class="py-2.5 px-2">
-              <input data-idx="${idx}" data-field="cost" type="number" step="0.5" min="0" value="${oil.cost}" class="fwd-input w-full text-xs sm:text-sm tabular-nums rounded-lg border border-slate-300 px-2.5 py-1.5 focus:outline-none focus:ring-2 focus:ring-sky-500">
-            </td>
-            <td class="py-2.5 pl-2 pr-5 text-right">
-              <button data-idx="${idx}" type="button" class="fwd-del-btn p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition-colors disabled:opacity-30" ${state.fwdOils.length <= 2 ? 'disabled' : ''}>
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+            <td><input type="number" step="0.5" min="0" class="mix-in tabular" data-idx="${idx}" data-field="cost" value="${oil.cost}"></td>
+            <td><span class="pill pill-neutral tabular" id="mix-bi-${idx}">${Number.isFinite(bi) ? bi.toFixed(5) : '--'}</span></td>
+            <td style="padding-right:16px;text-align:right">
+              <button type="button" class="btn-icon mix-del" data-idx="${idx}" ${state.mixOils.length <= 2 ? 'disabled' : ''} title="Remove base oil">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>
               </button>
             </td>
           `;
           tbody.appendChild(tr);
         });
 
-        document.getElementById('fwd-add-btn').disabled = state.fwdOils.length >= 5;
-        applyTempBasisVisibility();
-        computeForward();
+        document.getElementById('mix-add-btn').disabled = state.mixOils.length >= 5;
+        computeMix();
       }
 
-      function computeForward() {
-        const oils = state.fwdOils;
-        const totalPct = oils.reduce((s, o) => s + (Number(o.pct) || 0), 0);
-        const badge = document.getElementById('fwd-total-badge');
-        const warn = document.getElementById('fwd-sum-warning');
+      function computeMix() {
+        const oils = state.mixOils;
+        const A = getWidmanA(getActiveTempC());
+        const totalPct = oils.reduce((s, o) => s + Math.max(0, Number(o.pct) || 0), 0);
 
-        badge.textContent = `Total: ${totalPct.toFixed(2)}%`;
-        const isExact100 = Math.abs(totalPct - 100) < 0.01;
-        badge.className = isExact100
-          ? 'inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold tabular-nums bg-emerald-100 text-emerald-800 border border-emerald-200'
-          : 'inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold tabular-nums bg-amber-100 text-amber-800 border border-amber-200';
-        warn.classList.toggle('hidden', isExact100 || totalPct <= 0);
+        const pill = document.getElementById('mix-total-pill');
+        const warnSum = document.getElementById('mix-warn-sum');
+        const warnKv = document.getElementById('mix-warn-kv');
 
-        const normShares = totalPct > 0
-          ? oils.map(o => Math.max(0, Number(o.pct) || 0) / totalPct)
-          : oils.map(() => 0);
+        pill.textContent = `Total: ${totalPct.toFixed(2)}%`;
+        const is100 = Math.abs(totalPct - 100) < 0.01;
+        pill.className = `pill tabular ${is100 ? 'pill-ok' : 'pill-warn'}`;
+        warnSum.classList.toggle('hidden', is100 || totalPct <= 0);
 
-        // Compute Refutas, Walther, and Naive Linear for both 100C and 40C
-        let rVbn100 = 0, wWal100 = 0, lin100 = 0, valid100 = totalPct > 0;
-        let rVbn40 = 0, wWal40 = 0, lin40 = 0, valid40 = totalPct > 0;
-        let totalCost = 0;
+        const fracs = totalPct > 0 ? oils.map(o => Math.max(0, Number(o.pct) || 0) / totalPct) : oils.map(() => 0);
 
+        let hasInvalidKv = false;
         oils.forEach((o, i) => {
-          const x = normShares[i];
-          const k100 = Number(o.kv100);
-          const k40 = Number(o.kv40);
-          const c = Number(o.cost) || 0;
-          totalCost += x * c;
-
-          if (x > 0) {
-            if (k100 > 0.3) {
-              rVbn100 += x * vbn(k100);
-              wWal100 += x * walther(k100);
-              lin100 += x * k100;
-            } else {
-              valid100 = false;
-            }
-            if (k40 > 0.3) {
-              rVbn40 += x * vbn(k40);
-              wWal40 += x * walther(k40);
-              lin40 += x * k40;
-            } else {
-              valid40 = false;
-            }
-          }
+          const bi = calcBI(Number(o.kv), A);
+          const biEl = document.getElementById(`mix-bi-${i}`);
+          if (biEl) biEl.textContent = Number.isFinite(bi) ? bi.toFixed(5) : '--';
+          if (fracs[i] > 0 && !Number.isFinite(bi)) hasInvalidKv = true;
         });
+        warnKv.classList.toggle('hidden', !hasInvalidKv);
 
-        const ref100 = valid100 ? invVbn(rVbn100) : NaN;
-        const wal100 = valid100 ? invWalther(wWal100) : NaN;
-        const ref40 = valid40 ? invVbn(rVbn40) : NaN;
-        const wal40 = valid40 ? invWalther(wWal40) : NaN;
+        const res = (!hasInvalidKv && totalPct > 0) ? forwardWidmanMix(oils, fracs, A) : null;
+        const linearKV = (!hasInvalidKv && totalPct > 0)
+          ? oils.reduce((s, o, i) => s + fracs[i] * Number(o.kv), 0)
+          : NaN;
+        const blendedCost = totalPct > 0
+          ? oils.reduce((s, o, i) => s + fracs[i] * (Number(o.cost) || 0), 0)
+          : NaN;
 
-        const active100 = state.method === 'walther' ? wal100 : ref100;
-        const alt100 = state.method === 'walther' ? ref100 : wal100;
-        const active40 = state.method === 'walther' ? wal40 : ref40;
-        const alt40 = state.method === 'walther' ? ref40 : wal40;
+        document.getElementById('kpi-mix-kv').textContent = res ? fmt(res.kvMix, 2) : '--';
+        document.getElementById('kpi-mix-kv-1dec').textContent = res ? `1-dec: ${fmt(res.kvMix, 1)} cSt • Widman VBI` : '1-dec: -- cSt • Widman VBI';
+        document.getElementById('kpi-bi-mix').textContent = res ? fmt(res.biMix, 5) : '--';
+        document.getElementById('kpi-total-pct').textContent = totalPct.toFixed(1);
+        document.getElementById('kpi-total-note').textContent = is100 ? 'Exact 100% blend' : 'Auto-normalized to 100%';
+        document.getElementById('kpi-cost').textContent = fmt(blendedCost, 2);
 
-        const activeLabel = state.method === 'walther' ? 'Walther' : 'Refutas';
-        const altLabel = state.method === 'walther' ? 'Refutas' : 'Walther';
-
-        document.getElementById('fwd-kpi-method-100').textContent = activeLabel;
-        document.getElementById('fwd-kpi-method-40').textContent = activeLabel;
-        document.getElementById('fwd-res-kv100').textContent = fmt(active100, 2);
-        document.getElementById('fwd-res-kv100-alt').textContent = `${altLabel}: ${fmt(alt100, 2)} cSt`;
-        document.getElementById('fwd-res-kv40').textContent = fmt(active40, 2);
-        document.getElementById('fwd-res-kv40-alt').textContent = `${altLabel}: ${fmt(alt40, 2)} cSt`;
-        document.getElementById('fwd-res-cost').textContent = totalPct > 0 ? fmt(totalCost, 2) : '--';
-
-        const vi = (valid40 && valid100) ? calculateVI(active40, active100) : null;
-        document.getElementById('fwd-res-vi').textContent = vi !== null ? Math.round(vi) : '--';
-        document.getElementById('fwd-res-vi-note').textContent = vi !== null
-          ? `Calculated from ${fmt(active40, 1)} & ${fmt(active100, 2)} cSt`
-          : 'Requires valid KV40 & KV100 (≥2 cSt)';
-
-        // Stacked Bar & Legend
-        const bar = document.getElementById('fwd-stacked-bar');
-        const legend = document.getElementById('fwd-stacked-legend');
+        // Update stacked bar, legend & BI contribution breakdown table
+        const bar = document.getElementById('mix-stacked-bar');
+        const legend = document.getElementById('mix-legend');
+        const breakdown = document.getElementById('mix-bi-breakdown');
         bar.innerHTML = '';
         legend.innerHTML = '';
+        breakdown.innerHTML = '';
+
         oils.forEach((o, i) => {
-          const pct = normShares[i] * 100;
-          const color = PALETTE[i % PALETTE.length];
+          const pct = fracs[i] * 100;
+          const color = COLORS[i % COLORS.length];
           if (pct > 0) {
             const seg = document.createElement('div');
+            seg.className = 'stacked-seg';
             seg.style.width = `${pct}%`;
-            seg.style.backgroundColor = color;
+            seg.style.background = color;
             seg.title = `${o.name}: ${pct.toFixed(1)}%`;
-            seg.className = 'h-full transition-all duration-300';
             bar.appendChild(seg);
           }
-          const leg = document.createElement('div');
-          leg.className = 'flex items-center gap-1.5';
-          leg.innerHTML = `<span class="w-2.5 h-2.5 rounded-sm shrink-0" style="background:${color}"></span><span class="font-medium text-slate-700">${o.name}</span><span class="text-slate-500 tabular-nums">${pct.toFixed(1)}%</span>`;
+
+          const leg = document.createElement('span');
+          leg.className = 'legend-item';
+          leg.innerHTML = `<span class="legend-swatch" style="background:${color}"></span><strong>${escHtml(o.name)}</strong><span class="tabular" style="color:var(--text-muted)">${pct.toFixed(1)}%</span>`;
           legend.appendChild(leg);
-        });
 
-        // Method Comparison Box
-        const compBox = document.getElementById('fwd-comparison-box');
-        const primaryTemp = state.tempBasis === '40' ? '40 °C' : '100 °C';
-        const cRef = state.tempBasis === '40' ? ref40 : ref100;
-        const cWal = state.tempBasis === '40' ? wal40 : wal100;
-        const cLin = state.tempBasis === '40' ? (valid40 ? lin40 : NaN) : (valid100 ? lin100 : NaN);
-        const diffPct = (Number.isFinite(cLin) && Number.isFinite(cRef) && cRef > 0)
-          ? (((cLin - cRef) / cRef) * 100).toFixed(1)
-          : null;
-
-        compBox.innerHTML = `
-          <div class="flex justify-between items-center p-2 rounded-lg ${state.method === 'refutas' ? 'bg-sky-50 border border-sky-200 font-semibold text-navy-800' : 'bg-slate-50 text-slate-700'}">
-            <span>Refutas VBN (${primaryTemp})</span>
-            <span class="tabular-nums">${fmt(cRef, 2)} cSt</span>
-          </div>
-          <div class="flex justify-between items-center p-2 rounded-lg ${state.method === 'walther' ? 'bg-sky-50 border border-sky-200 font-semibold text-navy-800' : 'bg-slate-50 text-slate-700'}">
-            <span>Walther ASTM D7152 (${primaryTemp})</span>
-            <span class="tabular-nums">${fmt(cWal, 2)} cSt</span>
-          </div>
-          <div class="flex justify-between items-center p-2 rounded-lg bg-rose-50/70 border border-rose-100 text-rose-800">
-            <span>Naive Linear Avg (Incorrect)</span>
-            <span class="tabular-nums font-semibold">${fmt(cLin, 2)} cSt ${diffPct ? `(+${diffPct}%)` : ''}</span>
-          </div>
-        `;
-
-        // Detailed Breakdown Table
-        const bTbody = document.getElementById('fwd-breakdown-tbody');
-        bTbody.innerHTML = '';
-        oils.forEach((o, i) => {
-          const x = normShares[i];
-          const idx100 = toIndex(Number(o.kv100), state.method);
-          const idx40 = toIndex(Number(o.kv40), state.method);
+          const bi = calcBI(Number(o.kv), A);
+          const contrib = Number.isFinite(bi) ? fracs[i] * bi : NaN;
           const tr = document.createElement('tr');
           tr.innerHTML = `
-            <td class="py-2.5 pl-5 pr-2 font-medium text-slate-800">${o.name}</td>
-            <td class="py-2.5 px-2 text-right font-semibold">${(x * 100).toFixed(2)}%</td>
-            <td class="py-2.5 px-2 text-right col-kv100">${fmt(Number(o.kv100), 2)}</td>
-            <td class="py-2.5 px-2 text-right text-slate-500 col-kv100">${fmt(idx100, 4)}</td>
-            <td class="py-2.5 px-2 text-right col-kv40">${fmt(Number(o.kv40), 1)}</td>
-            <td class="py-2.5 px-2 text-right text-slate-500 col-kv40">${fmt(idx40, 4)}</td>
-            <td class="py-2.5 pl-2 pr-5 text-right text-slate-700">₹${fmt(x * (Number(o.cost) || 0), 2)}</td>
+            <td><span class="legend-swatch" style="display:inline-block;margin-right:6px;background:${color}"></span>${escHtml(o.name)}</td>
+            <td style="text-align:right" class="tabular">${pct.toFixed(1)}%</td>
+            <td style="text-align:right" class="tabular">${fmt(Number(o.kv), 2)}</td>
+            <td style="text-align:right;font-family:var(--font-mono)" class="tabular">${Number.isFinite(bi) ? bi.toFixed(5) : '--'}</td>
+            <td style="text-align:right;font-family:var(--font-mono);font-weight:700" class="tabular">${Number.isFinite(contrib) ? contrib.toFixed(5) : '--'}</td>
           `;
-          bTbody.appendChild(tr);
+          breakdown.appendChild(tr);
         });
-        applyTempBasisVisibility();
+
+        renderMixBarChart(oils, res ? res.kvMix : NaN);
       }
 
-      /* ---------------------------------------------------------------------
-       * 8. TAB 2: REVERSE SOLVER RENDERING & EXECUTION
-       * -------------------------------------------------------------------*/
-      function renderReverseTable() {
-        const tbody = document.getElementById('rev-tbody');
+      function renderMixBarChart(oils, mixKv) {
+        const svg = document.getElementById('mix-bar-chart');
+        const items = oils.map((o, i) => ({
+          label: `${o.name} (${o.pct}%)`,
+          val: Math.max(0, Number(o.kv) || 0),
+          color: COLORS[i % COLORS.length]
+        }));
+        if (Number.isFinite(mixKv)) {
+          items.push({ label: 'Widman Mix KV', val: mixKv, color: '#0f172a' });
+        }
+
+        const maxVal = Math.max(1, ...items.map(d => d.val));
+        const W = 600;
+        const rowH = 34;
+        const pad = { l: 170, r: 72, t: 12, b: 14 };
+        const H = pad.t + pad.b + items.length * rowH;
+        svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+
+        const plotW = W - pad.l - pad.r;
+        let html = '';
+
+        items.forEach((item, idx) => {
+          const y = pad.t + idx * rowH;
+          const barW = (item.val / maxVal) * plotW;
+          const isBold = item.label === 'Widman Mix KV';
+          html += `
+            <g>
+              <title>${escHtml(item.label)}: ${item.val.toFixed(2)} cSt</title>
+              <text x="${pad.l - 10}" y="${y + 19}" text-anchor="end" font-size="11.5" font-weight="${isBold ? '700' : '500'}" fill="${isBold ? '#0f172a' : '#475569'}">${escHtml(item.label.slice(0, 24))}</text>
+              <rect x="${pad.l}" y="${y + 6}" width="${plotW}" height="18" rx="4" fill="#f1f5f9"/>
+              <rect x="${pad.l}" y="${y + 6}" width="${Math.max(2, barW).toFixed(1)}" height="18" rx="4" fill="${item.color}"/>
+              <text x="${pad.l + Math.max(2, barW) + 7}" y="${y + 19}" font-size="11.5" font-weight="${isBold ? '700' : '600'}" fill="#0f172a">${item.val.toFixed(2)} cSt</text>
+            </g>
+          `;
+        });
+
+        svg.innerHTML = html;
+      }
+
+      /* -----------------------------------------------------------------------
+       * 8. TAB 2: TARGET KV SOLVER (REVERSE)
+       * ---------------------------------------------------------------------*/
+      function renderSolverTable() {
+        const tbody = document.getElementById('solver-tbody');
         tbody.innerHTML = '';
 
-        state.revOils.forEach((oil, idx) => {
+        state.solverOils.forEach((oil, idx) => {
+          const color = COLORS[idx % COLORS.length];
           const tr = document.createElement('tr');
-          tr.className = 'hover:bg-slate-50/70 transition-colors';
-          const color = PALETTE[idx % PALETTE.length];
-
-          const constraintHtml = oil.mode === 'fixed'
-            ? `<div class="flex items-center gap-1.5">
-                 <span class="text-xs text-slate-500">Fixed:</span>
-                 <input data-idx="${idx}" data-field="fixedPct" type="number" step="0.1" min="0" max="100" value="${oil.fixedPct}" class="rev-input w-20 text-xs font-bold tabular-nums rounded-lg border border-amber-300 bg-amber-50/50 px-2 py-1 focus:outline-none focus:ring-2 focus:ring-amber-500">
-                 <span class="text-xs text-slate-500">%</span>
-               </div>`
-            : `<div class="flex items-center gap-1">
-                 <input data-idx="${idx}" data-field="minPct" type="number" step="1" min="0" max="100" value="${oil.minPct}" class="rev-input w-16 text-xs tabular-nums rounded-lg border border-slate-300 px-1.5 py-1" title="Min %">
-                 <span class="text-xs text-slate-400">–</span>
-                 <input data-idx="${idx}" data-field="maxPct" type="number" step="1" min="0" max="100" value="${oil.maxPct}" class="rev-input w-16 text-xs tabular-nums rounded-lg border border-slate-300 px-1.5 py-1" title="Max %">
-                 <span class="text-xs text-slate-500">%</span>
-               </div>`;
-
           tr.innerHTML = `
-            <td class="py-2.5 pl-5 pr-2">
-              <span class="inline-flex items-center justify-center w-6 h-6 rounded-full text-xs font-bold text-white" style="background:${color}">${idx + 1}</span>
+            <td style="padding-left:18px"><span class="row-num" style="background:${color}">${idx + 1}</span></td>
+            <td><select class="ctrl sol-preset" data-idx="${idx}">${presetOptionsHtml(oil.name)}</select></td>
+            <td><input type="text" class="sol-in" data-idx="${idx}" data-field="name" value="${escHtml(oil.name)}"></td>
+            <td><input type="number" step="0.01" min="0.01" class="sol-in tabular" data-idx="${idx}" data-field="kv" value="${oil.kv}"></td>
+            <td><input type="number" step="0.5" min="0" class="sol-in tabular" data-idx="${idx}" data-field="cost" value="${oil.cost}"></td>
+            <td>
+              <div style="display:flex;align-items:center;gap:6px;">
+                <input type="checkbox" class="sol-lock" data-idx="${idx}" ${oil.locked ? 'checked' : ''} title="Lock fixed percentage">
+                <input type="number" step="0.1" min="0" max="100" class="sol-in tabular" style="width:76px;" data-idx="${idx}" data-field="fixedPct" value="${oil.fixedPct}" ${oil.locked ? '' : 'disabled'}>
+              </div>
             </td>
-            <td class="py-2.5 px-2">
-              <select data-idx="${idx}" class="rev-preset w-full text-xs rounded-lg border border-slate-300 px-2 py-1.5 bg-white">
-                ${buildPresetOptions(oil.name)}
-              </select>
+            <td>
+              <div style="display:flex;align-items:center;gap:4px;">
+                <input type="number" step="1" min="0" max="100" class="sol-in tabular" style="width:56px;" data-idx="${idx}" data-field="minPct" value="${oil.minPct}" ${oil.locked ? 'disabled' : ''}>
+                <span style="color:var(--text-muted)">–</span>
+                <input type="number" step="1" min="0" max="100" class="sol-in tabular" style="width:56px;" data-idx="${idx}" data-field="maxPct" value="${oil.maxPct}" ${oil.locked ? 'disabled' : ''}>
+              </div>
             </td>
-            <td class="py-2.5 px-2">
-              <input data-idx="${idx}" data-field="name" type="text" value="${oil.name}" class="rev-input w-full text-xs font-medium rounded-lg border border-slate-300 px-2 py-1.5">
-            </td>
-            <td class="py-2.5 px-2">
-              <input data-idx="${idx}" data-field="kv40" type="number" step="0.1" min="0.5" value="${oil.kv40}" class="rev-input w-full text-xs tabular-nums rounded-lg border border-slate-300 px-2 py-1.5">
-            </td>
-            <td class="py-2.5 px-2">
-              <input data-idx="${idx}" data-field="kv100" type="number" step="0.01" min="0.3" value="${oil.kv100}" class="rev-input w-full text-xs tabular-nums rounded-lg border border-slate-300 px-2 py-1.5">
-            </td>
-            <td class="py-2.5 px-2">
-              <input data-idx="${idx}" data-field="cost" type="number" step="0.5" min="0" value="${oil.cost}" class="rev-input w-full text-xs tabular-nums rounded-lg border border-slate-300 px-2 py-1.5">
-            </td>
-            <td class="py-2.5 px-2">
-              <select data-idx="${idx}" data-field="mode" class="rev-mode-select w-full text-xs font-semibold rounded-lg border border-slate-300 px-2 py-1.5 bg-white">
-                <option value="free" ${oil.mode === 'free' ? 'selected' : ''}>Free</option>
-                <option value="fixed" ${oil.mode === 'fixed' ? 'selected' : ''}>Fixed %</option>
-              </select>
-            </td>
-            <td class="py-2.5 px-2">${constraintHtml}</td>
-            <td class="py-2.5 pl-2 pr-5 text-right">
-              <button data-idx="${idx}" type="button" class="rev-del-btn p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 disabled:opacity-30" ${state.revOils.length <= 2 ? 'disabled' : ''}>
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+            <td style="text-align:right;font-weight:800;color:var(--primary);" class="tabular" id="sol-out-${idx}">--%</td>
+            <td style="padding-right:14px;text-align:right">
+              <button type="button" class="btn-icon sol-del" data-idx="${idx}" ${state.solverOils.length <= 2 ? 'disabled' : ''} title="Remove base oil">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
               </button>
             </td>
           `;
           tbody.appendChild(tr);
         });
 
-        document.getElementById('rev-add-btn').disabled = state.revOils.length >= 5;
-        runReverseSolver();
+        document.getElementById('solver-add-btn').disabled = state.solverOils.length >= 5;
+        runSolver();
       }
 
-      function setReverseBanner(type, message) {
-        const banner = document.getElementById('rev-status-banner');
-        if (!message) {
-          banner.classList.add('hidden');
+      function setSolverBanner(type, text) {
+        const el = document.getElementById('solver-status');
+        if (!text) {
+          el.classList.add('hidden');
           return;
         }
-        const styles = {
-          error: 'bg-rose-50 border-rose-200 text-rose-800',
-          warning: 'bg-amber-50 border-amber-200 text-amber-800',
-          success: 'bg-emerald-50 border-emerald-200 text-emerald-800'
-        };
-        banner.className = `rounded-xl p-4 border text-xs sm:text-sm font-medium ${styles[type] || styles.warning}`;
-        banner.textContent = message;
-        banner.classList.remove('hidden');
+        el.className = `banner banner-${type}`;
+        el.textContent = text;
+        el.classList.remove('hidden');
       }
 
-      function runReverseSolver() {
-        const oils = state.revOils;
-        const method = state.method;
-        const mode = state.revMode;
-        const optMode = state.revOptMode;
+      function runSolver() {
+        const oils = state.solverOils;
+        const A = getWidmanA(getActiveTempC());
+        const targetKV = Number(state.targetKV);
+        const sumWrap = document.getElementById('solver-summary-wrap');
 
-        const freeIndices = [];
+        const biTarget = calcBI(targetKV, A);
+        if (!Number.isFinite(biTarget) || targetKV <= 0) {
+          setSolverBanner('err', 'Please enter a valid positive Target KV (cSt).');
+          sumWrap.style.opacity = '0.45';
+          return;
+        }
+
+        const allBIs = oils.map(o => calcBI(Number(o.kv), A));
+        if (allBIs.some(b => !Number.isFinite(b))) {
+          setSolverBanner('err', 'All candidate base oils must have valid positive KV (cSt).');
+          sumWrap.style.opacity = '0.45';
+          return;
+        }
+
+        const freeIdx = [];
         let fixedSum = 0;
-        let fixedIdx100 = 0;
-        let fixedIdx40 = 0;
+        let lockedBI = 0;
 
         for (let i = 0; i < oils.length; i++) {
-          const o = oils[i];
-          if (o.mode === 'fixed') {
-            const frac = Math.max(0, Number(o.fixedPct) || 0) / 100;
-            fixedSum += frac;
-            if (Number(o.kv100) > 0.3) fixedIdx100 += frac * toIndex(Number(o.kv100), method);
-            if (Number(o.kv40) > 0.3) fixedIdx40 += frac * toIndex(Number(o.kv40), method);
+          if (oils[i].locked) {
+            const f = Math.max(0, Number(oils[i].fixedPct) || 0) / 100;
+            fixedSum += f;
+            lockedBI += f * allBIs[i];
           } else {
-            freeIndices.push(i);
+            freeIdx.push(i);
           }
         }
 
         const R = 1.0 - fixedSum;
         if (R < -1e-6) {
-          setReverseBanner('error', `Fixed percentages sum to ${(fixedSum * 100).toFixed(2)}%, which exceeds 100%. Reduce fixed shares.`);
-          document.getElementById('rev-results-panel').classList.add('opacity-40', 'pointer-events-none');
-          return;
-        }
-        if (freeIndices.length < (mode === 'both' ? 3 : 2)) {
-          const req = mode === 'both' ? 3 : 2;
-          setReverseBanner('error', `At least ${req} Free base oils are required for ${mode === 'both' ? 'Dual Target (40 & 100 °C)' : 'Single Target'} solving.`);
-          document.getElementById('rev-results-panel').classList.add('opacity-40', 'pointer-events-none');
+          setSolverBanner('err', `Locked percentages sum to ${(fixedSum * 100).toFixed(2)}%, which exceeds 100%.`);
+          sumWrap.style.opacity = '0.45';
           return;
         }
 
-        const mins = freeIndices.map(i => Math.max(0, Number(oils[i].minPct) || 0) / 100);
-        const maxs = freeIndices.map(i => Math.min(100, Number(oils[i].maxPct) || 100) / 100);
-        const costs = freeIndices.map(i => Number(oils[i].cost) || 0);
-        const idx100 = freeIndices.map(i => toIndex(Number(oils[i].kv100), method));
-        const idx40 = freeIndices.map(i => toIndex(Number(oils[i].kv40), method));
+        if (freeIdx.length < 2) {
+          setSolverBanner('err', 'At least 2 unlocked base oils are required to solve for a target viscosity.');
+          sumWrap.style.opacity = '0.45';
+          return;
+        }
 
-        for (let k = 0; k < freeIndices.length; k++) {
+        const freeBIs = freeIdx.map(i => allBIs[i]);
+        const mins = freeIdx.map(i => Math.max(0, Number(oils[i].minPct) || 0) / 100);
+        const maxs = freeIdx.map(i => Math.min(100, Number(oils[i].maxPct) || 100) / 100);
+        const costs = freeIdx.map(i => Number(oils[i].cost) || 0);
+
+        for (let k = 0; k < freeIdx.length; k++) {
           if (mins[k] > maxs[k]) {
-            setReverseBanner('error', `Oil #${freeIndices[k] + 1} (${oils[freeIndices[k]].name}) has Min % greater than Max %.`);
-            document.getElementById('rev-results-panel').classList.add('opacity-40', 'pointer-events-none');
+            setSolverBanner('err', `Oil #${freeIdx[k] + 1} (${oils[freeIdx[k]].name}) has Min % greater than Max %.`);
+            sumWrap.style.opacity = '0.45';
             return;
           }
         }
 
+        const range = achievableBIRange(freeBIs, mins, maxs, R);
+        if (!range) {
+          setSolverBanner('err', `Remaining free share (${(R * 100).toFixed(2)}%) cannot fit within your Min/Max % bounds.`);
+          sumWrap.style.opacity = '0.45';
+          return;
+        }
+
+        const minTotalKV = invBI(lockedBI + range.minRes.bi, A);
+        const maxTotalKV = invBI(lockedBI + range.maxRes.bi, A);
+        document.getElementById('sol-range-note').textContent = `Achievable range: ${fmt(minTotalKV, 2)} – ${fmt(maxTotalKV, 2)} cSt`;
+
+        const biRem = biTarget - lockedBI;
         let solvedFree = null;
-        let isExact = true;
+        let statusType = 'ok';
+        let statusText = `Exact Match: Target ${targetKV.toFixed(2)} cSt achieved within < 0.0001 cSt.`;
 
-        if (mode === '100' || mode === '40') {
-          const targetKv = mode === '100' ? Number(state.revTarget100) : Number(state.revTarget40);
-          const activeIdx = mode === '100' ? idx100 : idx40;
-          const fixedContrib = mode === '100' ? fixedIdx100 : fixedIdx40;
-
-          if (!Number.isFinite(targetKv) || targetKv <= 0.3 || activeIdx.some(v => !Number.isFinite(v))) {
-            setReverseBanner('error', 'Please enter valid positive viscosities (> 0.3 cSt) for all oils and target.');
-            document.getElementById('rev-results-panel').classList.add('opacity-40', 'pointer-events-none');
+        if (biRem < range.minRes.bi - 1e-9 || biRem > range.maxRes.bi + 1e-9) {
+          solvedFree = (biRem < range.minRes.bi) ? range.minRes.x : range.maxRes.x;
+          statusType = 'warn';
+          statusText = `Out of Range: Target ${targetKV.toFixed(2)} cSt is outside the achievable [${fmt(minTotalKV, 2)}, ${fmt(maxTotalKV, 2)}] cSt range for these oils & bounds. Showing closest feasible blend.`;
+        } else if (freeIdx.length === 2) {
+          const det = freeBIs[0] - freeBIs[1];
+          if (Math.abs(det) < 1e-13) {
+            setSolverBanner('err', 'The two unlocked base oils have identical viscosities.');
+            sumWrap.style.opacity = '0.45';
             return;
           }
-
-          const targetIdxTotal = toIndex(targetKv, method);
-          const T = targetIdxTotal - fixedContrib;
-          const range = computeAchievableRange(activeIdx, mins, maxs, R);
-
-          if (!range) {
-            setReverseBanner('error', `Infeasible Min/Max % bounds: remaining share is ${(R * 100).toFixed(2)}%, which cannot fit within the sum of Min/Max bounds.`);
-            document.getElementById('rev-results-panel').classList.add('opacity-40', 'pointer-events-none');
-            return;
-          }
-
-          const minKv = fromIndex(range.minVal + fixedContrib, method);
-          const maxKv = fromIndex(range.maxVal + fixedContrib, method);
-
-          if (T < range.minVal - 1e-6 || T > range.maxVal + 1e-6) {
-            setReverseBanner('error', `Target KV (${targetKv} cSt) is outside the achievable range [${minKv.toFixed(2)} cSt, ${maxKv.toFixed(2)} cSt] under current oils and constraints.`);
-            document.getElementById('rev-results-panel').classList.add('opacity-40', 'pointer-events-none');
-            return;
-          }
-
-          if (freeIndices.length === 2) {
-            const det = activeIdx[0] - activeIdx[1];
-            if (Math.abs(det) < 1e-12) {
-              setReverseBanner('error', 'The two free base oils have identical viscosity; cannot solve uniquely.');
-              return;
-            }
-            const x0 = (T - R * activeIdx[1]) / det;
-            const x1 = R - x0;
-            solvedFree = [x0, x1];
-          } else if (optMode === 'cost') {
-            solvedFree = solveSingleTargetLowestCost(activeIdx, costs, mins, maxs, R, T);
-          } else {
-            solvedFree = solveSingleTargetBalanced(activeIdx, mins, maxs, R, T);
-          }
-
-          if (!solvedFree) {
-            setReverseBanner('error', 'No feasible blend found within the specified constraints.');
-            document.getElementById('rev-results-panel').classList.add('opacity-40', 'pointer-events-none');
-            return;
-          }
-          setReverseBanner(null, '');
+          const x0 = (biRem - R * freeBIs[1]) / det;
+          solvedFree = [
+            Math.min(maxs[0], Math.max(mins[0], x0)),
+            Math.min(maxs[1], Math.max(mins[1], R - x0))
+          ];
+        } else if (state.solverStrategy === 'cost') {
+          solvedFree = solveLowestCostLP(freeBIs, costs, mins, maxs, R, biRem);
         } else {
-          // Dual Target (40 & 100 C)
-          const t40 = Number(state.revTarget40);
-          const t100 = Number(state.revTarget100);
-          if (!Number.isFinite(t40) || !Number.isFinite(t100) || idx40.some(v => !Number.isFinite(v)) || idx100.some(v => !Number.isFinite(v))) {
-            setReverseBanner('error', 'Dual target requires valid KV @ 40 °C and KV @ 100 °C for all oils and targets.');
-            document.getElementById('rev-results-panel').classList.add('opacity-40', 'pointer-events-none');
-            return;
-          }
-          const T40 = toIndex(t40, method) - fixedIdx40;
-          const T100 = toIndex(t100, method) - fixedIdx100;
-          const res = solveDualTarget(idx40, idx100, costs, mins, maxs, R, T40, T100, optMode);
-          solvedFree = res.x;
-          isExact = res.exact;
-
-          if (!isExact) {
-            setReverseBanner('warning', 'Exact simultaneous match for both 40 °C and 100 °C is infeasible with these oils/bounds. Showing closest achievable blend.');
-          } else {
-            setReverseBanner('success', 'Exact dual-temperature match achieved for both 40 °C and 100 °C.');
-          }
+          solvedFree = solveBalancedQP(freeBIs, mins, maxs, R, biRem);
         }
 
-        // Assemble full solution array
-        const fullShares = new Array(oils.length).fill(0);
+        if (!solvedFree) {
+          setSolverBanner('err', 'No feasible solution found under the current constraints.');
+          sumWrap.style.opacity = '0.45';
+          return;
+        }
+
+        const fullFracs = new Array(oils.length).fill(0);
         for (let i = 0; i < oils.length; i++) {
-          if (oils[i].mode === 'fixed') fullShares[i] = (Number(oils[i].fixedPct) || 0) / 100;
+          if (oils[i].locked) fullFracs[i] = Math.max(0, Number(oils[i].fixedPct) || 0) / 100;
         }
-        freeIndices.forEach((oilIdx, k) => {
-          fullShares[oilIdx] = Math.max(0, solvedFree[k]);
-        });
+        freeIdx.forEach((oilIdx, k) => { fullFracs[oilIdx] = Math.max(0, solvedFree[k]); });
 
-        state.lastRevSolution = fullShares;
-        document.getElementById('rev-results-panel').classList.remove('opacity-40', 'pointer-events-none');
-        renderReverseResults(fullShares);
+        state.lastSolvedPcts = fullFracs.map(f => f * 100);
+        sumWrap.style.opacity = '1';
+        setSolverBanner(statusType, statusText);
+        renderSolverResults(fullFracs, A, targetKV);
       }
 
-      function renderReverseResults(shares) {
-        const oils = state.revOils;
-        const method = state.method;
-        const barsContainer = document.getElementById('rev-bars-container');
-        barsContainer.innerHTML = '';
-
-        let mixIdx100 = 0, mixIdx40 = 0, mixCost = 0;
-        let valid100 = true, valid40 = true;
+      function renderSolverResults(fracs, A, targetKV) {
+        const oils = state.solverOils;
+        const stackedBar = document.getElementById('solver-stacked-bar');
+        const bars = document.getElementById('solver-bars');
+        stackedBar.innerHTML = '';
+        bars.innerHTML = '';
 
         oils.forEach((o, i) => {
-          const x = shares[i];
-          const pct = x * 100;
-          const color = PALETTE[i % PALETTE.length];
-          mixCost += x * (Number(o.cost) || 0);
+          const pct = fracs[i] * 100;
+          const color = COLORS[i % COLORS.length];
+          const outCell = document.getElementById(`sol-out-${i}`);
+          if (outCell) outCell.textContent = `${pct.toFixed(2)}%`;
 
-          if (x > 0) {
-            if (Number(o.kv100) > 0.3) mixIdx100 += x * toIndex(Number(o.kv100), method); else valid100 = false;
-            if (Number(o.kv40) > 0.3) mixIdx40 += x * toIndex(Number(o.kv40), method); else valid40 = false;
+          if (pct > 0) {
+            const seg = document.createElement('div');
+            seg.className = 'stacked-seg';
+            seg.style.width = `${pct}%`;
+            seg.style.background = color;
+            seg.title = `${o.name}: ${pct.toFixed(2)}%`;
+            stackedBar.appendChild(seg);
           }
 
           const row = document.createElement('div');
-          row.className = 'space-y-1';
+          row.className = 'solve-bar-row';
           row.innerHTML = `
-            <div class="flex justify-between text-xs">
-              <span class="font-semibold text-slate-800">${o.name} ${o.mode === 'fixed' ? '<span class="text-[10px] font-bold uppercase px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 ml-1">Fixed</span>' : ''}</span>
-              <span class="font-bold tabular-nums text-navy-800">${pct.toFixed(2)}%</span>
+            <div class="solve-bar-head">
+              <span><strong>${escHtml(o.name)}</strong> (${fmt(Number(o.kv), 2)} cSt) ${o.locked ? '<span class="pill pill-warn" style="margin-left:5px;padding:1px 6px;font-size:0.65rem;">Locked</span>' : ''}</span>
+              <span class="tabular" style="font-weight:800;color:var(--text-primary);">${pct.toFixed(2)}%</span>
             </div>
-            <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden">
-              <div class="h-full rounded-full transition-all duration-300" style="width:${Math.min(100, pct)}%; background:${color}"></div>
+            <div class="solve-bar-track">
+              <div class="solve-bar-fill" style="width:${Math.min(100, pct)}%;background:${color};"></div>
             </div>
           `;
-          barsContainer.appendChild(row);
+          bars.appendChild(row);
         });
 
-        const ach100 = valid100 ? fromIndex(mixIdx100, method) : NaN;
-        const ach40 = valid40 ? fromIndex(mixIdx40, method) : NaN;
-        const vi = (valid40 && valid100) ? calculateVI(ach40, ach100) : null;
+        const mixRes = forwardWidmanMix(oils, fracs, A);
+        const achKV = mixRes ? mixRes.kvMix : NaN;
+        const errKV = Number.isFinite(achKV) ? (achKV - targetKV) : NaN;
+        const cost = oils.reduce((s, o, i) => s + fracs[i] * (Number(o.cost) || 0), 0);
 
-        document.getElementById('rev-ach-kv100').textContent = fmt(ach100, 2);
-        document.getElementById('rev-ach-kv40').textContent = fmt(ach40, 2);
-        document.getElementById('rev-ach-vi').textContent = vi !== null ? Math.round(vi) : '--';
-        document.getElementById('rev-ach-cost').textContent = fmt(mixCost, 2);
-
-        const errEl = document.getElementById('rev-ach-error');
-        if (state.revMode === '100') {
-          const err = ach100 - Number(state.revTarget100);
-          errEl.textContent = `100 °C: ${err >= 0 ? '+' : ''}${fmt(err, 4)} cSt`;
-        } else if (state.revMode === '40') {
-          const err = ach40 - Number(state.revTarget40);
-          errEl.textContent = `40 °C: ${err >= 0 ? '+' : ''}${fmt(err, 4)} cSt`;
-        } else {
-          const e40 = ach40 - Number(state.revTarget40);
-          const e100 = ach100 - Number(state.revTarget100);
-          errEl.textContent = `40 °C: ${e40 >= 0 ? '+' : ''}${fmt(e40, 3)} cSt | 100 °C: ${e100 >= 0 ? '+' : ''}${fmt(e100, 3)} cSt`;
-        }
+        document.getElementById('sol-ach-kv').textContent = fmt(achKV, 2);
+        document.getElementById('sol-err-kv').textContent = Number.isFinite(errKV) ? `${errKV >= 0 ? '+' : ''}${errKV.toFixed(4)}` : '--';
+        document.getElementById('sol-ach-cost').textContent = fmt(cost, 2);
+        document.getElementById('sol-strategy-note').textContent = state.solverStrategy === 'cost' ? 'Mode: Lowest Cost LP' : 'Mode: Balanced Mix QP';
       }
 
-      /* ---------------------------------------------------------------------
-       * 9. TAB 3: BASE OIL LIBRARY RENDERING
-       * -------------------------------------------------------------------*/
+      /* -----------------------------------------------------------------------
+       * 9. TAB 3: GITHUB BASE OIL SHEET (base_oils.csv)
+       * ---------------------------------------------------------------------*/
       function renderLibraryTable() {
         const tbody = document.getElementById('lib-tbody');
         tbody.innerHTML = '';
+        document.getElementById('lib-source-label').textContent = state.librarySource;
+
         state.library.forEach((oil, idx) => {
           const tr = document.createElement('tr');
-          tr.className = 'hover:bg-slate-50/70';
           tr.innerHTML = `
-            <td class="py-2 pl-5 pr-2">
-              <input data-idx="${idx}" data-field="name" type="text" value="${oil.name}" class="lib-input w-full text-xs sm:text-sm font-medium rounded-lg border border-slate-300 px-2.5 py-1.5">
-            </td>
-            <td class="py-2 px-2">
-              <input data-idx="${idx}" data-field="group" type="text" value="${oil.group}" class="lib-input w-full text-xs rounded-lg border border-slate-300 px-2 py-1.5">
-            </td>
-            <td class="py-2 px-2">
-              <input data-idx="${idx}" data-field="kv40" type="number" step="0.1" value="${oil.kv40}" class="lib-input w-full text-xs sm:text-sm tabular-nums rounded-lg border border-slate-300 px-2 py-1.5">
-            </td>
-            <td class="py-2 px-2">
-              <input data-idx="${idx}" data-field="kv100" type="number" step="0.01" value="${oil.kv100}" class="lib-input w-full text-xs sm:text-sm tabular-nums rounded-lg border border-slate-300 px-2 py-1.5">
-            </td>
-            <td class="py-2 px-2">
-              <input data-idx="${idx}" data-field="cost" type="number" step="0.5" value="${oil.cost}" class="lib-input w-full text-xs sm:text-sm tabular-nums rounded-lg border border-slate-300 px-2 py-1.5">
-            </td>
-            <td class="py-2 pl-2 pr-5 text-right">
-              <button data-idx="${idx}" type="button" class="lib-del-btn p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+            <td style="padding-left:18px"><input type="text" class="lib-in" data-idx="${idx}" data-field="name" value="${escHtml(oil.name)}"></td>
+            <td><input type="text" class="lib-in" data-idx="${idx}" data-field="group" value="${escHtml(oil.group)}"></td>
+            <td><input type="number" step="0.1" class="lib-in tabular" data-idx="${idx}" data-field="kv40" value="${oil.kv40}"></td>
+            <td><input type="number" step="0.01" class="lib-in tabular" data-idx="${idx}" data-field="kv100" value="${oil.kv100}"></td>
+            <td><input type="number" step="1" class="lib-in tabular" data-idx="${idx}" data-field="kv_minus5" value="${oil.kv_minus5}"></td>
+            <td><input type="number" step="0.5" class="lib-in tabular" data-idx="${idx}" data-field="cost_inr_kg" value="${oil.cost_inr_kg}"></td>
+            <td style="padding-right:16px;text-align:right">
+              <button type="button" class="btn-icon lib-del" data-idx="${idx}" title="Delete row">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
               </button>
             </td>
           `;
@@ -1596,341 +2044,322 @@
         });
       }
 
-      /* ---------------------------------------------------------------------
-       * 10. EVENT LISTENERS & INITIALIZATION
-       * -------------------------------------------------------------------*/
+      /* -----------------------------------------------------------------------
+       * 10. EVENT BINDINGS & STARTUP
+       * ---------------------------------------------------------------------*/
+      function switchTab(tabId) {
+        state.activeTab = tabId;
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tabId));
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === `panel-${tabId}`));
+        if (tabId === 'solver') runSolver();
+      }
+
       function bindEvents() {
-        // Tab Switching
+        // Navigation Tabs
         document.querySelectorAll('.tab-btn').forEach(btn => {
+          btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+        });
+
+        // Global Temperature Controls
+        document.querySelectorAll('.temp-btn').forEach(btn => {
           btn.addEventListener('click', () => {
-            state.activeTab = btn.dataset.tab;
-            document.querySelectorAll('.tab-btn').forEach(b => {
-              const active = b.dataset.tab === state.activeTab;
-              b.classList.toggle('border-sky-400', active);
-              b.classList.toggle('text-white', active);
-              b.classList.toggle('border-transparent', !active);
-              b.classList.toggle('text-slate-300', !active);
-            });
-            document.querySelectorAll('.tab-panel').forEach(p => {
-              p.classList.toggle('hidden', p.id !== `tab-${state.activeTab}`);
-            });
-            if (state.activeTab === 'reverse') runReverseSolver();
+            state.tempMode = btn.dataset.tempMode;
+            syncTemperatureUI(true);
           });
         });
 
-        // Global Controls
-        document.getElementById('global-method').addEventListener('change', (e) => {
-          state.method = e.target.value;
-          computeForward();
-          runReverseSolver();
+        document.getElementById('custom-temp-val').addEventListener('input', (e) => {
+          state.customTempC = parseFloat(e.target.value);
+          syncTemperatureUI(true);
         });
 
-        document.getElementById('global-temp').addEventListener('change', (e) => {
-          state.tempBasis = e.target.value;
-          applyTempBasisVisibility();
-          computeForward();
+        // Quick Verification Presets
+        document.querySelectorAll('.preset-btn').forEach(btn => {
+          btn.addEventListener('click', () => applyPreset(btn.dataset.preset));
         });
 
-        // Forward Table Delegation
-        const fwdTbody = document.getElementById('fwd-tbody');
-        fwdTbody.addEventListener('input', (e) => {
-          if (!e.target.classList.contains('fwd-input')) return;
+        // TAB 1: Mix KV Calculator Events
+        const mixTbody = document.getElementById('mix-tbody');
+        mixTbody.addEventListener('input', (e) => {
+          if (!e.target.classList.contains('mix-in')) return;
           const idx = Number(e.target.dataset.idx);
           const field = e.target.dataset.field;
-          state.fwdOils[idx][field] = field === 'name' ? e.target.value : parseFloat(e.target.value);
-          computeForward();
+          state.mixOils[idx][field] = field === 'name' ? e.target.value : parseFloat(e.target.value);
+          computeMix();
         });
 
-        fwdTbody.addEventListener('change', (e) => {
-          if (!e.target.classList.contains('fwd-preset')) return;
+        mixTbody.addEventListener('change', (e) => {
+          if (!e.target.classList.contains('mix-preset')) return;
           const idx = Number(e.target.dataset.idx);
           const libIdx = e.target.value;
           if (libIdx !== '' && state.library[libIdx]) {
             const p = state.library[libIdx];
-            state.fwdOils[idx].name = p.name;
-            state.fwdOils[idx].kv40 = p.kv40;
-            state.fwdOils[idx].kv100 = p.kv100;
-            state.fwdOils[idx].cost = p.cost;
-            renderForwardTable();
+            state.mixOils[idx].name = p.name;
+            state.mixOils[idx].kv = getLibraryKvForActiveTemp(p);
+            state.mixOils[idx].cost = p.cost_inr_kg;
+            renderMixTable();
           }
         });
 
-        fwdTbody.addEventListener('click', (e) => {
-          const restBtn = e.target.closest('.fwd-fill-rest');
+        mixTbody.addEventListener('click', (e) => {
+          const restBtn = e.target.closest('.mix-rest');
           if (restBtn) {
             const idx = Number(restBtn.dataset.idx);
-            const otherSum = state.fwdOils.reduce((s, o, i) => i === idx ? s : s + (Number(o.pct) || 0), 0);
-            state.fwdOils[idx].pct = Math.max(0, Number((100 - otherSum).toFixed(2)));
-            renderForwardTable();
+            const others = state.mixOils.reduce((s, o, i) => i === idx ? s : s + Math.max(0, Number(o.pct) || 0), 0);
+            state.mixOils[idx].pct = Math.max(0, Number((100 - others).toFixed(2)));
+            renderMixTable();
             return;
           }
-          const delBtn = e.target.closest('.fwd-del-btn');
-          if (delBtn && state.fwdOils.length > 2) {
-            state.fwdOils.splice(Number(delBtn.dataset.idx), 1);
-            renderForwardTable();
+          const delBtn = e.target.closest('.mix-del');
+          if (delBtn && state.mixOils.length > 2) {
+            state.mixOils.splice(Number(delBtn.dataset.idx), 1);
+            renderMixTable();
           }
         });
 
-        document.getElementById('fwd-add-btn').addEventListener('click', () => {
-          if (state.fwdOils.length >= 5) return;
-          const fallback = state.library[state.fwdOils.length % state.library.length] || DEFAULT_LIBRARY[0];
-          state.fwdOils.push({ name: fallback.name, kv40: fallback.kv40, kv100: fallback.kv100, pct: 0, cost: fallback.cost });
-          renderForwardTable();
+        document.getElementById('mix-add-btn').addEventListener('click', () => {
+          if (state.mixOils.length >= 5) return;
+          const p = state.library[state.mixOils.length % state.library.length] || DEFAULT_LIBRARY[0];
+          state.mixOils.push({ name: p.name, kv: getLibraryKvForActiveTemp(p), pct: 0, cost: p.cost_inr_kg });
+          renderMixTable();
         });
 
-        const normalizeForward = () => {
-          const sum = state.fwdOils.reduce((s, o) => s + Math.max(0, Number(o.pct) || 0), 0);
+        const normalizeMix = () => {
+          const sum = state.mixOils.reduce((s, o) => s + Math.max(0, Number(o.pct) || 0), 0);
           if (sum <= 0) return;
-          state.fwdOils.forEach(o => {
-            o.pct = Number(((Math.max(0, Number(o.pct) || 0) / sum) * 100).toFixed(2));
-          });
-          renderForwardTable();
-          showToast('Blend percentages normalized to 100%.', 'success');
+          state.mixOils.forEach(o => { o.pct = Number(((Math.max(0, Number(o.pct) || 0) / sum) * 100).toFixed(2)); });
+          renderMixTable();
+          toast('Percentages normalized to 100%.', 'ok');
         };
-        document.getElementById('fwd-normalize-btn').addEventListener('click', normalizeForward);
-        document.getElementById('fwd-sum-warning-fix').addEventListener('click', normalizeForward);
+        document.getElementById('mix-normalize-btn').addEventListener('click', normalizeMix);
+        document.getElementById('mix-warn-sum-btn').addEventListener('click', normalizeMix);
 
-        document.getElementById('fwd-equal-btn').addEventListener('click', () => {
-          const n = state.fwdOils.length;
+        document.getElementById('mix-equal-btn').addEventListener('click', () => {
+          const n = state.mixOils.length;
           const share = Number((100 / n).toFixed(2));
-          state.fwdOils.forEach((o, i) => {
-            o.pct = i === n - 1 ? Number((100 - share * (n - 1)).toFixed(2)) : share;
+          state.mixOils.forEach((o, i) => { o.pct = i === n - 1 ? Number((100 - share * (n - 1)).toFixed(2)) : share; });
+          renderMixTable();
+        });
+
+        document.getElementById('mix-export-btn').addEventListener('click', () => {
+          const t = getActiveTempC();
+          const A = getWidmanA(t);
+          const rows = [
+            ['Method', 'Widman Single-Temperature VBI'],
+            ['Temperature (C)', t],
+            ['Widman A(T)', A],
+            [],
+            ['Base Oil', `KV @ ${t} C (cSt)`, 'Share %', 'Cost (INR/kg)', 'Widman BI_i']
+          ];
+          state.mixOils.forEach(o => {
+            rows.push([o.name, o.kv, o.pct, o.cost, fmt(calcBI(Number(o.kv), A), 6)]);
           });
-          renderForwardTable();
+          rows.push([]);
+          rows.push([`Resulting Mix KV @ ${t} C (cSt)`, document.getElementById('kpi-mix-kv').textContent]);
+          rows.push(['Blended Index (BI_mix)', document.getElementById('kpi-bi-mix').textContent]);
+          rows.push(['Blended Cost (INR/kg)', document.getElementById('kpi-cost').textContent]);
+          downloadCsv(`widman_blend_${t}C.csv`, rows);
+          toast('Exported blend CSV.', 'ok');
         });
 
-        document.getElementById('fwd-export-btn').addEventListener('click', () => {
-          const rows = [['Base Oil', 'Weight %', 'KV40 (cSt)', 'KV100 (cSt)', 'Cost (INR/kg)']];
-          state.fwdOils.forEach(o => rows.push([o.name, o.pct, o.kv40, o.kv100, o.cost]));
-          downloadCsv('base_oil_blend_forward.csv', rows);
-          showToast('Exported forward blend CSV.', 'success');
+        // TAB 2: Target KV Solver Events
+        document.getElementById('solver-target-kv').addEventListener('input', (e) => {
+          state.targetKV = parseFloat(e.target.value);
+          runSolver();
         });
 
-        // Reverse Solver Controls
-        document.querySelectorAll('.rev-mode-btn').forEach(btn => {
-          btn.addEventListener('click', () => {
-            state.revMode = btn.dataset.revMode;
-            document.querySelectorAll('.rev-mode-btn').forEach(b => {
-              const active = b.dataset.revMode === state.revMode;
-              b.className = active
-                ? 'rev-mode-btn px-3 py-1.5 text-xs font-semibold rounded-md bg-white text-navy-800 shadow-sm transition-all'
-                : 'rev-mode-btn px-3 py-1.5 text-xs font-semibold rounded-md text-slate-600 hover:text-slate-900 transition-all';
-            });
-            document.getElementById('rev-target-100-wrap').classList.toggle('hidden', state.revMode === '40');
-            document.getElementById('rev-target-40-wrap').classList.toggle('hidden', state.revMode === '100');
-            runReverseSolver();
-          });
+        document.getElementById('solver-strategy').addEventListener('change', (e) => {
+          state.solverStrategy = e.target.value;
+          runSolver();
         });
 
-        document.getElementById('rev-opt-mode').addEventListener('change', (e) => {
-          state.revOptMode = e.target.value;
-          runReverseSolver();
-        });
+        document.getElementById('solver-run-btn').addEventListener('click', runSolver);
 
-        document.getElementById('rev-target-100').addEventListener('input', (e) => {
-          state.revTarget100 = parseFloat(e.target.value);
-          runReverseSolver();
-        });
-
-        document.getElementById('rev-target-40').addEventListener('input', (e) => {
-          state.revTarget40 = parseFloat(e.target.value);
-          runReverseSolver();
-        });
-
-        document.getElementById('rev-solve-btn').addEventListener('click', runReverseSolver);
-
-        document.getElementById('rev-copy-fwd-btn').addEventListener('click', () => {
-          state.revOils = state.fwdOils.map(o => ({
-            name: o.name, kv40: o.kv40, kv100: o.kv100, cost: o.cost,
-            mode: 'free', fixedPct: 0, minPct: 0, maxPct: 100
+        document.getElementById('solver-sync-btn').addEventListener('click', () => {
+          state.solverOils = state.mixOils.map(o => ({
+            name: o.name, kv: o.kv, cost: o.cost,
+            locked: false, fixedPct: 0, minPct: 0, maxPct: 100
           }));
-          renderReverseTable();
-          showToast('Copied base oils from Forward Calculator.', 'info');
+          renderSolverTable();
+          toast('Synced base oils from Mix KV Calculator.', 'info');
         });
 
-        document.getElementById('rev-add-btn').addEventListener('click', () => {
-          if (state.revOils.length >= 5) return;
-          const fallback = state.library[state.revOils.length % state.library.length] || DEFAULT_LIBRARY[0];
-          state.revOils.push({
-            name: fallback.name, kv40: fallback.kv40, kv100: fallback.kv100, cost: fallback.cost,
-            mode: 'free', fixedPct: 0, minPct: 0, maxPct: 100
+        document.getElementById('solver-add-btn').addEventListener('click', () => {
+          if (state.solverOils.length >= 5) return;
+          const p = state.library[state.solverOils.length % state.library.length] || DEFAULT_LIBRARY[0];
+          state.solverOils.push({
+            name: p.name, kv: getLibraryKvForActiveTemp(p), cost: p.cost_inr_kg,
+            locked: false, fixedPct: 0, minPct: 0, maxPct: 100
           });
-          renderReverseTable();
+          renderSolverTable();
         });
 
-        const revTbody = document.getElementById('rev-tbody');
-        revTbody.addEventListener('input', (e) => {
-          if (!e.target.classList.contains('rev-input')) return;
+        const solTbody = document.getElementById('solver-tbody');
+        solTbody.addEventListener('input', (e) => {
+          if (!e.target.classList.contains('sol-in')) return;
           const idx = Number(e.target.dataset.idx);
           const field = e.target.dataset.field;
-          state.revOils[idx][field] = field === 'name' ? e.target.value : parseFloat(e.target.value);
-          runReverseSolver();
+          state.solverOils[idx][field] = field === 'name' ? e.target.value : parseFloat(e.target.value);
+          runSolver();
         });
 
-        revTbody.addEventListener('change', (e) => {
+        solTbody.addEventListener('change', (e) => {
           const idx = Number(e.target.dataset.idx);
-          if (e.target.classList.contains('rev-mode-select')) {
-            state.revOils[idx].mode = e.target.value;
-            renderReverseTable();
-          } else if (e.target.classList.contains('rev-preset')) {
+          if (e.target.classList.contains('sol-lock')) {
+            state.solverOils[idx].locked = e.target.checked;
+            renderSolverTable();
+          } else if (e.target.classList.contains('sol-preset')) {
             const libIdx = e.target.value;
             if (libIdx !== '' && state.library[libIdx]) {
               const p = state.library[libIdx];
-              state.revOils[idx].name = p.name;
-              state.revOils[idx].kv40 = p.kv40;
-              state.revOils[idx].kv100 = p.kv100;
-              state.revOils[idx].cost = p.cost;
-              renderReverseTable();
+              state.solverOils[idx].name = p.name;
+              state.solverOils[idx].kv = getLibraryKvForActiveTemp(p);
+              state.solverOils[idx].cost = p.cost_inr_kg;
+              renderSolverTable();
             }
           }
         });
 
-        revTbody.addEventListener('click', (e) => {
-          const delBtn = e.target.closest('.rev-del-btn');
-          if (delBtn && state.revOils.length > 2) {
-            state.revOils.splice(Number(delBtn.dataset.idx), 1);
-            renderReverseTable();
+        solTbody.addEventListener('click', (e) => {
+          const delBtn = e.target.closest('.sol-del');
+          if (delBtn && state.solverOils.length > 2) {
+            state.solverOils.splice(Number(delBtn.dataset.idx), 1);
+            renderSolverTable();
           }
         });
 
-        document.getElementById('rev-apply-fwd-btn').addEventListener('click', () => {
-          if (!state.lastRevSolution) return;
-          state.fwdOils = state.revOils.map((o, i) => ({
+        document.getElementById('solver-load-mix-btn').addEventListener('click', () => {
+          if (!state.lastSolvedPcts) return;
+          state.mixOils = state.solverOils.map((o, i) => ({
             name: o.name,
-            kv40: o.kv40,
-            kv100: o.kv100,
-            pct: Number((state.lastRevSolution[i] * 100).toFixed(2)),
-            cost: o.cost
+            kv: o.kv,
+            cost: o.cost,
+            pct: Number(state.lastSolvedPcts[i].toFixed(2))
           }));
-          renderForwardTable();
-          document.querySelector('.tab-btn[data-tab="forward"]').click();
-          showToast('Solved recipe applied to Forward Calculator!', 'success');
+          renderMixTable();
+          switchTab('mix');
+          toast('Loaded solved percentages into Mix KV Calculator.', 'ok');
         });
 
-        document.getElementById('rev-export-btn').addEventListener('click', () => {
-          if (!state.lastRevSolution) return;
-          const rows = [['Base Oil', 'Solved Weight %', 'KV40 (cSt)', 'KV100 (cSt)', 'Cost (INR/kg)']];
-          state.revOils.forEach((o, i) => {
-            rows.push([o.name, (state.lastRevSolution[i] * 100).toFixed(2), o.kv40, o.kv100, o.cost]);
+        document.getElementById('solver-export-btn').addEventListener('click', () => {
+          if (!state.lastSolvedPcts) return;
+          const t = getActiveTempC();
+          const rows = [
+            ['Method', 'Widman Single-Temperature VBI Solver'],
+            ['Temperature (C)', t],
+            ['Target KV (cSt)', state.targetKV],
+            [],
+            ['Base Oil', 'Solved %', `KV @ ${t} C (cSt)`, 'Cost (INR/kg)']
+          ];
+          state.solverOils.forEach((o, i) => {
+            rows.push([o.name, state.lastSolvedPcts[i].toFixed(2), o.kv, o.cost]);
           });
-          downloadCsv('solved_base_oil_recipe.csv', rows);
-          showToast('Exported solved recipe CSV.', 'success');
+          downloadCsv(`widman_solved_recipe_${t}C.csv`, rows);
+          toast('Exported solved recipe CSV.', 'ok');
         });
 
-        // Library Tab Controls
+        // TAB 3: GitHub Base Oil CSV Sheet Events
         const libTbody = document.getElementById('lib-tbody');
         libTbody.addEventListener('input', (e) => {
-          if (!e.target.classList.contains('lib-input')) return;
+          if (!e.target.classList.contains('lib-in')) return;
           const idx = Number(e.target.dataset.idx);
           const field = e.target.dataset.field;
           state.library[idx][field] = (field === 'name' || field === 'group') ? e.target.value : parseFloat(e.target.value);
           saveLibraryLocal();
-          renderForwardTable();
-          renderReverseTable();
+          renderMixTable();
+          renderSolverTable();
         });
 
         libTbody.addEventListener('click', (e) => {
-          const delBtn = e.target.closest('.lib-del-btn');
+          const delBtn = e.target.closest('.lib-del');
           if (delBtn) {
             state.library.splice(Number(delBtn.dataset.idx), 1);
             saveLibraryLocal();
             renderLibraryTable();
-            renderForwardTable();
-            renderReverseTable();
+            renderMixTable();
+            renderSolverTable();
           }
         });
 
         document.getElementById('lib-add-btn').addEventListener('click', () => {
-          state.library.push({ name: 'New Base Oil', group: 'Group II', kv40: 32.0, kv100: 5.50, cost: 100 });
+          state.library.push({ name: 'Custom Oil', group: 'Group II', kv40: 32.0, kv100: 5.50, kv_minus5: 430, cost_inr_kg: 100 });
           saveLibraryLocal();
           renderLibraryTable();
-          renderForwardTable();
-          renderReverseTable();
+          renderMixTable();
+          renderSolverTable();
         });
 
         document.getElementById('lib-reset-btn').addEventListener('click', () => {
           state.library = DEFAULT_LIBRARY.map(o => ({ ...o }));
-          state.librarySource = 'Built-in Library';
-          localStorage.removeItem('base_oil_library_v1');
-          updateLibraryBadge();
+          state.librarySource = 'Using built-in library — upload base_oils.csv to your GitHub repo to customize';
+          try { localStorage.removeItem('widman_base_oils_v1'); } catch (e) {}
           renderLibraryTable();
-          renderForwardTable();
-          renderReverseTable();
-          showToast('Reset Base Oil Library to built-in defaults.', 'info');
+          renderMixTable();
+          renderSolverTable();
+          toast('Reset library to built-in defaults.', 'info');
         });
 
-        document.getElementById('csv-download-btn').addEventListener('click', () => {
-          const rows = [['Name', 'Group', 'KV40', 'KV100', 'Cost']];
-          state.library.forEach(o => rows.push([o.name, o.group, o.kv40, o.kv100, o.cost]));
+        document.getElementById('lib-download-btn').addEventListener('click', () => {
+          const rows = [['name', 'group', 'kv40', 'kv100', 'kv_minus5', 'cost_inr_kg']];
+          state.library.forEach(o => rows.push([o.name, o.group, o.kv40, o.kv100, o.kv_minus5, o.cost_inr_kg]));
           downloadCsv('base_oils.csv', rows);
-          showToast('Downloaded base_oils.csv for GitHub / Excel.', 'success');
+          toast('Downloaded base_oils.csv for GitHub.', 'ok');
         });
 
-        document.getElementById('csv-upload-input').addEventListener('change', (e) => {
+        document.getElementById('lib-upload-input').addEventListener('change', (e) => {
           const file = e.target.files[0];
           if (!file) return;
           const reader = new FileReader();
           reader.onload = (ev) => {
-            const parsed = parseCsvText(ev.target.result);
+            const parsed = parseCsv(ev.target.result);
             if (!parsed) {
-              showToast('Could not parse CSV. Ensure columns include Name, KV40, KV100.', 'error');
+              toast('Invalid CSV format. Include columns: name, group, kv40, kv100, kv_minus5, cost_inr_kg.', 'err');
               return;
             }
             state.library = parsed;
-            state.librarySource = `Uploaded: ${file.name}`;
+            state.librarySource = `Uploaded (${file.name})`;
             saveLibraryLocal();
-            updateLibraryBadge();
             renderLibraryTable();
-            renderForwardTable();
-            renderReverseTable();
-            showToast(`Loaded ${parsed.length} base oils from ${file.name}.`, 'success');
+            syncTemperatureUI(true);
+            toast(`Loaded ${parsed.length} base oils from ${file.name}.`, 'ok');
           };
           reader.readAsText(file);
           e.target.value = '';
         });
       }
 
-      /* ---------------------------------------------------------------------
-       * 11. BOOTSTRAP & AUTOMATIC GITHUB CSV LOADER
-       * -------------------------------------------------------------------*/
       async function init() {
-        // 1. Load fallback from localStorage or defaults
         try {
-          const saved = localStorage.getItem('base_oil_library_v1');
+          const saved = localStorage.getItem('widman_base_oils_v1');
           if (saved) {
             const parsed = JSON.parse(saved);
             if (Array.isArray(parsed) && parsed.length > 0) {
               state.library = parsed;
-              state.librarySource = 'Saved Local Library';
+              state.librarySource = 'Local Browser Storage';
             }
           }
-        } catch (e) { /* ignore */ }
+        } catch (e) {}
 
         if (state.library.length === 0) {
           state.library = DEFAULT_LIBRARY.map(o => ({ ...o }));
-          state.librarySource = 'Built-in Library';
+          state.librarySource = 'Using built-in library — upload base_oils.csv to your GitHub repo to customize';
         }
 
-        // 2. Attempt automatic fetch of ./base_oils.csv (for GitHub Pages hosting)
+        // Automatically fetch ./base_oils.csv when hosted on GitHub Pages
         try {
           const res = await fetch(`./base_oils.csv?t=${Date.now()}`);
           if (res.ok) {
-            const text = await res.text();
-            const parsed = parseCsvText(text);
+            const parsed = parseCsv(await res.text());
             if (parsed && parsed.length > 0) {
               state.library = parsed;
-              state.librarySource = 'GitHub base_oils.csv';
+              state.librarySource = 'Loaded ./base_oils.csv';
             }
           }
-        } catch (e) {
-          // Silently fall back when opened via file:// or when base_oils.csv is not present
-        }
+        } catch (e) {}
 
-        updateLibraryBadge();
         bindEvents();
         renderLibraryTable();
-        renderForwardTable();
-        renderReverseTable();
+        syncTemperatureUI(false);
       }
 
       window.addEventListener('DOMContentLoaded', init);
