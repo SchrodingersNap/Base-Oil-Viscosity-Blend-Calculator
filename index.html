@@ -37,73 +37,93 @@
   header {
     background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
     color: #fff;
-    padding: 18px 22px;
+    padding: 16px 20px;
     border-radius: var(--radius);
     margin-bottom: 14px;
   }
-  header h1 { margin: 0 0 4px; font-size: 1.35rem; font-weight: 700; }
-  header p { margin: 0; font-size: 0.87rem; color: #cbd5e1; }
-  .header-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
-  .header-batch-banner {
-    margin-top: 8px;
-    padding: 6px 12px;
-    border-radius: 7px;
-    background: rgba(255,255,255,0.12);
-    border: 1px solid rgba(255,255,255,0.22);
-    font-size: 0.9rem;
-    font-weight: 600;
-    color: #f8fafc;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 8px;
-  }
-  .header-batch-banner .hb-meta { font-size: 0.8rem; font-weight: 500; color: #cbd5e1; }
-  .batch-id-card {
-    background: var(--card);
-    border: 1px solid #93c5fd;
-    border-left: 4px solid var(--primary);
-    border-radius: var(--radius);
-    padding: 12px 16px;
-    margin-bottom: 14px;
-  }
-  .batch-id-grid {
-    display: grid;
-    grid-template-columns: 2fr 1fr 1fr 1fr 1fr;
-    gap: 10px;
-    align-items: end;
-  }
-  @media (max-width: 900px) {
-    .batch-id-grid { grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); }
-  }
+  .header-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 10px; }
+  header h1 { margin: 0 0 3px; font-size: 1.32rem; font-weight: 700; }
+  header p { margin: 0; font-size: 0.84rem; color: #cbd5e1; }
+  .pill-stack { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
   .status-pill {
-    font-size: 0.78rem;
-    padding: 5px 11px;
+    font-size: 0.76rem;
+    padding: 4px 10px;
     border-radius: 999px;
     background: rgba(255,255,255,0.14);
     color: #e2e8f0;
     border: 1px solid rgba(255,255,255,0.22);
   }
+  .batch-pill {
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: #fbbf24;
+    color: #0f172a;
+  }
+  .batch-id-bar {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(255,255,255,0.18);
+    display: grid;
+    grid-template-columns: 2.2fr 1.4fr 1fr 1fr;
+    gap: 10px;
+  }
+  @media (max-width: 820px) {
+    .batch-id-bar { grid-template-columns: 1fr 1fr; }
+  }
+  .batch-id-bar label {
+    display: block;
+    font-size: 0.71rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #93c5fd;
+    margin-bottom: 4px;
+  }
+  .batch-id-bar input {
+    width: 100%;
+    padding: 6px 9px;
+    border-radius: 6px;
+    border: 1px solid rgba(255,255,255,0.28);
+    background: rgba(255,255,255,0.12);
+    color: #fff;
+    font-weight: 600;
+    font-size: 0.86rem;
+  }
+  .batch-id-bar input::placeholder { color: #cbd5e1; }
+  .batch-id-bar input:focus { outline: 2px solid #93c5fd; background: rgba(255,255,255,0.2); }
+  .batch-no-row { display: flex; gap: 6px; }
+  .btn-inc {
+    padding: 6px 10px;
+    border-radius: 6px;
+    border: 1px solid rgba(255,255,255,0.35);
+    background: rgba(255,255,255,0.18);
+    color: #fff;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .btn-inc:hover { background: rgba(255,255,255,0.28); }
   .toolbar {
     background: var(--card);
     border: 1px solid var(--border);
     border-radius: var(--radius);
-    padding: 12px 16px;
+    padding: 11px 15px;
     margin-bottom: 14px;
     display: flex;
     flex-wrap: wrap;
-    gap: 14px;
+    gap: 12px;
     align-items: center;
     justify-content: space-between;
   }
   .tool-group { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-  .tool-label { font-size: 0.78rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.03em; }
+  .tool-label { font-size: 0.77rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.03em; }
   .badge {
     display: inline-block;
     padding: 3px 8px;
     border-radius: 6px;
-    font-size: 0.78rem;
+    font-size: 0.76rem;
     font-weight: 600;
     background: var(--primary-soft);
     color: var(--primary);
@@ -118,7 +138,7 @@
     background: var(--card);
     color: var(--text);
     font-weight: 600;
-    font-size: 0.9rem;
+    font-size: 0.89rem;
     cursor: pointer;
   }
   .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
@@ -128,7 +148,7 @@
     background: var(--card);
     border: 1px solid var(--border);
     border-radius: var(--radius);
-    padding: 16px;
+    padding: 15px;
     margin-bottom: 14px;
   }
   .card-head {
@@ -139,12 +159,12 @@
     gap: 10px;
     margin-bottom: 12px;
   }
-  .card h2 { margin: 0; font-size: 1.05rem; }
-  .card h3 { margin: 0 0 8px; font-size: 0.94rem; }
-  .subtext { font-size: 0.82rem; color: var(--muted); margin: 2px 0 0; }
+  .card h2 { margin: 0; font-size: 1.04rem; }
+  .card h3 { margin: 0 0 8px; font-size: 0.93rem; }
+  .subtext { font-size: 0.81rem; color: var(--muted); margin: 2px 0 0; }
   .kpi-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
     gap: 10px;
     margin-bottom: 14px;
   }
@@ -152,31 +172,28 @@
     background: #f8fafc;
     border: 1px solid var(--border-soft);
     border-radius: 8px;
-    padding: 11px 12px;
+    padding: 10px 12px;
   }
-  .kpi .k-label { font-size: 0.73rem; font-weight: 700; color: var(--muted); text-transform: uppercase; }
-  .kpi .k-val { font-size: 1.32rem; font-weight: 800; color: var(--primary); margin-top: 3px; }
-  .kpi .k-sub { font-size: 0.77rem; color: var(--muted); margin-top: 2px; }
+  .kpi .k-label { font-size: 0.72rem; font-weight: 700; color: var(--muted); text-transform: uppercase; }
+  .kpi .k-val { font-size: 1.3rem; font-weight: 800; color: var(--primary); margin-top: 3px; }
+  .kpi .k-sub { font-size: 0.76rem; color: var(--muted); margin-top: 2px; }
   .kpi.ok .k-val { color: var(--success); }
   .kpi.warn .k-val { color: var(--warn); }
   .kpi.err .k-val { color: var(--danger); }
   .kpi.teal .k-val { color: var(--teal); }
-  input, select, button { font-family: inherit; font-size: 0.86rem; }
-  input[type="number"], input[type="text"], select {
+  input, select, button { font-family: inherit; font-size: 0.85rem; }
+  .card input[type="number"], .card input[type="text"], .card select, .toolbar select, .toolbar input {
     padding: 6px 8px;
     border: 1px solid var(--border);
     border-radius: 6px;
     background: #fff;
     color: var(--text);
   }
-  input[type="number"]:focus, input[type="text"]:focus, select:focus {
-    outline: 2px solid #93c5fd;
-    border-color: var(--primary);
-  }
+  .card input:focus, .card select:focus { outline: 2px solid #93c5fd; border-color: var(--primary); }
   .num-xs { width: 68px; text-align: right; }
-  .num-sm { width: 84px; text-align: right; }
-  .num-md { width: 102px; text-align: right; }
-  .txt-md { width: 148px; }
+  .num-sm { width: 82px; text-align: right; }
+  .num-md { width: 98px; text-align: right; }
+  .txt-md { width: 146px; }
   .btn {
     padding: 7px 12px;
     border-radius: 6px;
@@ -218,7 +235,7 @@
   }
   th {
     background: #f8fafc;
-    font-size: 0.74rem;
+    font-size: 0.73rem;
     text-transform: uppercase;
     color: var(--muted);
     font-weight: 700;
@@ -241,16 +258,16 @@
   .alert-err { background: var(--danger-soft); color: #991b1b; border-color: #fecaca; }
   .grid-controls {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
     gap: 10px;
     background: #f8fafc;
     border: 1px solid var(--border-soft);
     border-radius: 8px;
-    padding: 12px;
+    padding: 11px;
     margin-bottom: 12px;
   }
   .field { display: flex; flex-direction: column; gap: 4px; }
-  .field label { font-size: 0.75rem; font-weight: 700; color: var(--muted); }
+  .field label { font-size: 0.74rem; font-weight: 700; color: var(--muted); }
   .bar-stack {
     display: flex;
     height: 26px;
@@ -290,228 +307,191 @@
   }
   .toast.show { opacity: 1; }
 
-  /* Active Batch Identity Banner inside Header */
-  .batch-id-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    background: rgba(56, 189, 248, 0.16);
-    border: 1px solid rgba(125, 211, 252, 0.45);
-    color: #e0f2fe;
-    padding: 5px 12px;
-    border-radius: 999px;
-    font-size: 0.84rem;
-    font-weight: 700;
-    margin-top: 8px;
-  }
-  .batch-id-dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: #38bdf8;
-    box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.3);
-  }
-  .batch-id-strip {
-    display: grid;
-    grid-template-columns: 2fr 1.25fr 0.8fr 0.95fr;
-    gap: 10px;
-    margin-top: 12px;
-    padding-top: 12px;
-    border-top: 1px solid rgba(255, 255, 255, 0.16);
-  }
-  .batch-id-strip .b-field { display: flex; flex-direction: column; gap: 3px; }
-  .batch-id-strip label {
-    font-size: 0.7rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    color: #93c5fd;
-  }
-  .batch-id-strip input {
-    background: rgba(255, 255, 255, 0.11);
-    border: 1px solid rgba(255, 255, 255, 0.24);
-    color: #fff;
-    padding: 6px 9px;
-    border-radius: 6px;
-    font-size: 0.86rem;
-    font-weight: 600;
-  }
-  .batch-id-strip input:focus {
-    outline: 2px solid #38bdf8;
-    background: rgba(255, 255, 255, 0.18);
-  }
-  .batch-id-strip input::placeholder { color: #94a3b8; }
-  .batch-no-row { display: flex; gap: 6px; }
-  .batch-no-row input { flex: 1; min-width: 0; }
-  .btn-inc {
-    background: rgba(56, 189, 248, 0.22);
-    border: 1px solid rgba(125, 211, 252, 0.45);
-    color: #e0f2fe;
-    border-radius: 6px;
-    padding: 0 9px;
-    font-weight: 700;
-    cursor: pointer;
-  }
-  .btn-inc:hover { background: rgba(56, 189, 248, 0.36); }
-  @media (max-width: 780px) {
-    .batch-id-strip { grid-template-columns: 1fr 1fr; }
-  }
-
-  /* Print-Only Official Production Sheet Elements */
+  /* PRINT-ONLY ELEMENTS (HIDDEN ON SCREEN) */
   .print-only { display: none; }
-  .print-sheet-header {
-    border: 2px solid #0f172a;
-    border-radius: 6px;
-    padding: 10px 14px;
-    margin-bottom: 10px;
-    background: #f8fafc;
-  }
-  .print-sheet-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 12px;
-    border-bottom: 1px solid #cbd5e1;
-    padding-bottom: 6px;
-    margin-bottom: 6px;
-  }
-  .print-sheet-title { font-size: 15pt; font-weight: 800; color: #0f172a; margin: 0; }
-  .print-sheet-sub { font-size: 8.5pt; color: #334155; margin: 2px 0 0; }
-  .print-meta-grid {
-    display: grid;
-    grid-template-columns: repeat(6, 1fr);
-    gap: 8px;
-    font-size: 8.5pt;
-  }
-  .print-meta-item strong { display: block; font-size: 7pt; text-transform: uppercase; color: #475569; }
-  .print-signoff {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 10px;
-    margin-top: 12px;
-  }
-  .sign-box {
-    border: 1px solid #94a3b8;
-    border-radius: 4px;
-    padding: 6px 8px;
-    min-height: 54px;
-    font-size: 7.5pt;
-    color: #334155;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-  }
-  .sign-box strong { text-transform: uppercase; color: #0f172a; font-size: 7.5pt; }
-  .sign-line { border-top: 1px dashed #94a3b8; margin-top: 22px; padding-top: 2px; font-size: 7pt; color: #64748b; }
 
+  /* BULLETPROOF FULL-SHEET A4 LANDSCAPE PRINT STYLES */
+  @page {
+    size: A4 landscape;
+    margin: 8mm;
+  }
   @media print {
-    @page { size: A4 landscape; margin: 10mm; }
-    .no-print { display: none !important; }
-    .print-only { display: block !important; }
-    body { background: #fff !important; color: #000 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-    .wrap { max-width: none !important; width: 100% !important; padding: 0 !important; margin: 0 !important; }
+    html, body {
+      width: 100% !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      background: #fff !important;
+      color: #000 !important;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+    .wrap {
+      max-width: none !important;
+      width: 100% !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+    .no-print, header, .toolbar, .tabs, #tabSolver, #tabSheet, #mixInputCard, #mixKpiGrid, #mixCompareRow, .toast {
+      display: none !important;
+    }
     #tabMix { display: block !important; }
-    #tabSolver, #tabSheet { display: none !important; }
-    .card {
-      border: 1px solid #94a3b8 !important;
-      padding: 10px !important;
-      margin-bottom: 10px !important;
+    .print-only { display: block !important; }
+    #batchSheetCard {
+      display: block !important;
+      border: none !important;
+      padding: 0 !important;
+      margin: 0 !important;
       box-shadow: none !important;
+    }
+    #batchSheetCard .card-head { display: none !important; }
+    .print-header {
+      border: 1.5px solid #0f172a;
+      border-radius: 6px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+    }
+    .print-title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 1px solid #cbd5e1;
+      padding-bottom: 6px;
+      margin-bottom: 8px;
+    }
+    .print-title-row h1 {
+      margin: 0;
+      font-size: 14pt;
+      color: #0f172a;
+    }
+    .print-title-row span {
+      font-size: 9pt;
+      font-weight: 700;
+      color: #1e3a8a;
+    }
+    .print-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px 12px;
+      font-size: 8.5pt;
+    }
+    .print-meta-item strong { display: block; font-size: 7pt; text-transform: uppercase; color: #475569; }
+    .print-meta-item span { font-size: 9.5pt; font-weight: 700; color: #0f172a; }
+    .table-wrap {
+      overflow: visible !important;
+      width: 100% !important;
+    }
+    #batchChargingTable {
+      width: 100% !important;
+      table-layout: fixed !important;
+      border-collapse: collapse !important;
+      font-size: 8pt !important;
+    }
+    #batchChargingTable th, #batchChargingTable td {
+      white-space: normal !important;
+      word-wrap: break-word !important;
+      overflow-wrap: break-word !important;
+      padding: 5px 4px !important;
+      border: 1px solid #94a3b8 !important;
+    }
+    #batchChargingTable th {
+      background: #e2e8f0 !important;
+      color: #0f172a !important;
+      font-size: 7.2pt !important;
+    }
+    #batchChargingTable tr.subtotal-row td { background: #dbeafe !important; color: #0f172a !important; }
+    #batchChargingTable tr.total-row td { background: #0f172a !important; color: #ffffff !important; }
+    .print-spec-strip {
+      margin-top: 8px;
+      padding: 6px 10px;
+      border: 1px solid #94a3b8;
+      background: #f8fafc !important;
+      font-size: 8pt;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .print-signoff {
+      margin-top: 14px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      page-break-inside: avoid;
       break-inside: avoid;
     }
-    .kpi-grid {
-      grid-template-columns: repeat(6, 1fr) !important;
-      gap: 6px !important;
-      margin-bottom: 10px !important;
+    .sign-box {
+      border: 1px solid #64748b;
+      border-radius: 4px;
+      padding: 6px 8px;
+      min-height: 54px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      font-size: 7.8pt;
     }
-    .kpi { padding: 6px 8px !important; border: 1px solid #94a3b8 !important; background: #f8fafc !important; }
-    .kpi .k-label { font-size: 6.5pt !important; }
-    .kpi .k-val { font-size: 11pt !important; }
-    .kpi .k-sub { font-size: 6.5pt !important; }
-    .table-wrap { overflow: visible !important; width: 100% !important; }
-    #batchSheetCard table {
-      width: 100% !important;
-      font-size: 8.5pt !important;
-      border-collapse: collapse !important;
-      table-layout: auto !important;
-    }
-    #batchSheetCard th {
-      white-space: normal !important;
-      line-height: 1.2 !important;
-      padding: 5px 4px !important;
-      border: 1px solid #cbd5e1 !important;
-      font-size: 7.5pt !important;
-      background: #f1f5f9 !important;
-    }
-    #batchSheetCard td {
-      padding: 5px 4px !important;
-      border: 1px solid #cbd5e1 !important;
-    }
-    #batchSheetCard td:nth-child(2) {
-      white-space: normal !important;
-      word-break: break-word !important;
-    }
-    tr.subtotal-row td { background: #eff6ff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-    tr.total-row td { background: #0f172a !important; color: #fff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .sign-box strong { color: #0f172a; font-size: 7.5pt; text-transform: uppercase; }
+    .sign-line { border-top: 1px dashed #94a3b8; padding-top: 3px; font-size: 7pt; color: #475569; }
   }
 </style>
 </head>
 <body>
 <div class="wrap">
+  <!-- ACTIVE BATCH IDENTITY HEADER -->
   <header class="no-print">
     <div class="header-top">
       <div>
-        <h1>Base Oil Blend &amp; Volumetric Batch Calculator</h1>
-        <p>ASTM D7152 Procedure A (Wright 2-Temp) &middot; Exact ASTM D2270 VI (Table X2.1) &middot; Direct Volume (KL / L) Entry &middot; Indian Density @ 29.5 &deg;C (IS 1448 / Table 54D)</p>
-        <div class="batch-id-pill">
-          <span class="batch-id-dot"></span>
-          <span id="liveBatchHeadline">Making: SAE 20W-40 Base Blend &middot; Batch B-261226-01 &middot; Kettle K-01 &middot; 25 KL</span>
-        </div>
+        <h1>Base Oil Viscosity Blend &amp; Volumetric Batch Calculator</h1>
+        <p>ASTM D7152 Wright (2-Temp) &middot; Exact ASTM D2270 VI (Table X2.1) &middot; Direct Volume (KL / L) &middot; Indian Standard Density @ 29.5 &deg;C (IS 1448)</p>
       </div>
-      <div id="csvStatusPill" class="status-pill">Sheet: Built-in 11 Indian Base Oils (29.5 &deg;C)</div>
+      <div class="pill-stack">
+        <div id="activeBatchPill" class="batch-pill">Making: SAE 20W-40 Multigrade Base Blend &middot; B-261226-01 &middot; Kettle K-01 &middot; 25.0 KL</div>
+        <div id="csvStatusPill" class="status-pill">Sheet: Built-in 11 Indian Base Oils (29.5 &deg;C)</div>
+      </div>
     </div>
 
-    <div class="batch-id-strip">
-      <div class="b-field">
-        <label for="batchProductName">Product / Batch Name</label>
-        <input type="text" id="batchProductName" list="gradeSuggestions" value="SAE 20W-40 Base Blend" placeholder="e.g. SAE 20W-40 Multigrade" oninput="updateBatchIdentity()">
-        <datalist id="gradeSuggestions">
-          <option value="SAE 20W-40 Multigrade"></option>
-          <option value="SAE 15W-40 Diesel Engine Oil"></option>
+    <div class="batch-id-bar">
+      <div>
+        <label for="batchProduct">Product / Batch Name (What You Are Making)</label>
+        <input type="text" id="batchProduct" list="indianLubeGrades" value="SAE 20W-40 Multigrade Base Blend" placeholder="e.g. SAE 20W-40, ISO VG 68, EP 90" oninput="syncBatchMeta()">
+        <datalist id="indianLubeGrades">
+          <option value="SAE 20W-40 Multigrade Engine Oil"></option>
+          <option value="SAE 15W-40 CI-4+ Diesel Engine Oil"></option>
+          <option value="SAE 10W-30 4T Motorcycle Oil"></option>
           <option value="SAE 20W-50 Engine Oil"></option>
-          <option value="Hydraulic Oil ISO VG 46"></option>
+          <option value="Monograde SAE 40 Engine Oil"></option>
           <option value="Hydraulic Oil ISO VG 68"></option>
+          <option value="Hydraulic Oil ISO VG 46"></option>
           <option value="Hydraulic Oil ISO VG 32"></option>
-          <option value="Gear Oil EP 90"></option>
-          <option value="Gear Oil EP 140"></option>
-          <option value="Spindle Oil ISO VG 22"></option>
+          <option value="Gear Oil EP 90 (API GL-4)"></option>
+          <option value="Gear Oil 80W-90 (API GL-5)"></option>
+          <option value="Industrial Gear Oil ISO VG 220"></option>
           <option value="Compressor Oil ISO VG 100"></option>
         </datalist>
       </div>
-      <div class="b-field">
+      <div>
         <label for="batchNumber">Batch No.</label>
         <div class="batch-no-row">
-          <input type="text" id="batchNumber" value="B-261226-01" oninput="updateBatchIdentity()">
-          <button type="button" class="btn-inc" onclick="incrementBatchNo()" title="Increment Batch Number">+1</button>
+          <input type="text" id="batchNumber" value="B-261226-01" oninput="syncBatchMeta()">
+          <button type="button" class="btn-inc" onclick="incrementBatchNo()" title="Next Batch Number">+1</button>
         </div>
       </div>
-      <div class="b-field">
-        <label for="batchKettle">Kettle / Tank</label>
-        <input type="text" id="batchKettle" value="K-01" placeholder="K-01" oninput="updateBatchIdentity()">
+      <div>
+        <label for="batchKettle">Blending Kettle / Tank</label>
+        <input type="text" id="batchKettle" value="Kettle K-01" oninput="syncBatchMeta()">
       </div>
-      <div class="b-field">
-        <label for="batchDate">Date</label>
-        <input type="date" id="batchDate" oninput="updateBatchIdentity()">
+      <div>
+        <label for="batchDate">Production Date</label>
+        <input type="date" id="batchDate" oninput="syncBatchMeta()">
       </div>
     </div>
   </header>
 
-  <!-- GLOBAL SCIENTIFIC ENGINE TOOLBAR -->
+  <!-- SCIENTIFIC VISCOSITY ENGINE TOOLBAR -->
   <div class="toolbar no-print">
     <div class="tool-group">
       <span class="tool-label">Blending Equation:</span>
       <select id="blendModel" onchange="onModelChange()">
-        <option value="wright" selected>ASTM D7152 Wright (2-Temp — Most Accurate)</option>
+        <option value="wright" selected>ASTM D7152 Wright (2-Temp &mdash; Most Accurate)</option>
         <option value="refutas">Refutas VBN (Mass-Fraction Standard)</option>
         <option value="lederer">Lederer&ndash;Roegiers (Lab-Calibrated &alpha;)</option>
         <option value="widman">Widman Single-Temp VBI (Comparison)</option>
@@ -524,75 +504,74 @@
     </div>
 
     <div class="tool-group">
-      <span class="tool-label">Quick Plant Presets:</span>
-      <button class="btn btn-sm" onclick="loadPreset('plant25kl')">25 KL Batch (24 KL Base Mix)</button>
-      <button class="btn btn-sm" onclick="loadPreset('fixed1solve')">Lock 10 KL SN150 &rarr; Hit 9.5 cSt</button>
-      <button class="btn btn-sm" onclick="loadPreset('iso68')">ISO VG 68 Target (40&deg;C)</button>
+      <span class="tool-label">Presets:</span>
+      <button type="button" class="btn btn-sm" onclick="loadPreset('plant25kl')">25 KL Batch (SAE 20W-40)</button>
+      <button type="button" class="btn btn-sm" onclick="loadPreset('fixed1solve')">Lock 10 KL SN150 &rarr; 9.5 cSt</button>
+      <button type="button" class="btn btn-sm" onclick="loadPreset('iso68')">ISO VG 68 Target (40&deg;C)</button>
     </div>
   </div>
 
   <!-- NAVIGATION TABS -->
   <div class="tabs no-print">
-    <button id="tabBtnMix" class="tab-btn active" onclick="switchTab('mix')">1. Direct Volume Mix &amp; Batch Sheet</button>
-    <button id="tabBtnSolver" class="tab-btn" onclick="switchTab('solver')">2. Fixed-Volume &amp; Target KV Solver</button>
-    <button id="tabBtnSheet" class="tab-btn" onclick="switchTab('sheet')">3. GitHub Sheet (base_oils.csv), 29.5&deg;C &amp; Lab &alpha;</button>
+    <button type="button" id="tabBtnMix" class="tab-btn active" onclick="switchTab('mix')">1. Direct Volume Mix &amp; Batch Sheet</button>
+    <button type="button" id="tabBtnSolver" class="tab-btn" onclick="switchTab('solver')">2. Fixed-Volume &amp; Target KV Solver</button>
+    <button type="button" id="tabBtnSheet" class="tab-btn" onclick="switchTab('sheet')">3. GitHub Sheet (base_oils.csv), 29.5&deg;C &amp; Lab &alpha;</button>
   </div>
 
-  <!-- ================= TAB 1: FORWARD VOLUME MIX & BATCH SHEET ================= -->
+  <!-- ================= TAB 1: DIRECT VOLUME MIX & 25 KL BATCH SHEET ================= -->
   <div id="tabMix" class="tab-panel active">
-    <!-- PRINT-ONLY OFFICIAL PRODUCTION BATCH SHEET HEADER -->
-    <div class="print-only print-sheet-header">
-      <div class="print-sheet-top">
-        <div>
-          <h1 class="print-sheet-title" id="printProdTitle">SAE 20W-40 Base Blend</h1>
-          <p class="print-sheet-sub">Official Production Batch &amp; Volumetric Charging Sheet &middot; Density Basis: 29.5 &deg;C (IS 1448 / ASTM Table 54D)</p>
-        </div>
-        <div style="text-align:right;font-size:8.5pt;">
-          <strong>Batch No.:</strong> <span id="printBatchNo">B-261226-01</span><br>
-          <strong>Date:</strong> <span id="printBatchDate">--</span>
-        </div>
+    <div id="mixKpiGrid" class="kpi-grid no-print">
+      <div class="kpi">
+        <div class="k-label">Resulting Mix KV @ 100 &deg;C</div>
+        <div class="k-val" id="kpiKv100">--</div>
+        <div class="k-sub" id="kpiKv100Sub">Method: ASTM D7152 Wright</div>
       </div>
-      <div class="print-meta-grid">
-        <div class="print-meta-item"><strong>Kettle / Tank</strong><span id="printKettle">K-01</span></div>
-        <div class="print-meta-item"><strong>Total Batch</strong><span id="printTotalKl">25.000 KL</span></div>
-        <div class="print-meta-item"><strong>Base Oil Mix</strong><span id="printBaseKl">24.000 KL</span></div>
-        <div class="print-meta-item"><strong>Additives</strong><span id="printAddKl">1.000 KL</span></div>
-        <div class="print-meta-item"><strong>Blending Formula</strong><span id="printModel">ASTM D7152 Wright</span></div>
-        <div class="print-meta-item"><strong>Density Standard</strong><span>29.5 &deg;C (IS 1448)</span></div>
+      <div class="kpi">
+        <div class="k-label">Resulting Mix KV @ 40 &deg;C</div>
+        <div class="k-val" id="kpiKv40">--</div>
+        <div class="k-sub" id="kpiKv40Sub">ASTM D341 exact transform</div>
+      </div>
+      <div class="kpi teal">
+        <div class="k-label">Blend Viscosity Index (VI)</div>
+        <div class="k-val" id="kpiVI">--</div>
+        <div class="k-sub" id="kpiVISub">ASTM D2270 (Table X2.1)</div>
+      </div>
+      <div class="kpi">
+        <div class="k-label">Blended Density @ 29.5 &deg;C</div>
+        <div class="k-val" id="kpiRho295">--</div>
+        <div class="k-sub" id="kpiRho15Sub">Est. @ 15 &deg;C: -- kg/L</div>
+      </div>
+      <div class="kpi" id="kpiVolCard">
+        <div class="k-label">Base Oil Mix Volume</div>
+        <div class="k-val" id="kpiBaseVol">--</div>
+        <div class="k-sub" id="kpiBaseMassSub">-- kg (-- MT)</div>
+      </div>
+      <div class="kpi">
+        <div class="k-label">Base Oil Mix Cost</div>
+        <div class="k-val" id="kpiCostKg">--</div>
+        <div class="k-sub" id="kpiCostL">-- / L @ 29.5 &deg;C</div>
       </div>
     </div>
 
-    <div class="kpi-grid">
-        <div class="print-kpi-box"><span class="pk-l">Viscosity Index</span><span class="pk-v" id="pKpiVI">--</span><span class="pk-s">ASTM D2270</span></div>
-        <div class="print-kpi-box"><span class="pk-l">Blend Density @29.5&deg;C</span><span class="pk-v" id="pKpiRho">--</span><span class="pk-s" id="pKpiRho15">@15&deg;C: --</span></div>
-        <div class="print-kpi-box"><span class="pk-l">Base Oil Mix</span><span class="pk-v" id="pKpiBaseKl">--</span><span class="pk-s" id="pKpiBaseMt">-- MT</span></div>
-        <div class="print-kpi-box"><span class="pk-l">Total Batch &amp; Cost</span><span class="pk-v" id="pKpiTotKl">--</span><span class="pk-s" id="pKpiTotCost">&#8377;--</span></div>
-      </div>
-    </div>
-
-    <div class="kpi-grid" id="mixKpiGrid">
-    </div>
-
-    <!-- BATCH TARGET & INPUT UNIT BAR -->
-    <div class="card no-print" id="mixInputCard">
+    <div id="mixInputCard" class="card no-print">
       <div class="card-head">
         <div>
           <h2>Enter Base Oil Volumes Directly (Up to 5 Base Oils)</h2>
-          <p class="subtext">Set your total batch (e.g. 25 KL &minus; 1 KL additives = 24 KL base oil mix). Enter the volume of one oil and click <strong>Fill Rest</strong>, or enter all oil volumes directly.</p>
+          <p class="subtext">Set your Total Batch (e.g. 25 KL &minus; 1 KL additives = 24 KL base mix). Type one base oil volume and click <strong>Fill Rest</strong>, or enter all volumes directly.</p>
         </div>
-        <div class="tool-group no-print">
+        <div class="tool-group">
           <span class="tool-label">Enter By:</span>
           <div class="seg-group">
-            <button id="unitBtn_kl" class="seg-btn active" onclick="setMixInputUnit('kl')">Volume (KL)</button>
-            <button id="unitBtn_l" class="seg-btn" onclick="setMixInputUnit('l')">Volume (L)</button>
-            <button id="unitBtn_kg" class="seg-btn" onclick="setMixInputUnit('kg')">Mass (kg)</button>
-            <button id="unitBtn_wt" class="seg-btn" onclick="setMixInputUnit('wt')">wt%</button>
-            <button id="unitBtn_vol" class="seg-btn" onclick="setMixInputUnit('vol')">vol%</button>
+            <button type="button" id="unitBtn_kl" class="seg-btn active" onclick="setMixInputUnit('kl')">Volume (KL)</button>
+            <button type="button" id="unitBtn_l" class="seg-btn" onclick="setMixInputUnit('l')">Volume (L)</button>
+            <button type="button" id="unitBtn_kg" class="seg-btn" onclick="setMixInputUnit('kg')">Mass (kg)</button>
+            <button type="button" id="unitBtn_wt" class="seg-btn" onclick="setMixInputUnit('wt')">wt%</button>
+            <button type="button" id="unitBtn_vol" class="seg-btn" onclick="setMixInputUnit('vol')">vol%</button>
           </div>
         </div>
       </div>
 
-      <div class="grid-controls no-print">
+      <div class="grid-controls">
         <div class="field">
           <label for="mixTotalBatchKl">Total Batch Size (KL)</label>
           <input type="number" id="mixTotalBatchKl" value="25" min="0.1" step="0.5" oninput="recalcMix()">
@@ -617,10 +596,10 @@
 
       <div id="mixStatusBanner" class="alert alert-ok" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;">
         <span id="mixStatusText">Exact match to 24.000 KL base oil mix.</span>
-        <div class="tool-group no-print">
-          <button class="btn btn-sm" id="btnMatchBatch" onclick="matchBatchToEntered()" style="display:none;">Set Batch Target = Entered Vol</button>
-          <button class="btn btn-sm" id="btnScaleToBatch" onclick="scaleMixToBatch()" style="display:none;">Scale Proportionally to Batch</button>
-          <button class="btn btn-sm btn-primary" id="btnAddMix" onclick="addMixRow()">+ Add Base Oil</button>
+        <div class="tool-group">
+          <button type="button" class="btn btn-sm" id="btnMatchBatch" onclick="matchBatchToEntered()" style="display:none;">Set Batch Target = Entered Vol</button>
+          <button type="button" class="btn btn-sm" id="btnScaleToBatch" onclick="scaleMixToBatch()" style="display:none;">Scale Proportionally to Batch</button>
+          <button type="button" class="btn btn-sm btn-primary" id="btnAddMix" onclick="addMixRow()">+ Add Base Oil</button>
         </div>
       </div>
 
@@ -640,7 +619,7 @@
               <th class="r">Mass (kg)</th>
               <th class="r">wt%</th>
               <th class="r">vol%</th>
-              <th class="c no-print">Actions</th>
+              <th class="c">Actions</th>
             </tr>
           </thead>
           <tbody id="mixTableBody"></tbody>
@@ -648,32 +627,64 @@
       </div>
     </div>
 
-    <!-- PLANT BATCH CHARGING SHEET -->
-    <div class="card" id="batchSheetCard">
-      <div class="card-head">
+    <!-- PLANT BATCH CHARGING SHEET (PRINTS FULL-PAGE A4 LANDSCAPE) -->
+    <div id="batchSheetCard" class="card">
+      <div class="card-head no-print">
         <div>
-          <h2>Plant Batch &amp; Volumetric Charging Sheet (at 29.5 &deg;C)</h2>
-          <p class="subtext">Mass calculated from 29.5 &deg;C volume &amp; density (<code>m = V &times; &rho;<sub>29.5</sub></code>). Viscosity blending uses true mass fractions (<code>w<sub>i</sub></code>).</p>
+          <h2 id="batchSheetHeading">Plant Batch &amp; Volumetric Charging Sheet (at 29.5 &deg;C)</h2>
+          <p class="subtext">Mass calculated from 29.5 &deg;C volume &amp; density (<code>m = V &times; &rho;<sub>29.5</sub></code>). Click <strong>Print Full Batch Sheet (A4)</strong> for clean full-page output with zero column cut-off.</p>
         </div>
-        <div class="tool-group no-print">
-          <button class="btn btn-sm" onclick="exportBatchCsv()">Export Charging CSV</button>
-          <button class="btn btn-sm btn-primary" onclick="printBatchSheet()">Print Batch Sheet</button>
+        <div class="tool-group">
+          <button type="button" class="btn btn-sm" onclick="exportBatchCsv()">Export Charging CSV</button>
+          <button type="button" class="btn btn-sm btn-primary" onclick="printBatchSheet()">Print Full Batch Sheet (A4)</button>
         </div>
       </div>
+
+      <!-- OFFICIAL PRINT HEADER (VISIBLE ONLY WHEN PRINTING) -->
+      <div class="print-only print-header">
+        <div class="print-title-row">
+          <h1>LUBRICANT PRODUCTION BATCH CHARGING SHEET</h1>
+          <span id="prMethodTag">Method: ASTM D7152 Wright (2-Temp) &middot; Density Basis: 29.5 &deg;C (IS 1448)</span>
+        </div>
+        <div class="print-meta-grid">
+          <div class="print-meta-item"><strong>Product / Grade Name</strong><span id="prProduct">--</span></div>
+          <div class="print-meta-item"><strong>Batch Number</strong><span id="prBatchNo">--</span></div>
+          <div class="print-meta-item"><strong>Blending Kettle / Tank</strong><span id="prKettle">--</span></div>
+          <div class="print-meta-item"><strong>Production Date</strong><span id="prDate">--</span></div>
+          <div class="print-meta-item"><strong>Predicted KV @ 100 &deg;C</strong><span id="prKv100">--</span></div>
+          <div class="print-meta-item"><strong>Predicted KV @ 40 &deg;C</strong><span id="prKv40">--</span></div>
+          <div class="print-meta-item"><strong>Predicted VI (ASTM D2270)</strong><span id="prVI">--</span></div>
+          <div class="print-meta-item"><strong>Base Mix Density @ 29.5 &deg;C</strong><span id="prRho">--</span></div>
+        </div>
+      </div>
+
       <div class="table-wrap">
-        <table>
+        <table id="batchChargingTable">
+          <colgroup>
+            <col style="width:6%;">
+            <col style="width:19%;">
+            <col style="width:8%;">
+            <col style="width:7%;">
+            <col style="width:7%;">
+            <col style="width:10%;">
+            <col style="width:8%;">
+            <col style="width:9%;">
+            <col style="width:8%;">
+            <col style="width:8%;">
+            <col style="width:10%;">
+          </colgroup>
           <thead>
             <tr>
               <th>Tank</th>
-              <th>Material</th>
-              <th class="r">Density @29.5&deg;C</th>
+              <th>Material / Grade</th>
+              <th class="r">Density 29.5&deg;C</th>
               <th class="r">Base wt%</th>
               <th class="r">Base vol%</th>
               <th class="r">Mass (kg)</th>
               <th class="r">Mass (MT)</th>
               <th class="r">Volume (L)</th>
               <th class="r">Volume (KL)</th>
-              <th class="r">Drums (210 L)</th>
+              <th class="r">Drums (210L)</th>
               <th class="r">Cost (&#8377;)</th>
             </tr>
           </thead>
@@ -681,35 +692,246 @@
         </table>
       </div>
 
-      <!-- PRINT-ONLY PLANT QC & SIGN-OFF FOOTER -->
-      <div class="print-only">
-        <div class="print-signoff">
-          <div class="sign-box">
-            <strong>Blending Operator</strong>
-            <div class="sign-line">Name / Sign &amp; Time</div>
-          </div>
-          <div class="sign-box">
-            <strong>Lab QC Check</strong>
-            <div style="font-size:7pt;margin-top:4px;">Measured KV40: _________ cSt<br>Measured KV100: ________ cSt</div>
-            <div class="sign-line">QC Chemist Sign</div>
-          </div>
-          <div class="sign-box">
-            <strong>Shift Supervisor</strong>
-            <div class="sign-line">Approved By / Sign</div>
-          </div>
-          <div class="sign-box">
-            <strong>Tank Dip / Remarks</strong>
-            <div class="sign-line">Temp (&deg;C) / Final Dip</div>
-          </div>
+      <!-- PRINT-ONLY SUMMARY STRIP & QC SIGN-OFF FOOTER -->
+      <div class="print-only print-spec-strip" id="prSpecStrip"></div>
+      <div class="print-only print-signoff">
+        <div class="sign-box">
+          <strong>Blending Operator</strong>
+          <div class="sign-line">Name / Sign / Time</div>
+        </div>
+        <div class="sign-box">
+          <strong>Lab QC Check (ASTM D445)</strong>
+          <div class="sign-line">KV40: _____ | KV100: _____ | Pass/Fail</div>
+        </div>
+        <div class="sign-box">
+          <strong>Shift Supervisor</strong>
+          <div class="sign-line">Approved By / Sign</div>
+        </div>
+        <div class="sign-box">
+          <strong>Kettle Dip / Remarks</strong>
+          <div class="sign-line">Opening / Closing Dip &amp; Temp (&deg;C)</div>
         </div>
       </div>
     </div>
 
-    <!-- SCIENTIFIC METHOD COMPARISON & CUSTOM TEMP -->
-    <div class="two-col no-print">
+    <div id="mixCompareRow" class="two-col no-print">
+      <div class="card">
+        <h2>Scientific Model Accuracy Comparison</h2>
+        <p class="subtext">Live cross-check across all 4 published viscosity blending equations on true mass fractions from 29.5 &deg;C density.</p>
+        <div class="table-wrap" style="margin-top:8px;">
+          <table>
+            <thead>
+              <tr>
+                <th>Blending Method</th>
+                <th class="r">KV40 (cSt)</th>
+                <th class="r">KV100 (cSt)</th>
+                <th class="r">ASTM D2270 VI</th>
+              </tr>
+            </thead>
+            <tbody id="compareTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Custom Operating Temperature KV (ASTM D341)</h2>
+        <p class="subtext">Predict the blend viscosity at any plant pumping, blending, or operating temperature via ASTM D7152 Wright.</p>
+        <div class="grid-controls" style="margin-top:10px;">
+          <div class="field">
+            <label for="customLookupTemp">Check Temp (&deg;C)</label>
+            <input type="number" id="customLookupTemp" value="60" min="-30" max="180" step="5" oninput="recalcMix()">
+          </div>
+          <div class="field">
+            <label>Predicted Blend KV</label>
+            <div id="customLookupResult" style="padding:7px 8px;font-weight:800;font-size:1.03rem;color:#0f766e;">-- cSt</div>
+          </div>
+          <div class="field">
+            <label>Est. Dynamic Viscosity</label>
+            <div id="customLookupCp" style="padding:7px 8px;font-weight:700;color:#475569;">-- cP</div>
+          </div>
+        </div>
+        <div class="subtext" id="wrightSlopeNote"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= TAB 2: FIXED-VOLUME & TARGET KV REVERSE SOLVER ================= -->
+  <div id="tabSolver" class="tab-panel no-print">
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h2>Fixed-Volume &amp; Target KV Reverse Solver (Up to 5 Base Oils)</h2>
+          <p class="subtext">Set your Total Batch, check <strong>Fix Vol?</strong> on any base oil to lock its exact volume (KL or L), and solve exact volumes for the remaining base oils to hit your Target KV.</p>
+        </div>
+        <div class="tool-group">
+          <button type="button" class="btn btn-sm btn-primary" id="btnAddSolver" onclick="addSolverRow()">+ Add Base Oil</button>
+          <button type="button" class="btn btn-sm btn-success" onclick="solveTargetKv()">Solve Exact Volumes</button>
+        </div>
+      </div>
+
+      <div class="grid-controls">
+        <div class="field">
+          <label for="solverTotalBatchKl">Total Batch Volume (KL)</label>
+          <input type="number" id="solverTotalBatchKl" value="25" min="0.1" step="0.5" oninput="solveTargetKv()">
+        </div>
+        <div class="field">
+          <label for="solverAddKl">Additives Volume (KL)</label>
+          <input type="number" id="solverAddKl" value="1" min="0" step="0.1" oninput="solveTargetKv()">
+        </div>
+        <div class="field">
+          <label>Target Base Oil Mix</label>
+          <div id="solverBaseVolDisp" style="padding:7px 8px;font-weight:800;color:#1d4ed8;">24.000 KL (24,000 L)</div>
+        </div>
+        <div class="field">
+          <label for="solverTargetTemp">Target KV Temperature</label>
+          <select id="solverTargetTemp" onchange="onSolverTempChange()">
+            <option value="100" selected>KV @ 100 &deg;C</option>
+            <option value="40">KV @ 40 &deg;C</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="solverTargetKv" id="solverTargetLabel">Target KV @ 100 &deg;C (cSt)</label>
+          <input type="number" id="solverTargetKv" value="9.50" min="1.0" step="0.1" oninput="solveTargetKv()">
+        </div>
+        <div class="field">
+          <label for="solverBoundUnit">Lock / Bound Unit</label>
+          <select id="solverBoundUnit" onchange="onSolverBoundUnitChange()">
+            <option value="kl" selected>Volume (KL)</option>
+            <option value="l">Volume (L)</option>
+            <option value="pct">Volume %</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="solverObjective">Strategy (if 3+ Free Oils)</label>
+          <select id="solverObjective" onchange="solveTargetKv()">
+            <option value="balanced" selected>Balanced Volumes</option>
+            <option value="mincost">Lowest Batch Cost (&#8377;)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Achievable KV Range</label>
+          <div id="solverRangeText" style="padding:7px 8px;font-weight:700;color:#0f766e;">--</div>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Library Base Oil</th>
+              <th>Name</th>
+              <th class="r">KV40 (cSt)</th>
+              <th class="r">KV100 (cSt)</th>
+              <th class="r">Density @29.5&deg;C</th>
+              <th class="r">&#8377;/kg</th>
+              <th class="c">Fix Vol?</th>
+              <th class="r" id="solverMinHead">Fixed / Min (KL)</th>
+              <th class="r" id="solverMaxHead">Max (KL)</th>
+              <th class="c">Del</th>
+            </tr>
+          </thead>
+          <tbody id="solverTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h2>Solved Base Oil Volumes (Exact Mass-Fraction Blend @ 29.5 &deg;C)</h2>
+          <p class="subtext">Solves exact volume equations <code>&Sigma; c<sub>i</sub> V<sub>i</sub> = 0</code> &amp; <code>&Sigma; V<sub>i</sub> = V<sub>base</sub></code> with zero mass-to-volume approximation error.</p>
+        </div>
+        <button type="button" class="btn btn-primary" onclick="applySolvedToMix()">Load Solved Volumes into Batch Sheet &rarr;</button>
+      </div>
+      <div id="solverStatusBanner" class="alert alert-info">Ready to solve.</div>
+      <div id="solverBarStack" class="bar-stack"></div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Base Oil</th>
+              <th>Tank</th>
+              <th class="c">Status</th>
+              <th class="r">Solved Volume (KL)</th>
+              <th class="r">Solved Volume (L)</th>
+              <th class="r">Mass (kg)</th>
+              <th class="r">Base vol%</th>
+              <th class="r">Base wt%</th>
+              <th class="r">Cost (&#8377;)</th>
+            </tr>
+          </thead>
+          <tbody id="solverResultBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= TAB 3: GITHUB SHEET, CONVERTER & LAB CALIBRATOR ================= -->
+  <div id="tabSheet" class="tab-panel no-print">
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h2>GitHub Base Oil Sheet Manager (<code>base_oils.csv</code>)</h2>
+          <p class="subtext">Auto-loads <code>./base_oils.csv</code> from your GitHub Pages repo. Edit values below, or upload/fetch your updated CSV from GitHub.</p>
+        </div>
+        <div class="tool-group">
+          <button type="button" class="btn btn-sm" onclick="fetchLocalGithubCsv(true)">Reload ./base_oils.csv</button>
+          <button type="button" class="btn btn-sm" onclick="resetDefaultLibrary()">Reset 11 Default Oils</button>
+          <button type="button" class="btn btn-sm btn-primary" onclick="downloadLibraryCsv()">Download base_oils.csv</button>
+        </div>
+      </div>
+
+      <div id="sheetAlert" class="alert alert-info" style="display:none;"></div>
+
+      <div class="grid-controls">
+        <div class="field" style="grid-column: span 2;">
+          <label for="githubCsvUrl">Load Directly from GitHub URL (blob or raw link)</label>
+          <div style="display:flex;gap:8px;">
+            <input type="text" id="githubCsvUrl" style="flex:1;" placeholder="https://github.com/username/repo/blob/main/base_oils.csv">
+            <button type="button" class="btn btn-primary" onclick="loadFromGithubUrl()">Fetch CSV</button>
+          </div>
+        </div>
+        <div class="field">
+          <label for="localCsvFile">Or Upload Local CSV File</label>
+          <input type="file" id="localCsvFile" accept=".csv,text/csv" onchange="uploadLocalCsv(event)">
+        </div>
+      </div>
+
+      <div class="card-head" style="margin-top:8px;">
+        <h3>Editable Base Oil Library (<span id="libCountSpan">0</span> Base Oils)</h3>
+        <button type="button" class="btn btn-sm btn-success" onclick="addLibraryRow()">+ Add New Base Oil Row</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Code</th>
+              <th>Name</th>
+              <th>Group</th>
+              <th>Supplier</th>
+              <th>Tank</th>
+              <th class="r">Density @29.5&deg;C</th>
+              <th class="r">KV40</th>
+              <th class="r">KV100</th>
+              <th class="r">KV(-5)</th>
+              <th class="r">ASTM VI</th>
+              <th class="r">Flash (&deg;C)</th>
+              <th class="r">Pour (&deg;C)</th>
+              <th class="r">&#8377;/kg</th>
+              <th class="r">&#8377;/L (29.5&deg;C)</th>
+              <th class="c">Del</th>
+            </tr>
+          </thead>
+          <tbody id="libraryTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="two-col">
       <div class="card">
         <h2>ASTM D1250 Table 54D Density Converter (15 &deg;C &harr; 29.5 &deg;C)</h2>
-        <p class="subtext">Convert PDS 15 &deg;C density to Indian plant standard 29.5 &deg;C density (Lubricating Oils: <code>K1 = 0.6278</code>, <code>&Delta;t = 14.5 &deg;C</code>).</p>
+        <p class="subtext">Convert PDS 15 &deg;C density to Indian plant standard 29.5 &deg;C density (<code>K1 = 0.6278</code>, <code>&Delta;t = 14.5 &deg;C</code>).</p>
         <div class="grid-controls" style="margin-top:10px;">
           <div class="field">
             <label for="convRho15">Density @ 15 &deg;C (kg/L)</label>
@@ -723,10 +945,9 @@
         <div id="convResultText" class="alert alert-ok" style="margin-bottom:0;">VCF = 0.98954 | &Delta;&rho; = -0.0091 kg/L</div>
       </div>
 
-      <!-- LEDERER-ROEGIERS LAB CALIBRATOR -->
       <div class="card">
         <h2>Lab Blend Calibration (Lederer&ndash;Roegiers &alpha;)</h2>
-        <p class="subtext">Have 1 real ASTM D445 lab blend test? Enter it below to fit your plant's exact cohesion factor <code>&alpha;</code> (Zhmud 2014, <em>Lube-Tech No. 92</em>).</p>
+        <p class="subtext">Enter 1 real ASTM D445 lab blend test to calibrate your plant's cohesion factor <code>&alpha;</code> (Zhmud 2014).</p>
         <div class="grid-controls" style="margin-top:10px;">
           <div class="field">
             <label for="calKv1">Light Oil KV (cSt)</label>
@@ -747,14 +968,14 @@
         </div>
         <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
           <div id="calAlphaResult" style="font-weight:700;color:#0f766e;">Calibrated &alpha; = 0.771</div>
-          <button class="btn btn-sm btn-primary" onclick="applyCalibratedAlpha()">Apply &alpha; to Calculator</button>
+          <button type="button" class="btn btn-sm btn-primary" onclick="applyCalibratedAlpha()">Apply &alpha; to Calculator</button>
         </div>
       </div>
     </div>
 
     <div class="card">
-      <h2>GitHub CSV Sheet Format &amp; Scientific References</h2>
-      <p class="subtext">Upload <code>index.html</code> and <code>base_oils.csv</code> to your GitHub repository root and enable GitHub Pages. Legacy <code>density_15c</code> columns are auto-converted to 29.5 &deg;C; missing VI values are auto-calculated via ASTM D2270 Table X2.1.</p>
+      <h2>GitHub CSV Sheet Format Specification</h2>
+      <p class="subtext">Place <code>index.html</code> and <code>base_oils.csv</code> in your GitHub repo root and enable GitHub Pages. Legacy <code>density_15c</code> columns auto-convert to 29.5 &deg;C; missing VIs auto-calculate via ASTM D2270 Table X2.1.</p>
       <div class="table-wrap" style="margin-top:8px;">
         <table>
           <thead>
@@ -771,11 +992,11 @@
             <tr><td><code>group</code></td><td>Optional</td><td>Group I</td><td><code>api_group</code>, <code>type</code></td></tr>
             <tr><td><code>supplier</code></td><td>Optional</td><td>IOCL / HPCL</td><td><code>vendor</code>, <code>make</code></td></tr>
             <tr><td><code>tank_no</code></td><td>Optional</td><td>T-02</td><td><code>tank</code>, <code>storage_tank</code></td></tr>
-            <tr><td><code>density_29_5c</code></td><td><strong>Yes*</strong></td><td>0.8609</td><td><code>density_29.5</code>, <code>rho_29_5</code>, <code>density</code>. *Auto-converts <code>density_15c</code> &rarr; 29.5 &deg;C via ASTM Table 54D; handles kg/m&sup3; (e.g. 860.9).</td></tr>
+            <tr><td><code>density_29_5c</code></td><td><strong>Yes*</strong></td><td>0.8609</td><td><code>density_29.5</code>, <code>rho_29_5</code>, <code>density</code>. *Auto-converts <code>density_15c</code> &rarr; 29.5 &deg;C via Table 54D; handles kg/m&sup3;.</td></tr>
             <tr><td><code>kv40</code></td><td><strong>Yes</strong></td><td>30.5</td><td><code>kv_40</code>, <code>visc40</code>, <code>cst_40</code></td></tr>
             <tr><td><code>kv100</code></td><td><strong>Yes</strong></td><td>5.20</td><td><code>kv_100</code>, <code>visc100</code>, <code>cst_100</code></td></tr>
             <tr><td><code>kv_minus5</code></td><td>Optional</td><td>420</td><td><code>kv-5</code>, <code>kv_m5</code>, <code>cold_kv</code></td></tr>
-            <tr><td><code>vi</code></td><td>Optional</td><td>99</td><td><code>viscosity_index</code> (auto-computed via exact ASTM D2270 Table X2.1 if blank)</td></tr>
+            <tr><td><code>vi</code></td><td>Optional</td><td>99</td><td><code>viscosity_index</code> (auto-computed via ASTM D2270 Table X2.1 if blank)</td></tr>
             <tr><td><code>flash_point_c</code></td><td>Optional</td><td>212</td><td><code>flash_point</code>, <code>fp</code></td></tr>
             <tr><td><code>pour_point_c</code></td><td>Optional</td><td>-9</td><td><code>pour_point</code>, <code>pp</code></td></tr>
             <tr><td><code>cost_inr_kg</code></td><td>Optional</td><td>89.0</td><td><code>cost</code>, <code>price</code>, <code>rate_kg</code>, <code>inr_kg</code></td></tr>
@@ -786,13 +1007,11 @@
       <pre style="margin-top:10px;">code,name,group,supplier,tank_no,density_29_5c,kv40,kv100,kv_minus5,vi,flash_point_c,pour_point_c,cost_inr_kg,notes
 GI-SN150,SN 150 (Group I),Group I,IOCL / HPCL,T-02,0.8609,30.5,5.20,420,99,212,-9,89.0,Standard light neutral Group I
 GI-SN500,SN 500 (Group I),Group I,IOCL / HPCL,T-04,0.8789,98.0,10.90,2400,95,244,-6,95.0,Heavy neutral Group I</pre>
-      <p class="subtext" style="margin-top:8px;"><strong>GitHub Pages Deployment (3 Steps):</strong> 1) Upload <code>index.html</code> and <code>base_oils.csv</code> to your repository root. 2) Open <strong>Settings &rarr; Pages &rarr; Deploy from branch (main / root)</strong>. 3) Update <code>base_oils.csv</code> directly on GitHub whenever tank densities, KVs, or rates change&mdash;the app auto-fetches it on reload.</p>
-      <p class="subtext" style="margin-top:6px;"><strong>Standards Implemented:</strong> ASTM D7152 Procedure A (Two-Temperature MacCoull&ndash;Walther&ndash;Wright), ASTM D341 (low-viscosity exponential transform), ASTM D2270 Appendix X2 Table X2.1 (all 16 official piecewise quadratic ranges, &lt;0.1% of Table 1), ASTM D1250 Table 54D / IS 1448 (29.5 &deg;C lube oil VCF), Refutas VBN (Maples/Baird), and Lederer&ndash;Roegiers (Roegiers &amp; Zhmud, <em>Lubrication Science</em> 2011 / <em>Lube-Tech</em> 2014).</p>
     </div>
   </div>
 </div>
 
-<div id="toast" class="toast"></div>
+<div id="toast" class="toast no-print"></div>
 
 <script>
 (function() {
@@ -818,12 +1037,13 @@ GI-SN500,SN 500 (Group I),Group I,IOCL / HPCL,T-04,0.8789,98.0,10.90,2400,95,244
     [70.0, 1e9, 0.83531,  14.6731, -216.246, 0.16841, 11.8493, -96.947]
   ];
 
+  // Built-in 11 Indian base oils calibrated at 29.5 C (IS 1448 / ASTM Table 54D)
   var DEFAULT_LIBRARY = [
     { code:'GI-SN70',  name:'SN 70 (Group I)',       group:'Group I',   supplier:'IOCL / HPCL',       tank_no:'T-01', density_29_5c:0.8459, kv40:13.5,  kv100:3.20,  kv_minus5:115,   vi:100, flash_point_c:180, pour_point_c:-12, cost_inr_kg:86.0,  notes:'Light spindle/transformer neutral' },
     { code:'GI-SN150', name:'SN 150 (Group I)',      group:'Group I',   supplier:'IOCL / HPCL',       tank_no:'T-02', density_29_5c:0.8609, kv40:30.5,  kv100:5.20,  kv_minus5:420,   vi:99,  flash_point_c:212, pour_point_c:-9,  cost_inr_kg:89.0,  notes:'Standard light neutral Group I' },
     { code:'GI-SN300', name:'SN 300 (Group I)',      group:'Group I',   supplier:'IOCL / CPCL',       tank_no:'T-03', density_29_5c:0.8709, kv40:58.0,  kv100:7.80,  kv_minus5:1150,  vi:98,  flash_point_c:228, pour_point_c:-9,  cost_inr_kg:92.0,  notes:'Medium neutral Group I' },
     { code:'GI-SN500', name:'SN 500 (Group I)',      group:'Group I',   supplier:'IOCL / HPCL',       tank_no:'T-04', density_29_5c:0.8789, kv40:98.0,  kv100:10.90, kv_minus5:2400,  vi:95,  flash_point_c:244, pour_point_c:-6,  cost_inr_kg:95.0,  notes:'Heavy neutral Group I' },
-    { code:'GI-BS150', name:'Bright Stock BS 150',   group:'Group I',   supplier:'IOCL / Imported',   tank_no:'T-05', density_29_5c:0.8929, kv40:475.0, kv100:31.50, kv_minus5:22000, vi:97,  flash_point_c:295, pour_point_c:-6,  cost_inr_kg:114.0, notes:'Residual bright stock for heavy grades' },
+    { code:'GI-BS150', name:'Bright Stock BS 150',   group:'Group I',   supplier:'IOCL / Imported',   tank_no:'T-05', density_29_5c:0.8929, kv40:475.0, kv100:31.50, kv_minus5:22000, vi:97,  flash_point_c:295, pour_point_c:-6,  cost_inr_kg:114.0, notes:'Residual bright stock' },
     { code:'GII-N70',  name:'Group II N70',          group:'Group II',  supplier:'GS Caltex / SK',    tank_no:'T-06', density_29_5c:0.8329, kv40:12.2,  kv100:3.05,  kv_minus5:95,    vi:107, flash_point_c:182, pour_point_c:-18, cost_inr_kg:94.0,  notes:'Hydrotreated light Group II' },
     { code:'GII-N150', name:'Group II N150',         group:'Group II',  supplier:'GS Caltex / S-Oil', tank_no:'T-07', density_29_5c:0.8469, kv40:31.0,  kv100:5.35,  kv_minus5:385,   vi:105, flash_point_c:216, pour_point_c:-15, cost_inr_kg:98.0,  notes:'Hydrotreated light-medium Group II' },
     { code:'GII-N500', name:'Group II N500',         group:'Group II',  supplier:'GS Caltex / S-Oil', tank_no:'T-08', density_29_5c:0.8589, kv40:95.0,  kv100:11.10, kv_minus5:2050,  vi:102, flash_point_c:252, pour_point_c:-12, cost_inr_kg:106.0, notes:'Hydrotreated heavy Group II' },
@@ -837,57 +1057,13 @@ GI-SN500,SN 500 (Group I),Group I,IOCL / HPCL,T-04,0.8789,98.0,10.90,2400,95,244
   var T100 = Math.log10(100.0 + 273.15);
 
   var library = cloneList(DEFAULT_LIBRARY);
-  var mixInputUnit = 'kl'; // 'kl' | 'l' | 'kg' | 'wt' | 'vol'
+  var mixInputUnit = 'kl';
   var mixRows = [];
   var solverRows = [];
   var lastBatchExportRows = [];
   var lastSolvedVolumes = null;
   var lastCalibratedAlpha = 0.771;
-  var lastPrintSummary = {
-    kv100: '--', kv40: '--', vi: '--', rho295: '--', rho15: '--',
-    baseKl: '--', baseMt: '--', totKl: '--', totCost: '--', modelLabel: 'ASTM D7152 Wright'
-  };
-
-  function getBatchMeta() {
-    var prod = (document.getElementById('batchProductName').value || '').trim() || 'Untitled Base Blend';
-    var bno = (document.getElementById('batchNo').value || '').trim() || 'B-001';
-    var kettle = (document.getElementById('batchKettle').value || '').trim() || 'Kettle-01';
-    var dt = (document.getElementById('batchDate').value || '').trim() || new Date().toISOString().slice(0, 10);
-    var op = (document.getElementById('batchOperator').value || '').trim() || 'Shift-A';
-    return { prod: prod, bno: bno, kettle: kettle, dt: dt, op: op };
-  }
-
-  window.updateBatchIdentity = function() {
-    var m = getBatchMeta();
-    document.getElementById('headerBatchTitle').textContent = 'Product Batch: ' + m.prod + ' \u2014 Batch #' + m.bno;
-    document.getElementById('headerBatchMeta').textContent = m.kettle + ' \u00B7 ' + m.dt + ' \u00B7 ' + m.op;
-    document.getElementById('batchSheetHeading').textContent = 'Plant Batch & Volumetric Charging Sheet \u2014 ' + m.prod + ' (Batch #' + m.bno + ')';
-
-    // Sync print-only header & sign-off
-    document.getElementById('pHeaderProduct').textContent = m.prod;
-    document.getElementById('pHeaderBatchNo').textContent = m.bno;
-    document.getElementById('pHeaderModel').textContent = lastPrintSummary.modelLabel;
-    document.getElementById('pMetaDate').textContent = m.dt;
-    document.getElementById('pMetaKettle').textContent = m.kettle;
-    document.getElementById('pMetaOperator').textContent = m.op;
-    document.getElementById('pSignOperator').textContent = m.op + ' (' + m.kettle + ')';
-
-    document.getElementById('pKpiKv100').textContent = lastPrintSummary.kv100;
-    document.getElementById('pKpiKv40').textContent = lastPrintSummary.kv40;
-    document.getElementById('pKpiVI').textContent = lastPrintSummary.vi;
-    document.getElementById('pKpiRho').textContent = lastPrintSummary.rho295;
-    document.getElementById('pKpiRho15').textContent = '@15\u00B0C: ' + lastPrintSummary.rho15;
-    document.getElementById('pKpiBaseKl').textContent = lastPrintSummary.baseKl;
-    document.getElementById('pKpiBaseMt').textContent = lastPrintSummary.baseMt;
-    document.getElementById('pKpiTotKl').textContent = lastPrintSummary.totKl;
-    document.getElementById('pKpiTotCost').textContent = lastPrintSummary.totCost;
-  };
-
-  window.printBatchSheet = function() {
-    recalcMix();
-    updateBatchIdentity();
-    window.print();
-  };
+  var lastComputedSummary = { kv40: NaN, kv100: NaN, vi: null, rho295: 0.86, baseKl: 24, totalKl: 25, addKl: 1, baseMassKg: 0, grandCost: 0 };
 
   function cloneList(arr) {
     return arr.map(function(o) { return Object.assign({}, o); });
@@ -921,9 +1097,75 @@ GI-SN500,SN 500 (Group I),Group I,IOCL / HPCL,T-04,0.8789,98.0,10.90,2400,95,244
     return null;
   }
 
-  // ==================== EXACT SCIENTIFIC EQUATIONS ====================
+  function getTodayIso() {
+    var d = new Date();
+    var y = d.getFullYear();
+    var m = String(d.getMonth() + 1).padStart(2, '0');
+    var day = String(d.getDate()).padStart(2, '0');
+    return y + '-' + m + '-' + day;
+  }
 
-  // 1. ASTM D341 MacCoull-Walther-Wright Transform (with exact low-viscosity correction)
+  function makeDefaultBatchNo() {
+    var d = new Date();
+    var dd = String(d.getDate()).padStart(2, '0');
+    var mm = String(d.getMonth() + 1).padStart(2, '0');
+    var yy = String(d.getFullYear()).slice(-2);
+    return 'B-' + dd + mm + yy + '-01';
+  }
+
+  // ==================== BATCH IDENTITY & PRINT SYNC ====================
+  window.syncBatchMeta = function() {
+    var prod = (document.getElementById('batchProduct').value || 'Untitled Blend').trim();
+    var bno  = (document.getElementById('batchNumber').value || '-').trim();
+    var ket  = (document.getElementById('batchKettle').value || '-').trim();
+    var dt   = document.getElementById('batchDate').value || getTodayIso();
+    var totKl = parseFloat(document.getElementById('mixTotalBatchKl').value) || 0;
+
+    document.getElementById('activeBatchPill').textContent =
+      'Making: ' + prod + ' \u00B7 ' + bno + ' \u00B7 ' + ket + ' \u00B7 ' + fmt(totKl, 1) + ' KL';
+    document.getElementById('batchSheetHeading').textContent =
+      'Batch Charging Sheet: ' + prod + ' (' + bno + ' | ' + ket + ')';
+
+    // Keep print header always up-to-date (even for Ctrl+P)
+    var model = document.getElementById('blendModel').value;
+    var modelLabels = { wright:'ASTM D7152 Wright (2-Temp)', refutas:'Refutas VBN', lederer:'Lederer\u2013Roegiers', widman:'Widman VBI' };
+    document.getElementById('prMethodTag').textContent = 'Method: ' + modelLabels[model] + ' \u00B7 Density Basis: 29.5 \u00B0C (IS 1448 / Table 54D)';
+    document.getElementById('prProduct').textContent = prod;
+    document.getElementById('prBatchNo').textContent = bno;
+    document.getElementById('prKettle').textContent = ket;
+    document.getElementById('prDate').textContent = dt;
+    document.getElementById('prKv100').textContent = isFinite(lastComputedSummary.kv100) ? (lastComputedSummary.kv100.toFixed(2) + ' cSt') : '--';
+    document.getElementById('prKv40').textContent = isFinite(lastComputedSummary.kv40) ? (lastComputedSummary.kv40.toFixed(2) + ' cSt') : '--';
+    document.getElementById('prVI').textContent = (lastComputedSummary.vi !== null) ? String(lastComputedSummary.vi) : '--';
+    document.getElementById('prRho').textContent = lastComputedSummary.rho295.toFixed(4) + ' kg/L';
+    document.getElementById('prSpecStrip').innerHTML =
+      '<span><strong>Total Batch:</strong> ' + fmt(lastComputedSummary.totalKl, 3) + ' KL (' + fmt(lastComputedSummary.totalKl * 1000, 0) + ' L)</span>' +
+      '<span><strong>Base Oil Mix:</strong> ' + fmt(lastComputedSummary.baseKl, 3) + ' KL (' + fmt(lastComputedSummary.baseMassKg, 1) + ' kg)</span>' +
+      '<span><strong>Additives:</strong> ' + fmt(lastComputedSummary.addKl, 3) + ' KL</span>' +
+      '<span><strong>Est. Total Batch Cost:</strong> \u20B9' + fmt(lastComputedSummary.grandCost, 0) + '</span>';
+  };
+
+  window.incrementBatchNo = function() {
+    var inp = document.getElementById('batchNumber');
+    var val = (inp.value || '').trim();
+    var m = val.match(/^(.*?)(\d+)$/);
+    if (m) {
+      var next = String(parseInt(m[2], 10) + 1).padStart(m[2].length, '0');
+      inp.value = m[1] + next;
+    } else {
+      inp.value = (val || 'B') + '-01';
+    }
+    syncBatchMeta();
+    showToast('Batch number updated to ' + inp.value);
+  };
+
+  window.printBatchSheet = function() {
+    recalcMix();
+    syncBatchMeta();
+    window.print();
+  };
+
+  // ==================== SCIENTIFIC VISCOSITY & DENSITY MATH ====================
   function W_d341(v) {
     if (!(v > 0.1)) return NaN;
     var z = v + 0.7 + Math.exp(-1.47 - 1.84 * v - 0.51 * v * v);
@@ -950,7 +1192,6 @@ GI-SN500,SN 500 (Group I),Group I,IOCL / HPCL,T-04,0.8789,98.0,10.90,2400,95,244
     return (W_d341(kv100) - W_d341(kv40)) / (T100 - T40);
   }
 
-  // 2. ASTM D7152 Procedure A (Two-Temperature Wright Method) on true mass fractions
   function blendWright(oils, wtFracs, tempC) {
     var T = Math.log10(tempC + 273.15);
     var num = 0, den = 0;
@@ -965,19 +1206,15 @@ GI-SN500,SN 500 (Group I),Group I,IOCL / HPCL,T-04,0.8789,98.0,10.90,2400,95,244
       num += (w / m) * wt;
       den += (w / m);
     }
-    if (Math.abs(den) < 1e-12) return NaN;
-    return invW_d341(num / den);
+    return Math.abs(den) > 1e-12 ? invW_d341(num / den) : NaN;
   }
 
-  // 3. Refutas VBN (ASTM D7152 / Maples-Baird) on mass fractions
   function refutasVbn(v) {
-    if (!(v > 0.2)) return NaN;
-    return 14.534 * Math.log(Math.log(v + 0.8)) + 10.975;
+    return (v > 0.2) ? (14.534 * Math.log(Math.log(v + 0.8)) + 10.975) : NaN;
   }
 
   function invRefutas(vbn) {
-    if (!isFinite(vbn)) return NaN;
-    return Math.exp(Math.exp((vbn - 10.975) / 14.534)) - 0.8;
+    return isFinite(vbn) ? (Math.exp(Math.exp((vbn - 10.975) / 14.534)) - 0.8) : NaN;
   }
 
   function blendRefutas(kvs, wtFracs) {
@@ -991,7 +1228,6 @@ GI-SN500,SN 500 (Group I),Group I,IOCL / HPCL,T-04,0.8789,98.0,10.90,2400,95,244
     return invRefutas(vbnMix);
   }
 
-  // 4. Lederer-Roegiers (Roegiers & Zhmud 2011/2014) generalized to N components
   function getLedererWeights(kvs, alpha) {
     var minV = Infinity, maxV = 0;
     for (var i = 0; i < kvs.length; i++) {
@@ -1003,8 +1239,7 @@ GI-SN500,SN 500 (Group I),Group I,IOCL / HPCL,T-04,0.8789,98.0,10.90,2400,95,244
     var span = Math.log(maxV / Math.max(1e-6, minV));
     return kvs.map(function(v) {
       if (!(v > 0) || span < 1e-9) return 1.0;
-      var frac = Math.log(v / minV) / span; // 0 for lightest, 1 for heaviest
-      return Math.pow(alpha, frac);
+      return Math.pow(alpha, Math.log(v / minV) / span);
     });
   }
 
@@ -1021,7 +1256,6 @@ GI-SN500,SN 500 (Group I),Group I,IOCL / HPCL,T-04,0.8789,98.0,10.90,2400,95,244
     return den > 0 ? Math.exp(num / den) : NaN;
   }
 
-  // 5. Widman Single-Temp VBI (comparison)
   function getWidmanA(tempC) {
     if (tempC === 100) return 3.2;
     if (tempC === 40) return 9.8;
@@ -1038,11 +1272,9 @@ GI-SN500,SN 500 (Group I),Group I,IOCL / HPCL,T-04,0.8789,98.0,10.90,2400,95,244
       var lv = Math.log10(kvs[i]);
       biMix += wtFracs[i] * (lv / (A + lv));
     }
-    if (biMix >= 0.9999) return NaN;
-    return Math.pow(10, (A * biMix) / (1 - biMix));
+    return (biMix < 0.9999) ? Math.pow(10, (A * biMix) / (1 - biMix)) : NaN;
   }
 
-  // Unified dispatcher for current model
   function evalBlend(model, oils, wtFracs, tempC, alpha) {
     if (model === 'wright') return blendWright(oils, wtFracs, tempC);
     var kvs = oils.map(function(o) { return tempC === 40 ? o.kv40 : o.kv100; });
@@ -1051,7 +1283,6 @@ GI-SN500,SN 500 (Group I),Group I,IOCL / HPCL,T-04,0.8789,98.0,10.90,2400,95,244
     return blendWidman(kvs, wtFracs, tempC);
   }
 
-  // 6. Exact ASTM D2270 Viscosity Index (all 16 rows of Table X2.1)
   function calcAstmD2270VI(kv40, kv100) {
     if (!(kv100 >= 2.0 && kv40 > 0.5)) return { vi: null, L: null, H: null };
     var Y = kv100, U = kv40;
@@ -1061,17 +1292,12 @@ GI-SN500,SN 500 (Group I),Group I,IOCL / HPCL,T-04,0.8789,98.0,10.90,2400,95,244
     }
     var L = row[2] * Y * Y + row[3] * Y + row[4];
     var H = row[5] * Y * Y + row[6] * Y + row[7];
-    var vi;
-    if (U >= H) {
-      vi = ((L - U) / (L - H)) * 100.0;
-    } else {
-      var N = (Math.log10(H) - Math.log10(U)) / Math.log10(Y);
-      vi = ((Math.pow(10, N) - 1.0) / 0.00715) + 100.0;
-    }
+    var vi = (U >= H)
+      ? (((L - U) / (L - H)) * 100.0)
+      : (((Math.pow(10, (Math.log10(H) - Math.log10(U)) / Math.log10(Y)) - 1.0) / 0.00715) + 100.0);
     return { vi: Math.round(vi), L: L, H: H };
   }
 
-  // 7. ASTM D1250 Table 54D (15 C <-> 29.5 C Lubricating Oils)
   function rho15To295(rho15) {
     if (!(rho15 > 0.5)) return 0.86;
     var alpha = 0.6278 / (rho15 * 1000.0);
@@ -1090,7 +1316,7 @@ GI-SN500,SN 500 (Group I),Group I,IOCL / HPCL,T-04,0.8789,98.0,10.90,2400,95,244
     return g;
   }
 
-  // ==================== NAVIGATION & MODEL SWITCH ====================
+  // ==================== TABS & MODEL SWITCH ====================
   window.switchTab = function(name) {
     ['mix', 'solver', 'sheet'].forEach(function(t) {
       document.getElementById('tab' + t.charAt(0).toUpperCase() + t.slice(1)).classList.toggle('active', t === name);
@@ -1104,7 +1330,7 @@ GI-SN500,SN 500 (Group I),Group I,IOCL / HPCL,T-04,0.8789,98.0,10.90,2400,95,244
     var model = document.getElementById('blendModel').value;
     document.getElementById('alphaBox').style.display = (model === 'lederer') ? 'inline-flex' : 'none';
     var badgeText = {
-      wright: '2-Temp Slope-Weighted Mass Basis (Gold Standard)',
+      wright: '2-Temp Slope-Weighted Mass Basis',
       refutas: 'Single-Temp Double-Ln Mass Basis',
       lederer: 'Kinetic Theory 1-Param (\u03B1 = ' + (parseFloat(document.getElementById('lrAlpha').value) || 0.78).toFixed(2) + ')',
       widman: 'Empirical VBI (A=3.2 @100\u00B0C, 9.8 @40\u00B0C)'
@@ -1123,81 +1349,12 @@ GI-SN500,SN 500 (Group I),Group I,IOCL / HPCL,T-04,0.8789,98.0,10.90,2400,95,244
     };
   }
 
-  // ==================== BATCH IDENTITY & PRINT HELPERS ====================
-  function initBatchIdentityDefaults() {
-    var now = new Date();
-    var yyyy = now.getFullYear();
-    var mm = String(now.getMonth() + 1).padStart(2, '0');
-    var dd = String(now.getDate()).padStart(2, '0');
-    var yy = String(yyyy).slice(-2);
-    document.getElementById('batchDate').value = yyyy + '-' + mm + '-' + dd;
-    document.getElementById('batchNumber').value = 'B-' + dd + mm + yy + '-01';
-    updateBatchIdentity();
-  }
-
-  window.incrementBatchNo = function() {
-    var el = document.getElementById('batchNumber');
-    var val = (el.value || '').trim();
-    var m = val.match(/^(.*?)(\d+)$/);
-    if (m) {
-      var next = String(parseInt(m[2], 10) + 1).padStart(m[2].length, '0');
-      el.value = m[1] + next;
-    } else {
-      el.value = (val || 'B-00') + '-01';
-    }
-    updateBatchIdentity();
-    showToast('Batch No. updated to ' + el.value);
-  };
-
-  window.updateBatchIdentity = function() {
-    var prod = (document.getElementById('batchProductName').value || 'Unnamed Batch').trim();
-    var bno  = (document.getElementById('batchNumber').value || 'B-01').trim();
-    var ket  = (document.getElementById('batchKettle').value || 'K-01').trim();
-    var dt   = document.getElementById('batchDate').value || '--';
-    var totKl = parseFloat(document.getElementById('mixTotalBatchKl').value) || 0;
-    var addKl = Math.max(0, parseFloat(document.getElementById('mixAddKl').value) || 0);
-    var baseKl = Math.max(0, totKl - addKl);
-    var modelKey = document.getElementById('blendModel').value;
-    var modelLabels = {
-      wright: 'ASTM D7152 Wright (2-Temp)',
-      refutas: 'Refutas VBN',
-      lederer: 'Lederer\u2013Roegiers (\u03B1=' + (parseFloat(document.getElementById('lrAlpha').value) || 0.78).toFixed(2) + ')',
-      widman: 'Widman Single-Temp VBI'
-    };
-
-    document.getElementById('liveBatchHeadline').textContent =
-      'Making: ' + prod + ' \u00B7 Batch ' + bno + ' \u00B7 Kettle ' + ket + ' \u00B7 ' + totKl + ' KL';
-
-    document.getElementById('printProdTitle').textContent = prod;
-    document.getElementById('printBatchNo').textContent = bno;
-    document.getElementById('printBatchDate').textContent = dt;
-    document.getElementById('printKettle').textContent = ket;
-    document.getElementById('printTotalKl').textContent = fmt(totKl, 3) + ' KL';
-    document.getElementById('printBaseKl').textContent = fmt(baseKl, 3) + ' KL';
-    document.getElementById('printAddKl').textContent = fmt(addKl, 3) + ' KL';
-    document.getElementById('printModel').textContent = modelLabels[modelKey] || 'ASTM D7152 Wright';
-  };
-
-  window.printBatchSheet = function() {
-    updateBatchIdentity();
-    var origTitle = document.title;
-    var prod = (document.getElementById('batchProductName').value || 'Batch').trim();
-    var bno  = (document.getElementById('batchNumber').value || '').trim();
-    document.title = prod + (bno ? (' - ' + bno) : '') + ' - Batch Charging Sheet';
-    window.print();
-    setTimeout(function() { document.title = origTitle; }, 600);
-  };
-
-  window.addEventListener('beforeprint', function() {
-    updateBatchIdentity();
-  });
-
   window.loadPreset = function(which) {
     var o150 = findOilByCode('GI-SN150') || library[1] || library[0];
     var o500 = findOilByCode('GI-SN500') || library[3] || library[0];
     var oBS  = findOilByCode('GI-BS150') || library[4] || library[0];
     if (which === 'plant25kl') {
-      document.getElementById('batchProductName').value = 'SAE 20W-40 Base Blend';
+      document.getElementById('batchProduct').value = 'SAE 20W-40 Multigrade Base Blend';
       document.getElementById('blendModel').value = 'wright';
       document.getElementById('mixTotalBatchKl').value = '25';
       document.getElementById('mixAddKl').value = '1';
@@ -1206,11 +1363,10 @@ GI-SN500,SN 500 (Group I),Group I,IOCL / HPCL,T-04,0.8789,98.0,10.90,2400,95,244
       updateUnitButtons();
       renderMixTable();
       onModelChange();
-      updateBatchIdentity();
       switchTab('mix');
-      showToast('Loaded 25 KL Batch (12 + 8.5 + 3.5 = 24 KL Base Oil Mix)');
+      showToast('Loaded 25 KL Batch (12 + 8.5 + 3.5 = 24 KL Base Mix)');
     } else if (which === 'fixed1solve') {
-      document.getElementById('batchProductName').value = 'SAE 15W-40 Heavy Duty Base';
+      document.getElementById('batchProduct').value = 'SAE 40 Monograde Base Blend';
       document.getElementById('blendModel').value = 'wright';
       document.getElementById('solverTotalBatchKl').value = '25';
       document.getElementById('solverAddKl').value = '1';
@@ -1225,11 +1381,10 @@ GI-SN500,SN 500 (Group I),Group I,IOCL / HPCL,T-04,0.8789,98.0,10.90,2400,95,244
       onSolverTempChange();
       onSolverBoundUnitChange();
       onModelChange();
-      updateBatchIdentity();
       switchTab('solver');
-      showToast('Locked 10 KL SN 150 out of 24 KL base mix to hit 9.50 cSt @ 100\u00B0C');
+      showToast('Locked 10 KL SN 150 to hit 9.50 cSt @ 100\u00B0C');
     } else if (which === 'iso68') {
-      document.getElementById('batchProductName').value = 'Hydraulic Oil ISO VG 68';
+      document.getElementById('batchProduct').value = 'Hydraulic Oil ISO VG 68';
       document.getElementById('blendModel').value = 'wright';
       document.getElementById('solverTotalBatchKl').value = '25';
       document.getElementById('solverAddKl').value = '0.5';
@@ -1245,13 +1400,13 @@ GI-SN500,SN 500 (Group I),Group I,IOCL / HPCL,T-04,0.8789,98.0,10.90,2400,95,244
       onSolverTempChange();
       onSolverBoundUnitChange();
       onModelChange();
-      updateBatchIdentity();
       switchTab('solver');
-      showToast('Loaded ISO VG 68 (68 cSt @ 40\u00B0C) Group II Target');
+      showToast('Loaded ISO VG 68 Target (68 cSt @ 40\u00B0C)');
     }
+    syncBatchMeta();
   };
 
-  // ==================== TAB 1: DIRECT VOLUME MIX & BATCH SHEET ====================
+  // ==================== TAB 1: DIRECT VOLUME MIX ====================
   function buildLibOptions(selectedCode) {
     var opts = '<option value="">-- Custom --</option>';
     for (var i = 0; i < library.length; i++) {
@@ -1275,7 +1430,7 @@ GI-SN500,SN 500 (Group I),Group I,IOCL / HPCL,T-04,0.8789,98.0,10.90,2400,95,244
     var volsL = [], massesKg = [];
 
     if (sumRaw <= 0) {
-      return { valid: false, targetBaseKl: targetBaseKl, volsL: raw.map(function(){return 0;}), massesKg: raw.map(function(){return 0;}), wtFracs: raw.map(function(){return 0;}), volFracs: raw.map(function(){return 0;}), totVolL: 0, totMassKg: 0, rhoMix: 0.86 };
+      return { valid: false, targetBaseKl: targetBaseKl, volsL: raw.map(function(){return 0;}), massesKg: raw.map(function(){return 0;}), wtFracs: raw.map(function(){return 0;}), volFracs: raw.map(function(){return 0;}), totVolL: 0, totMassKg: 0, rhoMix: 0.86, sumRaw: 0 };
     }
 
     if (mixInputUnit === 'kl') {
@@ -1291,11 +1446,10 @@ GI-SN500,SN 500 (Group I),Group I,IOCL / HPCL,T-04,0.8789,98.0,10.90,2400,95,244
       var wtF = raw.map(function(v) { return v / sumRaw; });
       var invRho = 0;
       for (var i = 0; i < wtF.length; i++) invRho += wtF[i] / rhos[i];
-      var rhoM = 1.0 / invRho;
-      var totM = targetBaseKl * 1000.0 * rhoM;
+      var totM = targetBaseKl * 1000.0 * (1.0 / invRho);
       massesKg = wtF.map(function(w) { return totM * w; });
       volsL = massesKg.map(function(m, i) { return m / rhos[i]; });
-    } else { // 'vol'
+    } else {
       var volF = raw.map(function(v) { return v / sumRaw; });
       var totV = targetBaseKl * 1000.0;
       volsL = volF.map(function(vf) { return totV * vf; });
@@ -1320,7 +1474,6 @@ GI-SN500,SN 500 (Group I),Group I,IOCL / HPCL,T-04,0.8789,98.0,10.90,2400,95,244
 
   window.setMixInputUnit = function(newUnit) {
     if (newUnit === mixInputUnit) return;
-    // Preserve physical quantities seamlessly when switching units
     var d = computeMixDerived();
     mixInputUnit = newUnit;
     if (d.valid) {
@@ -1345,20 +1498,20 @@ GI-SN500,SN 500 (Group I),Group I,IOCL / HPCL,T-04,0.8789,98.0,10.90,2400,95,244
       var r = mixRows[i];
       html += '<tr>' +
         '<td>' + (i + 1) + '</td>' +
-        '<td><select onchange="onMixLibSelect(' + i + ', this.value)">' + buildLibOptions(r.libCode) + '</select></td>' +
-        '<td><input type="text" class="txt-md" value="' + esc(r.name) + '" oninput="onMixField(' + i + ',\'name\',this.value)"></td>' +
-        '<td><input type="text" style="width:56px;" value="' + esc(r.tank_no) + '" oninput="onMixField(' + i + ',\'tank_no\',this.value)"></td>' +
-        '<td class="r"><input type="number" class="num-xs" step="0.1" min="0.5" value="' + r.kv40 + '" oninput="onMixField(' + i + ',\'kv40\',this.value)"></td>' +
-        '<td class="r"><input type="number" class="num-xs" step="0.05" min="0.5" value="' + r.kv100 + '" oninput="onMixField(' + i + ',\'kv100\',this.value)"></td>' +
-        '<td class="r"><input type="number" class="num-sm" step="0.0005" min="0.5" max="1.5" value="' + r.density_29_5c + '" oninput="onMixField(' + i + ',\'density_29_5c\',this.value)"></td>' +
-        '<td class="r"><input type="number" class="num-xs" step="0.5" min="0" value="' + r.cost_inr_kg + '" oninput="onMixField(' + i + ',\'cost_inr_kg\',this.value)"></td>' +
-        '<td class="r"><input type="number" class="num-md" style="font-weight:700;border-color:#93c5fd;background:#eff6ff;" step="' + step + '" min="0" value="' + r.qty + '" oninput="onMixField(' + i + ',\'qty\',this.value)"></td>' +
+        '<td><select data-idx="' + i + '" onchange="onMixLibSelect(Number(this.dataset.idx), this.value)">' + buildLibOptions(r.libCode) + '</select></td>' +
+        '<td><input type="text" class="txt-md" value="' + esc(r.name) + '" data-idx="' + i + '" data-field="name" oninput="onMixInput(this)"></td>' +
+        '<td><input type="text" style="width:56px;" value="' + esc(r.tank_no) + '" data-idx="' + i + '" data-field="tank_no" oninput="onMixInput(this)"></td>' +
+        '<td class="r"><input type="number" class="num-xs" step="0.1" min="0.5" value="' + r.kv40 + '" data-idx="' + i + '" data-field="kv40" oninput="onMixInput(this)"></td>' +
+        '<td class="r"><input type="number" class="num-xs" step="0.05" min="0.5" value="' + r.kv100 + '" data-idx="' + i + '" data-field="kv100" oninput="onMixInput(this)"></td>' +
+        '<td class="r"><input type="number" class="num-sm" step="0.0005" min="0.5" max="1.5" value="' + r.density_29_5c + '" data-idx="' + i + '" data-field="density_29_5c" oninput="onMixInput(this)"></td>' +
+        '<td class="r"><input type="number" class="num-xs" step="0.5" min="0" value="' + r.cost_inr_kg + '" data-idx="' + i + '" data-field="cost_inr_kg" oninput="onMixInput(this)"></td>' +
+        '<td class="r"><input type="number" class="num-md" style="font-weight:700;border-color:#93c5fd;background:#eff6ff;" step="' + step + '" min="0" value="' + r.qty + '" data-idx="' + i + '" data-field="qty" oninput="onMixInput(this)"></td>' +
         '<td class="r" id="mixMassCell_' + i + '">--</td>' +
         '<td class="r" id="mixWtCell_' + i + '">--</td>' +
         '<td class="r" id="mixVolCell_' + i + '">--</td>' +
-        '<td class="c no-print">' +
-          '<button class="btn btn-sm" onclick="fillMixRest(' + i + ')" title="Fill remaining batch volume into this oil">Fill Rest</button> ' +
-          (mixRows.length > 2 ? '<button class="btn btn-sm btn-danger" onclick="removeMixRow(' + i + ')">&times;</button>' : '') +
+        '<td class="c">' +
+          '<button type="button" class="btn btn-sm" onclick="fillMixRest(' + i + ')">Fill Rest</button> ' +
+          (mixRows.length > 2 ? '<button type="button" class="btn btn-sm btn-danger" onclick="removeMixRow(' + i + ')">&times;</button>' : '') +
         '</td>' +
       '</tr>';
     }
@@ -1372,23 +1525,22 @@ GI-SN500,SN 500 (Group I),Group I,IOCL / HPCL,T-04,0.8789,98.0,10.90,2400,95,244
     if (code) {
       var oil = findOilByCode(code);
       if (oil) {
-        r.name = oil.name;
-        r.tank_no = oil.tank_no || '';
-        r.kv40 = oil.kv40;
-        r.kv100 = oil.kv100;
-        r.density_29_5c = oil.density_29_5c;
-        r.cost_inr_kg = oil.cost_inr_kg;
+        r.name = oil.name; r.tank_no = oil.tank_no || '';
+        r.kv40 = oil.kv40; r.kv100 = oil.kv100;
+        r.density_29_5c = oil.density_29_5c; r.cost_inr_kg = oil.cost_inr_kg;
       }
     }
     renderMixTable();
     recalcMix();
   };
 
-  window.onMixField = function(idx, field, val) {
+  window.onMixInput = function(el) {
+    var idx = Number(el.dataset.idx);
+    var field = el.dataset.field;
     var r = mixRows[idx];
-    if (field === 'name' || field === 'tank_no') r[field] = val;
+    if (field === 'name' || field === 'tank_no') r[field] = el.value;
     else {
-      var n = parseFloat(val);
+      var n = parseFloat(el.value);
       r[field] = isFinite(n) ? n : 0;
       if (field === 'kv40' || field === 'kv100' || field === 'density_29_5c') r.libCode = '';
     }
@@ -1401,13 +1553,12 @@ GI-SN500,SN 500 (Group I),Group I,IOCL / HPCL,T-04,0.8789,98.0,10.90,2400,95,244
       var targetVal = (mixInputUnit === 'kl') ? targetBaseKl : (targetBaseKl * 1000.0);
       var sumOther = 0;
       for (var i = 0; i < mixRows.length; i++) if (i !== idx) sumOther += Math.max(0, mixRows[i].qty || 0);
-      var rem = Math.max(0, targetVal - sumOther);
-      mixRows[idx].qty = Number(rem.toFixed(mixInputUnit === 'kl' ? 3 : 1));
+      mixRows[idx].qty = Number(Math.max(0, targetVal - sumOther).toFixed(mixInputUnit === 'kl' ? 3 : 1));
     } else if (mixInputUnit === 'wt' || mixInputUnit === 'vol') {
       var sumOtherPct = 0;
       for (var j = 0; j < mixRows.length; j++) if (j !== idx) sumOtherPct += Math.max(0, mixRows[j].qty || 0);
       mixRows[idx].qty = Number(Math.max(0, 100 - sumOtherPct).toFixed(2));
-    } else { // kg -> fill remaining volume converted to kg via this oil's 29.5 C density
+    } else {
       var usedL = 0;
       for (var k = 0; k < mixRows.length; k++) {
         if (k !== idx) usedL += Math.max(0, mixRows[k].qty || 0) / Math.max(0.4, mixRows[k].density_29_5c || 0.86);
@@ -1417,7 +1568,7 @@ GI-SN500,SN 500 (Group I),Group I,IOCL / HPCL,T-04,0.8789,98.0,10.90,2400,95,244
     }
     renderMixTable();
     recalcMix();
-    showToast('Filled remaining batch balance into ' + mixRows[idx].name);
+    showToast('Filled remaining balance into ' + mixRows[idx].name);
   };
 
   window.matchBatchToEntered = function() {
@@ -1426,7 +1577,7 @@ GI-SN500,SN 500 (Group I),Group I,IOCL / HPCL,T-04,0.8789,98.0,10.90,2400,95,244
     var addKl = Math.max(0, parseFloat(document.getElementById('mixAddKl').value) || 0);
     document.getElementById('mixTotalBatchKl').value = ((d.totVolL / 1000.0) + addKl).toFixed(3);
     recalcMix();
-    showToast('Updated Total Batch to match entered base oil volumes');
+    showToast('Total Batch updated to match entered base oils');
   };
 
   window.scaleMixToBatch = function() {
@@ -1436,15 +1587,12 @@ GI-SN500,SN 500 (Group I),Group I,IOCL / HPCL,T-04,0.8789,98.0,10.90,2400,95,244
       var factor = 100.0 / d.sumRaw;
       mixRows.forEach(function(r) { r.qty = Number((r.qty * factor).toFixed(2)); });
     } else {
-      var targetL = getMixTargetBaseKl() * 1000.0;
-      var scale = targetL / d.totVolL;
-      mixRows.forEach(function(r) {
-        r.qty = Number((r.qty * scale).toFixed(mixInputUnit === 'kl' ? 3 : 1));
-      });
+      var scale = (getMixTargetBaseKl() * 1000.0) / d.totVolL;
+      mixRows.forEach(function(r) { r.qty = Number((r.qty * scale).toFixed(mixInputUnit === 'kl' ? 3 : 1)); });
     }
     renderMixTable();
     recalcMix();
-    showToast('Scaled base oils proportionally to target batch');
+    showToast('Scaled base oils proportionally to batch target');
   };
 
   window.addMixRow = function() {
@@ -1482,6 +1630,7 @@ GI-SN500,SN 500 (Group I),Group I,IOCL / HPCL,T-04,0.8789,98.0,10.90,2400,95,244
       statusTxt.textContent = 'Enter a positive volume/quantity for at least one base oil.';
       volCard.classList.add('err');
       ['kpiKv100','kpiKv40','kpiVI','kpiRho295','kpiBaseVol','kpiCostKg'].forEach(function(id){ document.getElementById(id).textContent = '--'; });
+      syncBatchMeta();
       return;
     }
 
@@ -1491,7 +1640,7 @@ GI-SN500,SN 500 (Group I),Group I,IOCL / HPCL,T-04,0.8789,98.0,10.90,2400,95,244
     if (mixInputUnit === 'wt' || mixInputUnit === 'vol') {
       if (Math.abs(d.sumRaw - 100) > 0.02) {
         banner.className = 'alert alert-warn';
-        statusTxt.textContent = 'Entered percentages sum to ' + d.sumRaw.toFixed(2) + '% (auto-normalized to 100% across ' + fmt(targetBaseKl, 3) + ' KL base oil mix).';
+        statusTxt.textContent = 'Entered percentages sum to ' + d.sumRaw.toFixed(2) + '% (auto-normalized to 100% across ' + fmt(targetBaseKl, 3) + ' KL base mix).';
         volCard.classList.add('warn');
         btnScale.style.display = 'inline-block';
       } else {
@@ -1499,21 +1648,18 @@ GI-SN500,SN 500 (Group I),Group I,IOCL / HPCL,T-04,0.8789,98.0,10.90,2400,95,244
         statusTxt.textContent = 'Exact 100.00% blend scaled to ' + fmt(targetBaseKl, 3) + ' KL (' + fmt(d.totMassKg, 1) + ' kg) base oil mix.';
         volCard.classList.add('ok');
       }
+    } else if (Math.abs(diffKl) > 0.005) {
+      banner.className = 'alert alert-warn';
+      statusTxt.innerHTML = 'Entered Base Mix = <strong>' + fmt(enteredKl, 3) + ' KL (' + fmt(d.totVolL, 0) + ' L)</strong> vs. Target <strong>' + fmt(targetBaseKl, 3) + ' KL</strong> (' + (diffKl > 0 ? ('<strong>' + fmt(diffKl, 3) + ' KL short</strong> &mdash; click Fill Rest') : ('<strong>' + fmt(-diffKl, 3) + ' KL over</strong>')) + ').';
+      volCard.classList.add('warn');
+      btnMatch.style.display = 'inline-block';
+      btnScale.style.display = 'inline-block';
     } else {
-      if (Math.abs(diffKl) > 0.005) {
-        banner.className = 'alert alert-warn';
-        statusTxt.innerHTML = 'Entered Base Oil Mix = <strong>' + fmt(enteredKl, 3) + ' KL (' + fmt(d.totVolL, 0) + ' L)</strong> vs. Target <strong>' + fmt(targetBaseKl, 3) + ' KL</strong> (' + (diffKl > 0 ? ('<strong>' + fmt(diffKl, 3) + ' KL short</strong> &mdash; click Fill Rest on any oil') : ('<strong>' + fmt(-diffKl, 3) + ' KL over</strong>')) + '). KV below is computed from your exact entered volumes.';
-        volCard.classList.add('warn');
-        btnMatch.style.display = 'inline-block';
-        btnScale.style.display = 'inline-block';
-      } else {
-        banner.className = 'alert alert-ok';
-        statusTxt.innerHTML = '<strong>Exact Match:</strong> Entered Base Oil Mix = <strong>' + fmt(enteredKl, 3) + ' KL (' + fmt(d.totVolL, 0) + ' L / ' + fmt(d.totMassKg, 1) + ' kg)</strong>.';
-        volCard.classList.add('ok');
-      }
+      banner.className = 'alert alert-ok';
+      statusTxt.innerHTML = '<strong>Exact Match:</strong> Entered Base Oil Mix = <strong>' + fmt(enteredKl, 3) + ' KL (' + fmt(d.totVolL, 0) + ' L / ' + fmt(d.totMassKg, 1) + ' kg)</strong>.';
+      volCard.classList.add('ok');
     }
 
-    // Update live derived cells in Mix Table
     for (var i = 0; i < mixRows.length; i++) {
       var mCell = document.getElementById('mixMassCell_' + i);
       var wCell = document.getElementById('mixWtCell_' + i);
@@ -1523,10 +1669,8 @@ GI-SN500,SN 500 (Group I),Group I,IOCL / HPCL,T-04,0.8789,98.0,10.90,2400,95,244
       if (vCell) vCell.textContent = (d.volFracs[i] * 100).toFixed(2) + '%';
     }
 
-    // Evaluate active model + all 4 comparison models
     var model = document.getElementById('blendModel').value;
     var alpha = Math.max(0.1, parseFloat(document.getElementById('lrAlpha').value) || 0.78);
-
     var kv100 = evalBlend(model, mixRows, d.wtFracs, 100, alpha);
     var kv40  = evalBlend(model, mixRows, d.wtFracs, 40, alpha);
     var viObj = calcAstmD2270VI(kv40, kv100);
@@ -1548,9 +1692,8 @@ GI-SN500,SN 500 (Group I),Group I,IOCL / HPCL,T-04,0.8789,98.0,10.90,2400,95,244
     document.getElementById('kpiCostKg').textContent = '\u20B9' + fmt(baseCostKg, 2) + ' / kg';
     document.getElementById('kpiCostL').textContent = '\u20B9' + fmt(baseCostKg * d.rhoMix, 2) + ' / L @ 29.5 \u00B0C';
 
-    // Comparison Table
     var compList = [
-      { key:'wright',  label:'ASTM D7152 Wright (2-Temp) \u2605' },
+      { key:'wright',  label:'ASTM D7152 Wright (2-Temp)' },
       { key:'refutas', label:'Refutas VBN (Mass Basis)' },
       { key:'lederer', label:'Lederer\u2013Roegiers (\u03B1 = ' + alpha.toFixed(2) + ')' },
       { key:'widman',  label:'Widman Single-Temp VBI' }
@@ -1570,7 +1713,6 @@ GI-SN500,SN 500 (Group I),Group I,IOCL / HPCL,T-04,0.8789,98.0,10.90,2400,95,244
     });
     document.getElementById('compareTableBody').innerHTML = compHtml;
 
-    // Custom Operating Temp Lookup via ASTM D7152 Wright
     var tCust = parseFloat(document.getElementById('customLookupTemp').value);
     if (isFinite(tCust)) {
       var kvCust = blendWright(mixRows, d.wtFracs, tCust);
@@ -1581,24 +1723,19 @@ GI-SN500,SN 500 (Group I),Group I,IOCL / HPCL,T-04,0.8789,98.0,10.90,2400,95,244
       document.getElementById('customLookupResult').textContent = isFinite(kvCust) ? (kvCust.toFixed(2) + ' cSt @ ' + tCust + ' \u00B0C') : '--';
       document.getElementById('customLookupCp').textContent = isFinite(kvCust) ? ((kvCust * rhoCust).toFixed(2) + ' cP (\u03C1 \u2248 ' + rhoCust.toFixed(4) + ')') : '--';
       var slopeMix = getOilSlope(blendWright(mixRows, d.wtFracs, 40), blendWright(mixRows, d.wtFracs, 100));
-      document.getElementById('wrightSlopeNote').textContent = isFinite(slopeMix)
-        ? ('ASTM D341 Blend V-T Slope m = ' + slopeMix.toFixed(4) + ' (flatter slope = higher VI).')
-        : '';
+      document.getElementById('wrightSlopeNote').textContent = isFinite(slopeMix) ? ('ASTM D341 Blend V-T Slope m = ' + slopeMix.toFixed(4) + ' (flatter slope = higher VI).') : '';
     }
 
-    // Plant Batch Charging Sheet
     var addVolL = Math.max(0, (parseFloat(document.getElementById('mixAddKl').value) || 0) * 1000.0);
     var addRho = Math.max(0.4, parseFloat(document.getElementById('mixAddRho').value) || 0.95);
     var addCost = Math.max(0, parseFloat(document.getElementById('mixAddCost').value) || 0);
     var addMassKg = addVolL * addRho;
     var addTotCost = addMassKg * addCost;
 
-    var batchHtml = '';
-    var baseTotCost = 0;
+    var batchHtml = '', baseTotCost = 0;
     lastBatchExportRows = [];
     for (var p = 0; p < mixRows.length; p++) {
-      var mI = d.massesKg[p];
-      var vI = d.volsL[p];
+      var mI = d.massesKg[p], vI = d.volsL[p];
       var rhoI = Math.max(0.4, mixRows[p].density_29_5c || 0.86);
       var drumsI = vI / 210.0;
       var costI = mI * (mixRows[p].cost_inr_kg || 0);
@@ -1659,28 +1796,35 @@ GI-SN500,SN 500 (Group I),Group I,IOCL / HPCL,T-04,0.8789,98.0,10.90,2400,95,244
     lastBatchExportRows.push(['ALL', 'Total Finished Batch', grandRho.toFixed(4), '-', '-', grandMassKg.toFixed(1), (grandMassKg/1000).toFixed(3), grandVolL.toFixed(1), (grandVolL/1000).toFixed(3), (grandVolL/210).toFixed(2), grandCost.toFixed(0)]);
 
     document.getElementById('batchTableBody').innerHTML = batchHtml;
-    updateBatchIdentity();
+
+    lastComputedSummary = {
+      kv40: kv40, kv100: kv100, vi: viObj.vi, rho295: d.rhoMix,
+      baseKl: d.totVolL / 1000.0, totalKl: grandVolL / 1000.0, addKl: addVolL / 1000.0,
+      baseMassKg: d.totMassKg, grandCost: grandCost
+    };
+    syncBatchMeta();
   };
 
   window.exportBatchCsv = function() {
-    var prod = (document.getElementById('batchProductName').value || 'Batch').trim();
-    var bno  = (document.getElementById('batchNumber').value || 'B-01').trim();
-    var ket  = (document.getElementById('batchKettle').value || 'K-01').trim();
-    var dt   = document.getElementById('batchDate').value || '';
-    var headers = ['Tank','Material','Density_29_5C_kg_L','Base_wt_pct','Base_vol_pct','Mass_kg','Mass_MT','Volume_L','Volume_KL','Drums_210L','Cost_INR'];
-    var lines = [
-      ['Product_Batch_Name', prod, 'Batch_No', bno, 'Kettle', ket, 'Date', dt].map(csvCell).join(','),
-      headers.join(',')
+    var prod = (document.getElementById('batchProduct').value || 'Blend').trim();
+    var bno  = (document.getElementById('batchNumber').value || 'Batch').trim();
+    var ket  = (document.getElementById('batchKettle').value || '-').trim();
+    var dt   = document.getElementById('batchDate').value || getTodayIso();
+    var metaRow = [
+      'Product: ' + prod, 'Batch: ' + bno, 'Kettle: ' + ket, 'Date: ' + dt,
+      'KV100: ' + (isFinite(lastComputedSummary.kv100) ? lastComputedSummary.kv100.toFixed(2) : '-'),
+      'KV40: ' + (isFinite(lastComputedSummary.kv40) ? lastComputedSummary.kv40.toFixed(2) : '-'),
+      'VI: ' + (lastComputedSummary.vi || '-')
     ];
+    var headers = ['Tank','Material','Density_29_5C_kg_L','Base_wt_pct','Base_vol_pct','Mass_kg','Mass_MT','Volume_L','Volume_KL','Drums_210L','Cost_INR'];
+    var lines = [metaRow.map(csvCell).join(','), headers.join(',')];
     lastBatchExportRows.forEach(function(r) { lines.push(r.map(csvCell).join(',')); });
-    var safeProd = prod.replace(/[^a-zA-Z0-9_-]+/g, '_').replace(/^_+|_+$/g, '') || 'Batch';
-    var safeBno  = bno.replace(/[^a-zA-Z0-9_-]+/g, '_').replace(/^_+|_+$/g, '') || '01';
-    var fname = safeProd + '_' + safeBno + '_BatchSheet.csv';
-    triggerDownload(fname, lines.join('\n'));
-    showToast('Downloaded ' + fname);
+    var safeName = (prod + '_' + bno).replace(/[^A-Za-z0-9_-]+/g, '_');
+    triggerDownload(safeName + '_batch_sheet.csv', lines.join('\n'));
+    showToast('Downloaded ' + safeName + '_batch_sheet.csv');
   };
 
-  // ==================== TAB 2: EXACT VOLUME-CONSTRAINED TARGET KV SOLVER ====================
+  // ==================== TAB 2: FIXED-VOLUME & TARGET KV REVERSE SOLVER ====================
   function getSolverBaseKl() {
     var tot = Math.max(0.01, parseFloat(document.getElementById('solverTotalBatchKl').value) || 25);
     var add = Math.max(0, Math.min(tot - 0.01, parseFloat(document.getElementById('solverAddKl').value) || 0));
@@ -1716,16 +1860,16 @@ GI-SN500,SN 500 (Group I),Group I,IOCL / HPCL,T-04,0.8789,98.0,10.90,2400,95,244
       var r = solverRows[i];
       html += '<tr' + (r.locked ? ' class="locked-row"' : '') + '>' +
         '<td>' + (i + 1) + '</td>' +
-        '<td><select onchange="onSolverLibSelect(' + i + ', this.value)">' + buildLibOptions(r.libCode) + '</select></td>' +
-        '<td><input type="text" class="txt-md" value="' + esc(r.name) + '" oninput="onSolverField(' + i + ',\'name\',this.value)"></td>' +
-        '<td class="r"><input type="number" class="num-xs" step="0.1" min="0.5" value="' + r.kv40 + '" oninput="onSolverField(' + i + ',\'kv40\',this.value)"></td>' +
-        '<td class="r"><input type="number" class="num-xs" step="0.05" min="0.5" value="' + r.kv100 + '" oninput="onSolverField(' + i + ',\'kv100\',this.value)"></td>' +
-        '<td class="r"><input type="number" class="num-sm" step="0.0005" min="0.5" max="1.5" value="' + r.density_29_5c + '" oninput="onSolverField(' + i + ',\'density_29_5c\',this.value)"></td>' +
-        '<td class="r"><input type="number" class="num-xs" step="0.5" min="0" value="' + r.cost_inr_kg + '" oninput="onSolverField(' + i + ',\'cost_inr_kg\',this.value)"></td>' +
+        '<td><select data-idx="' + i + '" onchange="onSolverLibSelect(Number(this.dataset.idx), this.value)">' + buildLibOptions(r.libCode) + '</select></td>' +
+        '<td><input type="text" class="txt-md" value="' + esc(r.name) + '" data-idx="' + i + '" data-field="name" oninput="onSolverInput(this)"></td>' +
+        '<td class="r"><input type="number" class="num-xs" step="0.1" min="0.5" value="' + r.kv40 + '" data-idx="' + i + '" data-field="kv40" oninput="onSolverInput(this)"></td>' +
+        '<td class="r"><input type="number" class="num-xs" step="0.05" min="0.5" value="' + r.kv100 + '" data-idx="' + i + '" data-field="kv100" oninput="onSolverInput(this)"></td>' +
+        '<td class="r"><input type="number" class="num-sm" step="0.0005" min="0.5" max="1.5" value="' + r.density_29_5c + '" data-idx="' + i + '" data-field="density_29_5c" oninput="onSolverInput(this)"></td>' +
+        '<td class="r"><input type="number" class="num-xs" step="0.5" min="0" value="' + r.cost_inr_kg + '" data-idx="' + i + '" data-field="cost_inr_kg" oninput="onSolverInput(this)"></td>' +
         '<td class="c"><input type="checkbox" ' + (r.locked ? 'checked' : '') + ' onchange="onSolverLock(' + i + ', this.checked)"></td>' +
-        '<td class="r"><input type="number" class="num-sm" style="' + (r.locked ? 'font-weight:700;border-color:#d97706;background:#fef3c7;' : '') + '" step="' + step + '" min="0" value="' + r.minVal + '" oninput="onSolverField(' + i + ',\'minVal\',this.value)"></td>' +
-        '<td class="r"><input type="number" class="num-sm" step="' + step + '" min="0" value="' + (r.locked ? r.minVal : r.maxVal) + '" ' + (r.locked ? 'disabled' : '') + ' oninput="onSolverField(' + i + ',\'maxVal\',this.value)"></td>' +
-        '<td class="c">' + (solverRows.length > 2 ? '<button class="btn btn-sm btn-danger" onclick="removeSolverRow(' + i + ')">&times;</button>' : '&mdash;') + '</td>' +
+        '<td class="r"><input type="number" class="num-sm" style="' + (r.locked ? 'font-weight:700;border-color:#d97706;background:#fef3c7;' : '') + '" step="' + step + '" min="0" value="' + r.minVal + '" data-idx="' + i + '" data-field="minVal" oninput="onSolverInput(this)"></td>' +
+        '<td class="r"><input type="number" class="num-sm" step="' + step + '" min="0" value="' + (r.locked ? r.minVal : r.maxVal) + '" ' + (r.locked ? 'disabled' : '') + ' data-idx="' + i + '" data-field="maxVal" oninput="onSolverInput(this)"></td>' +
+        '<td class="c">' + (solverRows.length > 2 ? '<button type="button" class="btn btn-sm btn-danger" onclick="removeSolverRow(' + i + ')">&times;</button>' : '&mdash;') + '</td>' +
       '</tr>';
     }
     tbody.innerHTML = html;
@@ -1747,11 +1891,13 @@ GI-SN500,SN 500 (Group I),Group I,IOCL / HPCL,T-04,0.8789,98.0,10.90,2400,95,244
     solveTargetKv();
   };
 
-  window.onSolverField = function(idx, field, val) {
+  window.onSolverInput = function(el) {
+    var idx = Number(el.dataset.idx);
+    var field = el.dataset.field;
     var r = solverRows[idx];
-    if (field === 'name') r.name = val;
+    if (field === 'name') r.name = el.value;
     else {
-      var n = parseFloat(val);
+      var n = parseFloat(el.value);
       r[field] = isFinite(n) ? n : 0;
       if (field === 'kv40' || field === 'kv100' || field === 'density_29_5c') r.libCode = '';
     }
@@ -1791,17 +1937,14 @@ GI-SN500,SN 500 (Group I),Group I,IOCL / HPCL,T-04,0.8789,98.0,10.90,2400,95,244
     solveTargetKv();
   };
 
-  // Exact linear coefficient c_i in sum(c_i * V_i) = 0 for all 4 scientific models on true mass fractions
   function getVolumeLinearCoeffs(model, oils, tempC, targetKv, alpha) {
     var kvs = oils.map(function(o) { return tempC === 40 ? o.kv40 : o.kv100; });
     var rhos = oils.map(function(o) { return Math.max(0.4, o.density_29_5c || 0.86); });
-
     if (model === 'wright') {
       var Wtgt = W_d341(targetKv);
       return oils.map(function(o, i) {
         var m = getOilSlope(o.kv40, o.kv100);
-        var Wi = W_d341(kvs[i]);
-        return (rhos[i] / Math.abs(m)) * (Wi - Wtgt);
+        return (rhos[i] / Math.abs(m)) * (W_d341(kvs[i]) - Wtgt);
       });
     } else if (model === 'refutas') {
       var vbnTgt = refutasVbn(targetKv);
@@ -1826,7 +1969,6 @@ GI-SN500,SN 500 (Group I),Group I,IOCL / HPCL,T-04,0.8789,98.0,10.90,2400,95,244
     var sumLb = lbKl.reduce(function(s, v) { return s + v; }, 0);
     var sumUb = ubKl.reduce(function(s, v) { return s + v; }, 0);
     if (sumLb > baseKl + 1e-6 || sumUb < baseKl - 1e-6) return null;
-
     var kvs = oils.map(function(o) { return tempC === 40 ? o.kv40 : o.kv100; });
     function extremeVols(minimize) {
       var ord = [];
@@ -1842,8 +1984,7 @@ GI-SN500,SN 500 (Group I),Group I,IOCL / HPCL,T-04,0.8789,98.0,10.90,2400,95,244
       }
       var masses = v.map(function(vi, idx) { return vi * Math.max(0.4, oils[idx].density_29_5c || 0.86); });
       var totM = masses.reduce(function(s, m) { return s + m; }, 0);
-      var wtF = masses.map(function(m) { return m / totM; });
-      return evalBlend(model, oils, wtF, tempC, alpha);
+      return evalBlend(model, oils, masses.map(function(m) { return m / totM; }), tempC, alpha);
     }
     return { minKv: extremeVols(true), maxKv: extremeVols(false) };
   }
@@ -1879,7 +2020,7 @@ GI-SN500,SN 500 (Group I),Group I,IOCL / HPCL,T-04,0.8789,98.0,10.90,2400,95,244
     if (!range) {
       rangeEl.textContent = 'Invalid volume bounds';
       banner.className = 'alert alert-err';
-      banner.textContent = 'Locked/Min volumes exceed Base Oil Mix (' + fmt(baseKl, 3) + ' KL), or Max volumes sum below it. Adjust locked/max bounds.';
+      banner.textContent = 'Locked/Min volumes exceed Base Oil Mix (' + fmt(baseKl, 3) + ' KL), or Max volumes sum below it.';
       document.getElementById('solverResultBody').innerHTML = '';
       document.getElementById('solverBarStack').innerHTML = '';
       lastSolvedVolumes = null;
@@ -1887,16 +2028,9 @@ GI-SN500,SN 500 (Group I),Group I,IOCL / HPCL,T-04,0.8789,98.0,10.90,2400,95,244
     }
 
     rangeEl.textContent = range.minKv.toFixed(2) + ' to ' + range.maxKv.toFixed(2) + ' cSt';
-    if (!(targetKv > 0.2)) {
+    if (!(targetKv > 0.2) || targetKv < range.minKv - 1e-4 || targetKv > range.maxKv + 1e-4) {
       banner.className = 'alert alert-err';
-      banner.textContent = 'Enter a valid Target KV (> 0.2 cSt).';
-      lastSolvedVolumes = null;
-      return;
-    }
-
-    if (targetKv < range.minKv - 1e-4 || targetKv > range.maxKv + 1e-4) {
-      banner.className = 'alert alert-err';
-      banner.textContent = 'Target ' + targetKv.toFixed(2) + ' cSt @ ' + tempC + ' \u00B0C is outside achievable range (' + range.minKv.toFixed(2) + ' \u2013 ' + range.maxKv.toFixed(2) + ' cSt) with current locked volume(s).';
+      banner.textContent = 'Target ' + (isFinite(targetKv) ? targetKv.toFixed(2) : '--') + ' cSt @ ' + tempC + ' \u00B0C is outside achievable range (' + range.minKv.toFixed(2) + ' \u2013 ' + range.maxKv.toFixed(2) + ' cSt).';
       document.getElementById('solverResultBody').innerHTML = '';
       document.getElementById('solverBarStack').innerHTML = '';
       lastSolvedVolumes = null;
@@ -1904,10 +2038,8 @@ GI-SN500,SN 500 (Group I),Group I,IOCL / HPCL,T-04,0.8789,98.0,10.90,2400,95,244
     }
 
     var coeffs = getVolumeLinearCoeffs(model, solverRows, tempC, targetKv, alpha);
-    var vertices = [];
-    var eps = 1e-6 * baseKl;
+    var vertices = [], eps = 1e-6 * baseKl;
 
-    // Enumerate exact feasible vertices of { sum(V_i) = baseKl, sum(c_i * V_i) = 0, lbKl <= V <= ubKl }
     for (var p = 0; p < n; p++) {
       for (var q = p + 1; q < n; q++) {
         var others = [];
@@ -1922,9 +2054,7 @@ GI-SN500,SN 500 (Group I),Group I,IOCL / HPCL,T-04,0.8789,98.0,10.90,2400,95,244
             sumV += V[idx];
             sumC += coeffs[idx] * V[idx];
           }
-          var remV = baseKl - sumV;
-          var rhs = -sumC;
-          var denom = coeffs[p] - coeffs[q];
+          var remV = baseKl - sumV, rhs = -sumC, denom = coeffs[p] - coeffs[q];
           if (Math.abs(denom) > 1e-11) {
             var vp = (rhs - coeffs[q] * remV) / denom;
             var vq = remV - vp;
@@ -1937,8 +2067,7 @@ GI-SN500,SN 500 (Group I),Group I,IOCL / HPCL,T-04,0.8789,98.0,10.90,2400,95,244
             var vp2 = Math.max(lbKl[p], Math.min(ubKl[p], remV / 2));
             var vq2 = remV - vp2;
             if (vq2 >= lbKl[q] - eps && vq2 <= ubKl[q] + eps) {
-              V[p] = vp2;
-              V[q] = Math.max(lbKl[q], Math.min(ubKl[q], vq2));
+              V[p] = vp2; V[q] = Math.max(lbKl[q], Math.min(ubKl[q], vq2));
               vertices.push(V);
             }
           }
@@ -1948,7 +2077,7 @@ GI-SN500,SN 500 (Group I),Group I,IOCL / HPCL,T-04,0.8789,98.0,10.90,2400,95,244
 
     if (vertices.length === 0) {
       banner.className = 'alert alert-err';
-      banner.textContent = 'No feasible volume solution found within the current locks/bounds.';
+      banner.textContent = 'No feasible volume solution found within bounds.';
       lastSolvedVolumes = null;
       return;
     }
@@ -1968,12 +2097,10 @@ GI-SN500,SN 500 (Group I),Group I,IOCL / HPCL,T-04,0.8789,98.0,10.90,2400,95,244
       }
       for (var it = 0; it < 50; it++) {
         for (var v3 = 0; v3 < vertices.length; v3++) {
-          var vx = vertices[v3];
-          var dDotX = 0, dDotD = 0;
+          var vx = vertices[v3], dDotX = 0, dDotD = 0;
           for (var j3 = 0; j3 < n; j3++) {
             var d = vx[j3] - bestV[j3];
-            dDotX += d * bestV[j3];
-            dDotD += d * d;
+            dDotX += d * bestV[j3]; dDotD += d * d;
           }
           if (dDotD > 1e-12) {
             var st = Math.max(0, Math.min(1, -dDotX / dDotD));
@@ -1983,7 +2110,6 @@ GI-SN500,SN 500 (Group I),Group I,IOCL / HPCL,T-04,0.8789,98.0,10.90,2400,95,244
       }
     }
 
-    // Verify achieved KV40, KV100, VI, density & cost
     var masses = bestV.map(function(v, i) { return v * 1000.0 * Math.max(0.4, solverRows[i].density_29_5c || 0.86); });
     var totMass = masses.reduce(function(s, m) { return s + m; }, 0);
     var wtF = masses.map(function(m) { return m / totMass; });
@@ -2026,10 +2152,8 @@ GI-SN500,SN 500 (Group I),Group I,IOCL / HPCL,T-04,0.8789,98.0,10.90,2400,95,244
     }
     resHtml += '<tr class="subtotal-row">' +
       '<td colspan="3">Base Oil Mix Total</td>' +
-      '<td class="r">' + fmt(baseKl, 3) + ' KL</td>' +
-      '<td class="r">' + fmt(baseKl * 1000, 1) + ' L</td>' +
-      '<td class="r">' + fmt(totMass, 1) + '</td>' +
-      '<td class="r">100.00%</td><td class="r">100.00%</td>' +
+      '<td class="r">' + fmt(baseKl, 3) + ' KL</td><td class="r">' + fmt(baseKl * 1000, 1) + ' L</td>' +
+      '<td class="r">' + fmt(totMass, 1) + '</td><td class="r">100.00%</td><td class="r">100.00%</td>' +
       '<td class="r">\u20B9' + fmt(totCost, 0) + '</td>' +
     '</tr>';
     document.getElementById('solverBarStack').innerHTML = barHtml;
@@ -2049,7 +2173,7 @@ GI-SN500,SN 500 (Group I),Group I,IOCL / HPCL,T-04,0.8789,98.0,10.90,2400,95,244
     showToast('Solved volumes loaded into Batch Charging Sheet!');
   };
 
-  // ==================== TAB 3: GITHUB CSV LIBRARY, CONVERTER & LAB ALPHA ====================
+  // ==================== TAB 3: GITHUB SHEET, CONVERTER & LAB CALIBRATOR ====================
   function renderLibraryTable() {
     document.getElementById('libCountSpan').textContent = library.length;
     var tbody = document.getElementById('libraryTableBody');
@@ -2060,32 +2184,34 @@ GI-SN500,SN 500 (Group I),Group I,IOCL / HPCL,T-04,0.8789,98.0,10.90,2400,95,244
       var viCalc = calcAstmD2270VI(o.kv40, o.kv100);
       var dispVi = (viCalc.vi !== null) ? viCalc.vi : o.vi;
       html += '<tr>' +
-        '<td><input type="text" style="width:78px;" value="' + esc(o.code) + '" onchange="editLib(' + i + ',\'code\',this.value)"></td>' +
-        '<td><input type="text" style="width:148px;" value="' + esc(o.name) + '" onchange="editLib(' + i + ',\'name\',this.value)"></td>' +
-        '<td><input type="text" style="width:74px;" value="' + esc(o.group) + '" onchange="editLib(' + i + ',\'group\',this.value)"></td>' +
-        '<td><input type="text" style="width:112px;" value="' + esc(o.supplier) + '" onchange="editLib(' + i + ',\'supplier\',this.value)"></td>' +
-        '<td><input type="text" style="width:52px;" value="' + esc(o.tank_no) + '" onchange="editLib(' + i + ',\'tank_no\',this.value)"></td>' +
-        '<td class="r"><input type="number" class="num-sm" step="0.0005" value="' + o.density_29_5c + '" onchange="editLib(' + i + ',\'density_29_5c\',this.value)"></td>' +
-        '<td class="r"><input type="number" class="num-xs" step="0.1" value="' + o.kv40 + '" onchange="editLib(' + i + ',\'kv40\',this.value)"></td>' +
-        '<td class="r"><input type="number" class="num-xs" step="0.05" value="' + o.kv100 + '" onchange="editLib(' + i + ',\'kv100\',this.value)"></td>' +
-        '<td class="r"><input type="number" class="num-xs" step="1" value="' + o.kv_minus5 + '" onchange="editLib(' + i + ',\'kv_minus5\',this.value)"></td>' +
+        '<td><input type="text" style="width:76px;" value="' + esc(o.code) + '" data-idx="' + i + '" data-field="code" onchange="onLibInput(this)"></td>' +
+        '<td><input type="text" style="width:146px;" value="' + esc(o.name) + '" data-idx="' + i + '" data-field="name" onchange="onLibInput(this)"></td>' +
+        '<td><input type="text" style="width:72px;" value="' + esc(o.group) + '" data-idx="' + i + '" data-field="group" onchange="onLibInput(this)"></td>' +
+        '<td><input type="text" style="width:110px;" value="' + esc(o.supplier) + '" data-idx="' + i + '" data-field="supplier" onchange="onLibInput(this)"></td>' +
+        '<td><input type="text" style="width:52px;" value="' + esc(o.tank_no) + '" data-idx="' + i + '" data-field="tank_no" onchange="onLibInput(this)"></td>' +
+        '<td class="r"><input type="number" class="num-sm" step="0.0005" value="' + o.density_29_5c + '" data-idx="' + i + '" data-field="density_29_5c" onchange="onLibInput(this)"></td>' +
+        '<td class="r"><input type="number" class="num-xs" step="0.1" value="' + o.kv40 + '" data-idx="' + i + '" data-field="kv40" onchange="onLibInput(this)"></td>' +
+        '<td class="r"><input type="number" class="num-xs" step="0.05" value="' + o.kv100 + '" data-idx="' + i + '" data-field="kv100" onchange="onLibInput(this)"></td>' +
+        '<td class="r"><input type="number" class="num-xs" step="1" value="' + o.kv_minus5 + '" data-idx="' + i + '" data-field="kv_minus5" onchange="onLibInput(this)"></td>' +
         '<td class="r"><strong>' + dispVi + '</strong></td>' +
-        '<td class="r"><input type="number" style="width:56px;text-align:right;" value="' + o.flash_point_c + '" onchange="editLib(' + i + ',\'flash_point_c\',this.value)"></td>' +
-        '<td class="r"><input type="number" style="width:52px;text-align:right;" value="' + o.pour_point_c + '" onchange="editLib(' + i + ',\'pour_point_c\',this.value)"></td>' +
-        '<td class="r"><input type="number" class="num-xs" step="0.5" value="' + o.cost_inr_kg + '" onchange="editLib(' + i + ',\'cost_inr_kg\',this.value)"></td>' +
+        '<td class="r"><input type="number" style="width:54px;text-align:right;" value="' + o.flash_point_c + '" data-idx="' + i + '" data-field="flash_point_c" onchange="onLibInput(this)"></td>' +
+        '<td class="r"><input type="number" style="width:50px;text-align:right;" value="' + o.pour_point_c + '" data-idx="' + i + '" data-field="pour_point_c" onchange="onLibInput(this)"></td>' +
+        '<td class="r"><input type="number" class="num-xs" step="0.5" value="' + o.cost_inr_kg + '" data-idx="' + i + '" data-field="cost_inr_kg" onchange="onLibInput(this)"></td>' +
         '<td class="r">\u20B9' + costL.toFixed(2) + '</td>' +
-        '<td class="c"><button class="btn btn-sm btn-danger" onclick="deleteLibRow(' + i + ')">&times;</button></td>' +
+        '<td class="c"><button type="button" class="btn btn-sm btn-danger" onclick="deleteLibRow(' + i + ')">&times;</button></td>' +
       '</tr>';
     }
     tbody.innerHTML = html;
   }
 
-  window.editLib = function(idx, field, val) {
+  window.onLibInput = function(el) {
+    var idx = Number(el.dataset.idx);
+    var field = el.dataset.field;
     var nums = ['density_29_5c','kv40','kv100','kv_minus5','vi','flash_point_c','pour_point_c','cost_inr_kg'];
     if (nums.indexOf(field) >= 0) {
-      var n = parseFloat(val);
+      var n = parseFloat(el.value);
       library[idx][field] = isFinite(n) ? n : 0;
-    } else library[idx][field] = val;
+    } else library[idx][field] = el.value;
     var viObj = calcAstmD2270VI(library[idx].kv40, library[idx].kv100);
     if (viObj.vi !== null) library[idx].vi = viObj.vi;
     renderLibraryTable(); renderMixTable(); renderSolverTable();
@@ -2171,7 +2297,6 @@ GI-SN500,SN 500 (Group I),Group I,IOCL / HPCL,T-04,0.8789,98.0,10.90,2400,95,244
     var rows = parseCsvRows(text);
     if (rows.length < 2) { showSheetAlert('err', 'CSV file has no data rows.'); return false; }
     var headers = rows[0].map(cleanHeader);
-
     function findCol(aliases) {
       for (var a = 0; a < aliases.length; a++) {
         var idx = headers.indexOf(aliases[a]);
@@ -2179,7 +2304,6 @@ GI-SN500,SN 500 (Group I),Group I,IOCL / HPCL,T-04,0.8789,98.0,10.90,2400,95,244
       }
       return -1;
     }
-
     var iCode = findCol(['code','id','sku','oil_code']);
     var iName = findCol(['name','base_oil','grade','oil_name','baseoil']);
     var iGrp  = findCol(['group','api_group','type']);
@@ -2234,7 +2358,7 @@ GI-SN500,SN 500 (Group I),Group I,IOCL / HPCL,T-04,0.8789,98.0,10.90,2400,95,244
     if (parsed.length < 1) { showSheetAlert('err', 'No valid base oil rows parsed.'); return false; }
     library = parsed;
     var msg = 'Loaded ' + parsed.length + ' base oils from ' + sourceLabel + '.';
-    if (conv15 > 0) msg += ' Auto-converted ' + conv15 + ' densities from 15 \u00B0C to 29.5 \u00B0C (Table 54D).';
+    if (conv15 > 0) msg += ' Auto-converted ' + conv15 + ' densities from 15 \u00B0C to 29.5 \u00B0C.';
     showSheetAlert('ok', msg);
     document.getElementById('csvStatusPill').textContent = 'Sheet: ' + sourceLabel + ' (' + parsed.length + ' oils @ 29.5 \u00B0C)';
     renderLibraryTable(); renderMixTable(); renderSolverTable();
@@ -2271,18 +2395,17 @@ GI-SN500,SN 500 (Group I),Group I,IOCL / HPCL,T-04,0.8789,98.0,10.90,2400,95,244
 
   window.fetchLocalGithubCsv = function(userTriggered) {
     if (window.location.protocol === 'file:') {
-      if (userTriggered) showSheetAlert('warn', 'Opened via file://. Upload CSV locally or deploy on GitHub Pages to auto-load ./base_oils.csv.');
+      if (userTriggered) showSheetAlert('warn', 'Opened locally via file://. Upload CSV using the file picker or host on GitHub Pages to auto-load ./base_oils.csv.');
       return;
     }
     fetch('./base_oils.csv?t=' + Date.now())
       .then(function(res) { if (!res.ok) throw new Error('HTTP ' + res.status); return res.text(); })
       .then(function(txt) { applyCsvText(txt, './base_oils.csv'); })
       .catch(function() {
-        if (userTriggered) showSheetAlert('warn', './base_oils.csv not found in repo folder yet. Download template and commit it to GitHub.');
+        if (userTriggered) showSheetAlert('warn', './base_oils.csv not found in repo folder yet.');
       });
   };
 
-  // --- Table 54D Converter ---
   window.convertFrom15 = function() {
     var r15 = parseFloat(document.getElementById('convRho15').value);
     if (!(r15 > 0.5)) return;
@@ -2299,7 +2422,6 @@ GI-SN500,SN 500 (Group I),Group I,IOCL / HPCL,T-04,0.8789,98.0,10.90,2400,95,244
     document.getElementById('convResultText').textContent = 'VCF = ' + (r295 / r15).toFixed(5) + ' | \u0394\u03C1 = ' + (r295 - r15).toFixed(4) + ' kg/L';
   };
 
-  // --- Lab Alpha Calibrator (Lederer-Roegiers) ---
   window.calcLabAlpha = function() {
     var v1 = parseFloat(document.getElementById('calKv1').value);
     var v2 = parseFloat(document.getElementById('calKv2').value);
@@ -2324,12 +2446,14 @@ GI-SN500,SN 500 (Group I),Group I,IOCL / HPCL,T-04,0.8789,98.0,10.90,2400,95,244
     document.getElementById('lrAlpha').value = lastCalibratedAlpha.toFixed(3);
     document.getElementById('blendModel').value = 'lederer';
     onModelChange();
-    showToast('Switched to Lederer\u2013Roegiers with lab-calibrated \u03B1 = ' + lastCalibratedAlpha.toFixed(3));
+    showToast('Switched to Lederer\u2013Roegiers with \u03B1 = ' + lastCalibratedAlpha.toFixed(3));
   };
 
   // --- Boot ---
   function init() {
-    initBatchIdentityDefaults();
+    document.getElementById('batchDate').value = getTodayIso();
+    document.getElementById('batchNumber').value = makeDefaultBatchNo();
+
     var o150 = findOilByCode('GI-SN150') || library[1];
     var o500 = findOilByCode('GI-SN500') || library[3];
     var oBS  = findOilByCode('GI-BS150') || library[4];
@@ -2339,13 +2463,12 @@ GI-SN500,SN 500 (Group I),Group I,IOCL / HPCL,T-04,0.8789,98.0,10.90,2400,95,244
       { libCode:oBS.code,  name:oBS.name,  tank_no:oBS.tank_no,  kv40:oBS.kv40,  kv100:oBS.kv100,  density_29_5c:oBS.density_29_5c,  cost_inr_kg:oBS.cost_inr_kg,  locked:false, minVal:0.0,  maxVal:24.0 }
     ];
     loadPreset('plant25kl');
-    document.getElementById('batchProductName').value = 'SAE 20W-40 Base Blend';
-    updateBatchIdentity();
     renderSolverTable();
     solveTargetKv();
     renderLibraryTable();
     convertFrom15();
     calcLabAlpha();
+    syncBatchMeta();
     fetchLocalGithubCsv(false);
   }
 
